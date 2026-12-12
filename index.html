@@ -635,6 +635,17 @@ main section .bridge{position:relative;z-index:3;text-shadow:0 1px 12px #000,0 0
 @media(max-width:899px){#problem{padding-bottom:16vh}#wand{padding-top:12vh}}
 @media(min-width:701px){#wand .steps{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(18px,2.4vw,36px)}#wand .steps h3{font-size:clamp(30px,3.3vw,50px)}#wand .steps>div{grid-template-columns:auto 1fr}}
 #wand .tagl.stmt{font-size:clamp(34px,5vw,80px);max-width:22ch;min-height:auto;margin:0 0 8vh;display:block}
+
+/* brain as a knowledge-graph galaxy: canvas behind, svg keeps outline, hub, labels and click regions */
+.bgraph{position:absolute;pointer-events:none;z-index:0}
+.art svg,.brainv svg{position:relative;z-index:1}
+.art .bbase,.brainv .bbase{fill:transparent}
+.art .ls,.brainv .ls{fill-opacity:0!important}
+.art .lobe.hot .ls,.brainv .rg.hot .ls,.brainv .rg:hover .ls{fill-opacity:.16!important;filter:none!important}
+.art .gyA,.art .gyB,.art .gyC,.art .sulA,.art .sul,.art .neu,.brainv .gyA,.brainv .gyB,.brainv .gyC,.brainv .sulA,.brainv .sul,.brainv .neu{display:none}
+.art .bo,.brainv .bo{stroke:#C9CEDC;stroke-opacity:.35;stroke-width:1.2}.art .bo.rim,.brainv .bo.rim{stroke:#E2E6F0;stroke-opacity:.55;stroke-width:1.4}
+.art .rimG,.brainv .rimG{opacity:.25}
+.art path[fill^="url(#"][fill$="shade)"],.brainv path[fill^="url(#"][fill$="shade)"],.art .nr,.brainv .nr,.art .halo,.brainv .halo{display:none}
 </style>
 </head>
 <body>
@@ -943,6 +954,44 @@ window.brainTilt=(el,zone)=>{let tx=0,ty=0,cx=0,cy=0,px=0,py=0,on=false,vis=fals
     tx=on?py*-9:sc*-10;ty=on?px*12:Math.sin(performance.now()/2600)*5;cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
     el.style.transform=`perspective(1100px) rotateX(${cx.toFixed(2)}deg) rotateY(${cy.toFixed(2)}deg)`};
   requestAnimationFrame(f);if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(zone);else vis=true};
+/* company brain as a living knowledge graph: a galaxy of linked nodes inside the brain silhouette, tinted by department */
+window.brainGraph=(svg,host)=>{if(!svg||!host)return;
+  const VB=[50,30,510,410],cv=document.createElement('canvas');cv.className='bgraph';cv.setAttribute('aria-hidden','true');host.appendChild(cv);const c=cv.getContext('2d');
+  const shapes=[...svg.querySelectorAll('.bbase')].map(p=>new Path2D(p.getAttribute('d')));
+  const regs=[...svg.querySelectorAll('.lobe,.rg')].map(g=>{const p=g.querySelector('.ls');return{g,col:(g.style.getPropertyValue('--c')||'#E2C48F').trim(),p:new Path2D(p.getAttribute('d'))}});
+  /* stand-alone parts (brainstem, cerebellum) are tested first so they win over the big lobe polygons */
+  regs.sort((a,b)=>(b.g.querySelector('.ls').getAttribute('clip-path')?0:1)-(a.g.querySelector('.ls').getAttribute('clip-path')?0:1));
+  const T=document.createElement('canvas').getContext('2d');
+  const inside=(x,y)=>shapes.some(s=>T.isPointInPath(s,x,y));const regAt=(x,y)=>regs.findIndex(r=>T.isPointInPath(r.p,x,y));
+  const rnd=(a,b)=>a+Math.random()*(b-a),gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283*v)};
+  const N=[];const add=(x,y,hub)=>{if(!inside(x,y))return false;const r=regAt(x,y);if(r<0)return false;N.push({hx:x,hy:y,x,y,r,hub,s:hub?rnd(2.2,3.2):(Math.random()<.12?rnd(1.3,1.9):rnd(.55,1.1)),ph:rnd(0,6.283),am:rnd(1.2,4.5),sp:rnd(.15,.45)});return true};
+  /* cluster centres per region, then gaussian clouds around them, then a scattered halo */
+  regs.forEach((r,ri)=>{let made=0,tries=0;const cs=[];while(cs.length<(ri<2?2:4)&&tries<400){tries++;const x=rnd(VB[0],VB[0]+VB[2]),y=rnd(VB[1],VB[1]+VB[3]);if(inside(x,y)&&regAt(x,y)===ri)cs.push([x,y])}
+    cs.forEach(([cx,cy])=>{add(cx,cy,true);const k=ri<2?18:40,sd=ri<2?9:17;let m=0,t=0;while(m<k&&t<k*8){t++;if(add(cx+gauss()*sd,cy+gauss()*sd,false)){if(N[N.length-1].r===ri)m++;else N.pop()}}})});
+  let t=0;while(t<2000&&N.length<460){t++;add(rnd(VB[0],VB[0]+VB[2]),rnd(VB[1],VB[1]+VB[3]),false)}
+  /* links: nearest neighbours, mostly within a department; hubs reach further; a few long links bind departments together */
+  const E=[];const link=(i,j)=>{if(i!==j&&!E.some(e=>(e[0]===i&&e[1]===j)||(e[0]===j&&e[1]===i)))E.push([i,j])};
+  N.forEach((a,i)=>{const near=N.map((b,j)=>[j,Math.hypot(a.hx-b.hx,a.hy-b.hy)*(b.r===a.r?1:2.2)]).filter(q=>q[0]!==i).sort((p,q)=>p[1]-q[1]);near.slice(0,a.hub?7:(Math.random()<.4?1:Math.random()<.7?2:3)).forEach(q=>{if(q[1]<(a.hub?80:30))link(i,q[0])})});
+  const hubs=N.map((n,i)=>n.hub?i:-1).filter(i=>i>=0);hubs.forEach(i=>{const o=hubs.filter(j=>N[j].r!==N[i].r);if(o.length)link(i,o[Math.floor(Math.random()*o.length)])});
+  let W=0,H=0,D=1,sc=1,vis=false,last=0,acc=0,P=[],nextP=0,spr={};
+  const sprite=col=>{if(spr[col])return spr[col];const s=document.createElement('canvas'),R=24;s.width=s.height=R*2;const g=s.getContext('2d'),gr=g.createRadialGradient(R,R,0,R,R,R);gr.addColorStop(0,'#fff');gr.addColorStop(.2,col);gr.addColorStop(.5,col+'44');gr.addColorStop(1,col+'00');g.fillStyle=gr;g.fillRect(0,0,R*2,R*2);return spr[col]=s};
+  const size=()=>{D=Math.min(devicePixelRatio||1,2);W=svg.clientWidth||svg.getBoundingClientRect().width;H=W*VB[3]/VB[2];sc=W/VB[2];cv.width=Math.round(W*D);cv.height=Math.round(H*D);cv.style.width=W+'px';cv.style.height=H+'px';cv.style.top='0px';cv.style.left='0px'};
+  const draw=now=>{c.setTransform(D*sc,0,0,D*sc,-VB[0]*D*sc,-VB[1]*D*sc);c.clearRect(VB[0]-20,VB[1]-20,VB[2]+40,VB[3]+40);
+    const hot=regs.map(r=>r.g.classList.contains('hot')||r.g.matches(':hover')?1:(r.g.classList.contains('off')?-1:0));
+    const tt=now/1000;N.forEach(n=>{n.x=n.hx+Math.cos(tt*n.sp+n.ph)*n.am;n.y=n.hy+Math.sin(tt*n.sp*1.3+n.ph)*n.am*.7});
+    c.fillStyle='rgba(3,4,10,.9)';shapes.forEach(s=>c.fill(s));
+    c.save();c.beginPath();shapes.forEach(s=>c.clip(s));N.forEach(n=>{if(!n.hub)return;const h=hot[n.r];c.globalAlpha=h<0?.05:.16+h*.25;const G=48+(n.am*6);c.drawImage(sprite(regs[n.r].col),n.x-G,n.y-G,G*2,G*2)});c.restore();c.globalAlpha=1;
+    c.lineWidth=.35;E.forEach(([i,j])=>{const a=N[i],b=N[j],h=Math.max(hot[a.r],hot[b.r]),off=hot[a.r]<0||hot[b.r]<0;c.globalAlpha=off?.04:(a.r===b.r?.2:.11)+h*.25;c.strokeStyle=a.r===b.r?regs[a.r].col:'#C8CCD8';c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()});
+    N.forEach(n=>{const h=hot[n.r],col=regs[n.r].col;const tw=.75+.25*Math.sin(tt*1.7+n.ph);c.globalAlpha=h<0?.15:(n.hub?.95:.75)*tw+h*.2;
+      if(n.hub||n.s>1.3){const G=n.s*(n.hub?5:3.4)*(1+h*.5);c.drawImage(sprite(col),n.x-G,n.y-G,G*2,G*2)}
+      c.fillStyle=n.hub?'#FFFFFF':'#E8EAF2';c.beginPath();c.arc(n.x,n.y,n.s*.55,0,6.283);c.fill();if(!n.hub){c.globalAlpha*=.6;c.fillStyle=col;c.beginPath();c.arc(n.x,n.y,n.s*.55,0,6.283);c.fill()}});
+    if(now>nextP){nextP=now+90+Math.random()*160;const e=E[Math.floor(Math.random()*E.length)];if(e)P.push({e,t:0,col:regs[N[e[0]].r].col})}
+    P=P.filter(p=>{p.t+=.022;if(p.t>=1)return false;const a=N[p.e[0]],b=N[p.e[1]],x=a.x+(b.x-a.x)*p.t,y=a.y+(b.y-a.y)*p.t;c.globalAlpha=.9*Math.sin(p.t*3.14);c.drawImage(sprite(p.col),x-5,y-5,10,10);return true});
+    c.globalAlpha=1};
+  const loop=now=>{requestAnimationFrame(loop);if(!vis||document.hidden)return;acc+=now-(last||now);last=now;if(acc<33)return;acc=0;draw(now)};
+  size();draw(performance.now());addEventListener('resize',()=>{size();draw(performance.now())});
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;last=0},{rootMargin:'100px'}).observe(host);else vis=true;
+  requestAnimationFrame(loop)};
 /* hero brain: regions light on hover, signals pass through the shared hub */
 {const hsv=document.querySelector('.art svg'),LB=[...hsv.querySelectorAll('.lobe')],NB=[...hsv.querySelectorAll('#nodes .bn')].map(c=>[+c.getAttribute('cx'),+c.getAttribute('cy'),c.style.getPropertyValue('--c')]),HG=document.getElementById('hsig'),HH=[330,226],ns='http://www.w3.org/2000/svg';
 const lit=(i,on)=>{const l=LB.find(x=>+x.dataset.i===i);if(l)l.classList.toggle('hot',on)};
@@ -954,7 +1003,7 @@ const tk=now=>{requestAnimationFrame(tk);if(!hv)return;const dt=Math.min(50,now-
   if(now>hn){const a=Math.floor(Math.random()*6);let b=Math.floor(Math.random()*5);if(b>=a)b++;const el=mkSig(HG,NB[a][2]);flash(a,300);sg.push({a,b,t:0,el});hn=now+700+Math.random()*500}
   sg=sg.filter(s=>{s.t+=dt/1600;let p;if(s.t<.5)p=q(NB[s.a],HH,s.t*2);else{p=q(HH,NB[s.b],(s.t-.5)*2);if(!s.sw){s.sw=1;sigCol(s.el,NB[s.b][2])}}
     if(s.t>=1){s.el.remove();flash(s.b,420);return false}sigAt(s.el,p);return true})};
-requestAnimationFrame(tk);brainTilt(hsv,document.querySelector('.art'));
+requestAnimationFrame(tk);brainGraph(hsv,document.querySelector('.art'));
 if('IntersectionObserver' in window)new IntersectionObserver(es=>{hv=es[0].isIntersecting;hl=0}).observe(hsv);else hv=true;
 }
 
@@ -1670,7 +1719,7 @@ const tick=now=>{requestAnimationFrame(tick);if(!vis)return;const dt=Math.min(50
   sig=sig.filter(s=>{s.t+=dt/1500;let p;if(s.t<.5)p=q(N[s.a],H,s.t*2);else{p=q(H,N[s.b],(s.t-.5)*2);if(!s.sw){s.sw=1;sigCol(s.el,N[s.b][2])}}
     if(s.t>=1){s.el.remove();R[s.b].classList.add('hot');setTimeout(()=>R[s.b].classList.remove('hot'),450);return false}
     sigAt(s.el,p);return true})};
-requestAnimationFrame(tick);brainTilt(v.querySelector('svg'),v);
+requestAnimationFrame(tick);brainGraph(v.querySelector('svg'),v);
 if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;last=0}).observe(v);else vis=true;
 })();
 </script>
