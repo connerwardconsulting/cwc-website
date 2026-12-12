@@ -314,7 +314,7 @@ dialog::backdrop{background:rgba(5,5,5,.72)}
 @keyframes arrive{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 @media(max-width:0px){#dept[open]{animation:none}}
 /* arcade */
-.arcade{background:#000000;color:#E2E2E2}#origin{position:relative;z-index:4}
+.arcade{background:#000000;color:#E2E2E2}#origin{position:relative;z-index:4}#problem{position:relative;z-index:4;background:var(--bg)}
 .arcade h2{color:#FAFAFA}.arcade .lead{color:#CCCCCC}#origin h2,#origin .lead{max-width:none}
 .cab{margin-top:28px;border:2px solid #2A2A2E;background:#000;padding:clamp(10px,2vw,20px);box-shadow:0 0 0 6px #0A0A0A,0 0 60px rgba(79,209,255,.12)}
 #game{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;background:#000}
@@ -491,7 +491,7 @@ body.simple #simple{display:block}
 <header><div class="wrap">
   <a class="brand" href="#top"><span class="mark">CW</span>Conner Ward Consulting</a>
   <nav aria-label="Sections">
-    <a href="#silos">Game</a><a href="#advantage">Advantage</a><a href="#command">Command centers</a><a href="#who">Who I help</a><a href="#beyond">Any business</a><a href="#wand">The offer</a><a href="#engage">Engagements</a><a href="#work">Work</a>
+    <a href="#silos">Game</a><a href="#wand">The offer</a><a href="#engage">Engagements</a><a href="#who">Who I help</a><a href="#work">Work</a><a href="#command">Command centers</a><a href="#advantage">Advantage</a><a href="#origin">Origin</a>
   </nav>
   <button class="modesw" type="button" data-mode="simple">Simple site</button>
   <a class="btn" href="sms:+18584423171">Text me</a>
@@ -520,23 +520,6 @@ body.simple #simple{display:block}
       <p class="hint">Tap a department to jump to the work.</p>
     </div>
   </div>
-</div></section>
-
-<section id="origin" class="arcade"><div class="wrap">
-  <div class="k">The origin story</div>
-  <h2>Every stage of my career built a skill through thousands of hours of experience.</h2>
-  <p class="lead">Student, trainer, owner, builder. Now AI, systems thinking and the most complicated system in the world, the human body, multiply all of it.</p>
-  <div class="cab">
-    <div class="omap" id="omap">
-      <svg id="osvg" viewBox="0 0 1000 400" aria-hidden="true"><path id="opath" d="" fill="none" stroke="#2B6BFF" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/><path id="odone" d="" fill="none" stroke="#E2C48F" stroke-width="5" stroke-linecap="round"/></svg>
-      <canvas id="omet" aria-hidden="true"></canvas>
-      <div id="onodes"></div>
-      <canvas id="ohero" width="45" height="66" role="img" aria-label="Pixel character walking the level map"></canvas>
-      <div class="oflash" id="oflash"></div>
-    </div>
-    <div class="cap8" id="cap8" aria-live="polite"><b>Press start</b><span>Scroll here to play.</span></div>
-  </div>
-  <ol class="sr" id="lvls"></ol>
 </div></section>
 
 <section id="problem"><div class="wrap two">
@@ -584,64 +567,6 @@ body.simple #simple{display:block}
       <div class="gcol good"><div class="gh">Wins <em id="gGoodN">0</em></div><ul id="gGood"><li class="empty">Fixes land here</li></ul></div></div>
     </div>
     <p class="ghelp">Desktop: aim with the mouse and click to fire, or use arrow keys and space. Phone: tap where you want to shoot. No time? Hit "Do it for me" and watch the autopilot clear the board, or hit AI POWER UP to clear everything at once.</p>
-  </div>
-</div></section>
-
-<section id="advantage" class="dark"><div class="wrap">
-  <div class="k">The unfair advantage</div>
-  <h2>Operator turned builder.</h2>
-  <p class="lead">I built the systems that ran my own operation. Now I build them for other businesses, because every process I streamline spreads the impact further.</p>
-  <ol class="advl" id="advl">
-    <li data-i="0" style="--c:#4FD1FF"><span>01 &middot; The science</span><b>I studied it.</b><p>MSc in exercise physiology. How the human body, the ultimate system, works.</p></li>
-    <li data-i="1" style="--c:#FF4FD8"><span>02 &middot; The operation</span><b>I ran it.</b><p>Owned and ran a studio: the floor, the staff, the schedule, the numbers.</p></li>
-    <li data-i="2" style="--c:#7CFF6B"><span>03 &middot; The tools</span><b>I mapped it.</b><p>Booking, payroll, CRM and billing, and every handoff where they broke.</p></li>
-    <li data-i="3" style="--c:#E2C48F"><span>04 &middot; The fix</span><b>I built it.</b><p>Equipment software and integrations, automated reports, AI assistants, one command center.</p></li>
-  </ol>
-  <div class="bldg" id="bldg" aria-hidden="true"><svg viewBox="0 0 400 460">
-    <g class="crane" id="crane"><path d="M372 440V30M372 30H150M372 30l-40 30M372 60l-40-30M354 440V30M354 80h18M354 140h18M354 200h18M354 260h18M354 320h18M354 380h18" stroke="#3A3A3F" stroke-width="3" fill="none"/><rect x="150" y="24" width="20" height="12" fill="#3A3A3F"/><line id="cable" x1="200" y1="30" x2="200" y2="60" stroke="#8A8A90" stroke-width="2"/></g>
-    <line x1="20" y1="441" x2="380" y2="441" stroke="#B08D57" stroke-width="2"/>
-    <g class="fl" data-i="0" style="--wc:#4FD1FF"><rect class="fb" x="60" y="354" width="280" height="84"/><rect x="60" y="354" width="280" height="4" fill="#B08D57"/><rect class="w" x="72" y="368" width="18" height="12"/><rect class="w" x="102" y="368" width="18" height="12"/><rect class="w" x="282" y="368" width="18" height="12"/><rect class="w" x="312" y="368" width="18" height="12"/><text x="200" y="412" text-anchor="middle">STUDIED IT</text></g>
-    <g class="fl" data-i="1" style="--wc:#FF4FD8"><rect class="fb" x="60" y="268" width="280" height="84"/><rect x="60" y="268" width="280" height="4" fill="#B08D57"/><rect class="w" x="72" y="282" width="18" height="12"/><rect class="w" x="102" y="282" width="18" height="12"/><rect class="w" x="282" y="282" width="18" height="12"/><rect class="w" x="312" y="282" width="18" height="12"/><text x="200" y="326" text-anchor="middle">RAN IT</text></g>
-    <g class="fl" data-i="2" style="--wc:#7CFF6B"><rect class="fb" x="60" y="182" width="280" height="84"/><rect x="60" y="182" width="280" height="4" fill="#B08D57"/><rect class="w" x="72" y="196" width="18" height="12"/><rect class="w" x="102" y="196" width="18" height="12"/><rect class="w" x="282" y="196" width="18" height="12"/><rect class="w" x="312" y="196" width="18" height="12"/><text x="200" y="240" text-anchor="middle">MAPPED IT</text></g>
-    <g class="fl" data-i="3" style="--wc:#E2C48F"><rect class="fb" x="60" y="96" width="280" height="84"/><rect x="60" y="96" width="280" height="4" fill="#B08D57"/><rect class="w" x="72" y="110" width="18" height="12"/><rect class="w" x="102" y="110" width="18" height="12"/><rect class="w" x="282" y="110" width="18" height="12"/><rect class="w" x="312" y="110" width="18" height="12"/><text x="200" y="154" text-anchor="middle">BUILT IT</text></g>
-    <g class="roof" id="roof"><rect x="90" y="84" width="220" height="12" fill="#1C1C1F" stroke="#B08D57"/><line x1="200" y1="84" x2="200" y2="40" stroke="#B08D57" stroke-width="3"/><circle class="bea" cx="200" cy="36" r="6"/></g>
-  </svg></div>
-</div></section>
-
-<section id="command"><div class="wrap cc">
-  <div>
-    <div class="k">Command centers</div>
-    <h2>Every major part of the business, on one screen.</h2>
-    <p class="lead">Sales, operations, staffing, finance and customers in one view, across every location.</p>
-    <ul><li>Updates itself from tools you already use</li><li>The weekly report writes itself</li></ul>
-  </div>
-  <div>
-    <div class="screen">
-      <div class="bar"><b>Command center</b><div class="seg" id="seg" role="group" aria-label="Time view"><button type="button" data-m="m" class="on">Months</button><button type="button" data-m="q">Quarters</button><button type="button" data-m="y">Years</button></div></div>
-      <div class="tm"><span class="tml" id="tmLabel" aria-live="off">JAN 2027</span><span class="tms" id="tmLoc">All locations</span></div>
-      <div class="tiles" id="tiles"></div>
-      <div class="tline"><button type="button" class="tplay" id="tPlay" aria-label="Pause time machine">&#10074;&#10074;</button><input type="range" id="tRange" min="0" max="11" value="0" aria-label="Period"><div class="tticks" id="tTicks"></div></div>
-      <div class="locs" id="locs"></div>
-    </div>
-    <p class="cap">Illustration only, not client data.</p>
-  </div>
-</div></section>
-
-<section id="who"><div class="wrap">
-  <div class="k">Who I help: bread and butter</div>
-  <h2>Fitness and wellness operators.</h2>
-  <p class="lead">My education and operating experience. Where I go deepest.</p>
-  <div class="gym" id="gym"><div class="cols" id="whoList"></div><div class="gfloor" id="gfloor" aria-hidden="true"></div><div class="runner" id="runner" aria-hidden="true"></div></div>
-</div></section>
-
-<section id="beyond" style="padding-top:0"><div class="wrap">
-  <div class="fp">
-    <div>
-      <div class="k">Who I help: any business</div>
-      <h3>Fitness is where I trained. Systems are how I think.</h3>
-      <p>I studied the human body, the ultimate system. A business runs on the same principles: signals, feedback loops, load and adaptation. My natural skill set is first-principles thinking and systems architecture, and it works in any business from $2M to $50M.</p>
-    </div>
-    <ul class="inds" id="inds"></ul>
   </div>
 </div></section>
 
@@ -718,19 +643,95 @@ body.simple #simple{display:block}
   <p class="fine">Software and travel at cost. Billed 50/50.</p>
 </div></section>
 
+<section id="who"><div class="wrap">
+  <div class="k">Who I help: bread and butter</div>
+  <h2>Fitness and wellness operators.</h2>
+  <p class="lead">My education and operating experience. Where I go deepest.</p>
+  <div class="gym" id="gym"><div class="cols" id="whoList"></div><div class="gfloor" id="gfloor" aria-hidden="true"></div><div class="runner" id="runner" aria-hidden="true"></div></div>
+</div></section>
+
+<section id="beyond" style="padding-top:0"><div class="wrap">
+  <div class="fp">
+    <div>
+      <div class="k">Who I help: any business</div>
+      <h3>Fitness is where I trained. Systems are how I think.</h3>
+      <p>I studied the human body, the ultimate system. A business runs on the same principles: signals, feedback loops, load and adaptation. My natural skill set is first-principles thinking and systems architecture, and it works in any business from $2M to $50M.</p>
+    </div>
+    <ul class="inds" id="inds"></ul>
+  </div>
+</div></section>
+
 <section id="work"><div class="wrap">
   <div class="k">Selected work</div>
   <h2>Built and running in multi-location operations.</h2>
   <div class="work" id="workList"></div>
 </div></section>
 
-<section id="method" style="padding-top:0"><div class="wrap">
+<section id="command"><div class="wrap cc">
+  <div>
+    <div class="k">Command centers</div>
+    <h2>Every major part of the business, on one screen.</h2>
+    <p class="lead">Sales, operations, staffing, finance and customers in one view, across every location.</p>
+    <ul><li>Updates itself from tools you already use</li><li>The weekly report writes itself</li></ul>
+  </div>
+  <div>
+    <div class="screen">
+      <div class="bar"><b>Command center</b><div class="seg" id="seg" role="group" aria-label="Time view"><button type="button" data-m="m" class="on">Months</button><button type="button" data-m="q">Quarters</button><button type="button" data-m="y">Years</button></div></div>
+      <div class="tm"><span class="tml" id="tmLabel" aria-live="off">JAN 2027</span><span class="tms" id="tmLoc">All locations</span></div>
+      <div class="tiles" id="tiles"></div>
+      <div class="tline"><button type="button" class="tplay" id="tPlay" aria-label="Pause time machine">&#10074;&#10074;</button><input type="range" id="tRange" min="0" max="11" value="0" aria-label="Period"><div class="tticks" id="tTicks"></div></div>
+      <div class="locs" id="locs"></div>
+    </div>
+    <p class="cap">Illustration only, not client data.</p>
+  </div>
+</div></section>
+
+<section id="advantage" class="dark"><div class="wrap">
+  <div class="k">The unfair advantage</div>
+  <h2>Operator turned builder.</h2>
+  <p class="lead">I built the systems that ran my own operation. Now I build them for other businesses, because every process I streamline spreads the impact further.</p>
+  <ol class="advl" id="advl">
+    <li data-i="0" style="--c:#4FD1FF"><span>01 &middot; The science</span><b>I studied it.</b><p>MSc in exercise physiology. How the human body, the ultimate system, works.</p></li>
+    <li data-i="1" style="--c:#FF4FD8"><span>02 &middot; The operation</span><b>I ran it.</b><p>Owned and ran a studio: the floor, the staff, the schedule, the numbers.</p></li>
+    <li data-i="2" style="--c:#7CFF6B"><span>03 &middot; The tools</span><b>I mapped it.</b><p>Booking, payroll, CRM and billing, and every handoff where they broke.</p></li>
+    <li data-i="3" style="--c:#E2C48F"><span>04 &middot; The fix</span><b>I built it.</b><p>Equipment software and integrations, automated reports, AI assistants, one command center.</p></li>
+  </ol>
+  <div class="bldg" id="bldg" aria-hidden="true"><svg viewBox="0 0 400 460">
+    <g class="crane" id="crane"><path d="M372 440V30M372 30H150M372 30l-40 30M372 60l-40-30M354 440V30M354 80h18M354 140h18M354 200h18M354 260h18M354 320h18M354 380h18" stroke="#3A3A3F" stroke-width="3" fill="none"/><rect x="150" y="24" width="20" height="12" fill="#3A3A3F"/><line id="cable" x1="200" y1="30" x2="200" y2="60" stroke="#8A8A90" stroke-width="2"/></g>
+    <line x1="20" y1="441" x2="380" y2="441" stroke="#B08D57" stroke-width="2"/>
+    <g class="fl" data-i="0" style="--wc:#4FD1FF"><rect class="fb" x="60" y="354" width="280" height="84"/><rect x="60" y="354" width="280" height="4" fill="#B08D57"/><rect class="w" x="72" y="368" width="18" height="12"/><rect class="w" x="102" y="368" width="18" height="12"/><rect class="w" x="282" y="368" width="18" height="12"/><rect class="w" x="312" y="368" width="18" height="12"/><text x="200" y="412" text-anchor="middle">STUDIED IT</text></g>
+    <g class="fl" data-i="1" style="--wc:#FF4FD8"><rect class="fb" x="60" y="268" width="280" height="84"/><rect x="60" y="268" width="280" height="4" fill="#B08D57"/><rect class="w" x="72" y="282" width="18" height="12"/><rect class="w" x="102" y="282" width="18" height="12"/><rect class="w" x="282" y="282" width="18" height="12"/><rect class="w" x="312" y="282" width="18" height="12"/><text x="200" y="326" text-anchor="middle">RAN IT</text></g>
+    <g class="fl" data-i="2" style="--wc:#7CFF6B"><rect class="fb" x="60" y="182" width="280" height="84"/><rect x="60" y="182" width="280" height="4" fill="#B08D57"/><rect class="w" x="72" y="196" width="18" height="12"/><rect class="w" x="102" y="196" width="18" height="12"/><rect class="w" x="282" y="196" width="18" height="12"/><rect class="w" x="312" y="196" width="18" height="12"/><text x="200" y="240" text-anchor="middle">MAPPED IT</text></g>
+    <g class="fl" data-i="3" style="--wc:#E2C48F"><rect class="fb" x="60" y="96" width="280" height="84"/><rect x="60" y="96" width="280" height="4" fill="#B08D57"/><rect class="w" x="72" y="110" width="18" height="12"/><rect class="w" x="102" y="110" width="18" height="12"/><rect class="w" x="282" y="110" width="18" height="12"/><rect class="w" x="312" y="110" width="18" height="12"/><text x="200" y="154" text-anchor="middle">BUILT IT</text></g>
+    <g class="roof" id="roof"><rect x="90" y="84" width="220" height="12" fill="#1C1C1F" stroke="#B08D57"/><line x1="200" y1="84" x2="200" y2="40" stroke="#B08D57" stroke-width="3"/><circle class="bea" cx="200" cy="36" r="6"/></g>
+  </svg></div>
+</div></section>
+
+<section id="method"><div class="wrap">
   <div class="k">How I work</div>
   <h2>Four rules.</h2>
   <div class="princ" id="princ"></div>
 </div></section>
 
 <div class="proof"><div class="wrap"><p>The first draft of this site took about 90 seconds. Five minutes of edits later, it was live. <b>Imagine what a month of focused work does inside your business.</b></p></div></div>
+
+<section id="origin" class="arcade"><div class="wrap">
+  <div class="k">The origin story</div>
+  <h2>Every stage of my career built a skill through thousands of hours of experience.</h2>
+  <p class="lead">Student, trainer, owner, builder. Now AI, systems thinking and the most complicated system in the world, the human body, multiply all of it.</p>
+  <div class="cab">
+    <div class="omap" id="omap">
+      <svg id="osvg" viewBox="0 0 1000 400" aria-hidden="true"><path id="opath" d="" fill="none" stroke="#2B6BFF" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/><path id="odone" d="" fill="none" stroke="#E2C48F" stroke-width="5" stroke-linecap="round"/></svg>
+      <canvas id="omet" aria-hidden="true"></canvas>
+      <div id="onodes"></div>
+      <canvas id="ohero" width="45" height="66" role="img" aria-label="Pixel character walking the level map"></canvas>
+      <div class="oflash" id="oflash"></div>
+    </div>
+    <div class="cap8" id="cap8" aria-live="polite"><b>Press start</b><span>Scroll here to play.</span></div>
+  </div>
+  <ol class="sr" id="lvls"></ol>
+</div></section>
+
 <section id="contact" class="dark contact"><div class="wrap grid">
   <div>
     <div class="k">Start here</div>
@@ -1305,7 +1306,7 @@ const build=()=>{
   len=op.getTotalLength();at=lay.pts.map(([x,y])=>{let best=0,bd=1e9;for(let l=0;l<=len;l+=len/600){const q=op.getPointAtLength(l),d=(q.x-x)**2+(q.y-y)**2;if(d<bd){bd=d;best=l}}return best});
   od.style.strokeDasharray=len+' '+len;
   const mob=lay===LAY.m,bw=box.clientWidth||300,sc=bw/W;
-  const ML=[[285,312,'r','EXERCISE SCIENCE STUDENT',275],[15,270,'l','TRAINER'],[285,215,'r','STUDIO OWNER'],[15,152,'l','SYSTEMS BUILDER'],[285,105,'r','AI POWER-UP'],[285,4,'r','CHIEF WIZARD']];
+  const ML=[[285,312,'r','EXERCISE SCIENCE STUDENT',275],[15,270,'l','TRAINER'],[285,215,'r','STUDIO OWNER'],[15,152,'l','SYSTEMS BUILDER'],[285,105,'r','AI POWER-UP'],[232,36,'r','CHIEF WIZARD']];
   nodes.innerHTML=L.map((l,i)=>{const m=ML[i],st=mob?` style="left:${((m[0]-lay.pts[i][0])*sc).toFixed(1)}px;top:${((m[1]-lay.pts[i][1])*sc).toFixed(1)}px;right:auto;text-align:${m[2]==='l'?'left':m[2]==='r'?'right':'center'};transform:translateX(${m[2]==='l'?0:m[2]==='r'?-100:-50}%)${m[4]?';max-width:'+m[4]+'px':''}"`:'';
    return `<div class="on2${i===4?' pu':''}${i===5?' max':''}${lay.pts[i][0]>=W/2?' r':''}" style="left:${lay.pts[i][0]/W*100}%;top:${lay.pts[i][1]/H*100}%"><div class="dot"></div><div class="lb${mob?' m':''}"${st||(i%2&&i<5?' style="top:96px"':'')}><small>${l[0]}</small><b>${m[3]}</b></div></div>`}).join('');
 };
