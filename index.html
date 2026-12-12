@@ -132,6 +132,7 @@ li::marker{color:var(--brass)}
 .steps div+div{padding-left:20px;border-left:1px solid rgba(176,141,87,.25)}
 .steps i{font-style:normal;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--brass);color:var(--brass);display:grid;place-items:center;font-family:var(--serif);font-weight:600;margin-bottom:12px}
 .steps p{font-size:15px;color:#CCCCCC}
+@media(min-width:900px){#wand .steps{margin-right:calc(clamp(200px,24vw,300px) + 24px)}}
 @media(max-width:700px){.steps{grid-template-columns:1fr}.steps div+div{padding-left:0;border-left:0;border-top:1px solid rgba(176,141,87,.25)}}
 .wtop{display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,24vw,300px);gap:24px;align-items:center}
 .genie svg{display:block;width:100%;height:auto;overflow:visible}
@@ -153,6 +154,11 @@ li::marker{color:var(--brass)}
 @keyframes gpf{30%{transform:scale(1.12) translateY(-14px)}}
 .genie.poof .g-spark path{animation:gsp .45s ease-in-out 3}
 @media(max-width:760px){.wtop{grid-template-columns:1fr}.genie{width:200px;margin:0 auto;order:-1}}
+.genie{position:relative;z-index:3;pointer-events:none}
+.gbub{position:absolute;left:52%;top:0;width:max-content;max-width:220px;background:#FAFAFA;color:#0A0A0A;font:600 14px/1.35 var(--sans);padding:12px 14px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:0;transform:translate(-50%,-100%) scale(.85);transform-origin:50% 100%;transition:opacity .35s,transform .35s}
+.gbub:after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:#FAFAFA;border-bottom:0}
+.gbub.on{opacity:1;transform:translate(-50%,-100%)}
+@media(max-width:899px){.gbub,.gbub.on{position:static;margin:10px auto 0;opacity:1;transform:none;text-align:center}.gbub:after{display:none}}
 @media(max-width:0px){.genie *{animation:none!important}}
 .sheet{margin-top:48px;background:#FAFAFA;color:#111111;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px)}
 .sheet h3{color:#0A0A0A;font-size:24px}
@@ -631,6 +637,8 @@ body.simple #simple{display:block}
         <path d="M222 168 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#E2C48F"/>
         <path d="M44 170 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#FAFAFA"/>
       </g>
+      <path id="gTrail" d="" fill="none" stroke="#7FB8FF" stroke-width="16" stroke-linecap="round" opacity="0"/>
+      <path id="gTrail2" d="" fill="none" stroke="#BFE6FF" stroke-width="5" stroke-linecap="round" opacity="0"/>
       <g class="g-lamp">
         <path d="M56 268 C 40 262 26 254 18 246 C 30 248 44 256 62 262 Z" fill="url(#gBr)"/>
         <path d="M60 270 C 66 292 96 304 130 304 C 164 304 194 292 198 270 Z" fill="url(#gBr)"/>
@@ -640,6 +648,7 @@ body.simple #simple{display:block}
         <path d="M100 304 L 92 318 H 164 L 156 304 Z" fill="#6E5530"/>
       </g>
     </svg>
+    <div class="gbub" id="gBub">Choose your three wishes carefully. They're coming true.</div>
   </div>
   </div>
   <div class="steps" id="steps"></div>
@@ -1414,6 +1423,21 @@ const start=()=>{const li=[...ul.querySelectorAll('li')];if(!li.length)return se
  const up=()=>{drag=null};ul.addEventListener('pointerup',up);ul.addEventListener('pointercancel',up);
  lay();new IntersectionObserver(es=>{vis=es[0].isIntersecting;last=0;if(vis&&!raf)raf=requestAnimationFrame(tick)}).observe(ul)};
 start()})();
+</script>
+<script>
+/* genie follows you down the offer */
+(()=>{const gn=document.getElementById('genie');if(!gn)return;const svg=gn.querySelector('svg'),rise=svg.querySelector('.g-rise'),sheet=document.querySelector('#wand .sheet'),bub=document.getElementById('gBub'),t1=document.getElementById('gTrail'),t2=document.getElementById('gTrail2');
+const mv=document.createElementNS('http://www.w3.org/2000/svg','g');rise.parentNode.insertBefore(mv,rise);mv.appendChild(rise);
+let cur=0,raf=0;
+const frame=()=>{raf=0;const desk=innerWidth>=900;const r=svg.getBoundingClientRect(),u=260/r.width;let tgt=0;
+ if(desk){const want=innerHeight*.42-(r.top+78/u);const max=Math.max(0,sheet.getBoundingClientRect().top-(r.top+276/u)-6);tgt=Math.max(0,Math.min(want,max))*u}
+ cur+=(tgt-cur)*.18;if(Math.abs(tgt-cur)<.3)cur=tgt;
+ mv.setAttribute('transform',`translate(0 ${cur.toFixed(1)})`);
+ if(cur>24){const y2=270+cur,L=y2-246,d=`M18 246 C -24 ${(246+L*.25).toFixed(1)} 64 ${(246+L*.45).toFixed(1)} 30 ${(246+L*.65).toFixed(1)} S 56 ${(y2-18).toFixed(1)} 74 ${y2.toFixed(1)}`;t1.setAttribute('d',d);t2.setAttribute('d',d);const o=Math.min(1,(cur-24)/60);t1.setAttribute('opacity',(.45*o).toFixed(2));t2.setAttribute('opacity',(.6*o).toFixed(2))}else{t1.setAttribute('opacity',0);t2.setAttribute('opacity',0)}
+ if(desk){bub.style.top=((cur+44)/u).toFixed(1)+'px';const maxU=Math.max(1,(sheet.getBoundingClientRect().top-(r.top+276/u)-6)*u);bub.classList.toggle('on',cur>maxU*.55)}else{bub.style.top='';bub.classList.add('on')}
+ if(Math.abs(tgt-cur)>.3)raf=requestAnimationFrame(frame)};
+const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);kick()})();
 </script>
 </body>
 </html>
