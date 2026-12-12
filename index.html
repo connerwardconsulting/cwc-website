@@ -536,7 +536,7 @@ body.simple #simple{display:block}
   </div>
   </div>
 </div>
-<div class="wrap">  <div class="see" id="see" aria-label="Animation: departments sit on a seesaw. Sales and Marketing grow with AI, the beam tips, and Finance and Ops are left hanging.">
+<div class="wrap">  <div class="see" id="see" aria-label="Animation: departments sit on a seesaw. Sales and Marketing grow with AI and the beam tips; then Finance and Ops get AI too and it balances.">
     <svg viewBox="0 0 800 420" aria-hidden="true">
       <defs><filter id="sGl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs>
       <path d="M400 318 L352 392 H448 Z" fill="#141417" stroke="#B08D57" stroke-width="3"/>
@@ -848,23 +848,24 @@ document.getElementById('whoList').innerHTML=who.map(w=>`<div class="who"><div c
 /* lopsided seesaw */
 {
 const see=document.getElementById('see'),beam=document.getElementById('sBeam'),cap=document.getElementById('seeCap'),warn=document.getElementById('sWarn'),G=[...see.querySelectorAll('.sd')];
-const X=[110,285,515,690],W0=155,H0=58,GROW=[[40,170],[20,105],[0,0],[0,0]];
+const X=[110,285,515,690],W0=155,H0=58,GROW=[[40,170],[20,105],[20,105],[40,170]],NEON=[null,null,'#7CFF6B','#E2C48F'];
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,cl=t=>Math.max(0,Math.min(1,t));
-const CAP=['Every department starts even.','Sales and Marketing adopt AI on their own.','The business tips.','Finance and Ops are left waiting on handoffs.'];
+const CAP=['Every department starts even.','Sales and Marketing adopt AI on their own.','The business tips.','Finance and Ops are left waiting on handoffs.','Bring AI to every department, connected.','Integrated, it balances.'];
 let t0=0,vis=false,raf=0,ci=-1;
 const set=(i,txt)=>{if(ci!==i){ci=i;cap.textContent=CAP[i]}};
-const paint=now=>{const t=((now-t0)/1000)%8.5;
-  const g=ease(cl((t-1)/2.2)),tilt=ease(cl((t-2.2)/1.6)),back=ease(cl((t-7.6)/.8)),k=1-back;
-  const isPhone=innerWidth<=700,fs=1;
-  G.forEach((el,i)=>{const w=W0*fs+GROW[i][0]*g*k,h=H0*fs+GROW[i][1]*g*k,x=X[i]-w/2,y=306-h;
+const paint=now=>{const t=((now-t0)/1000)%12;
+  const back=ease(cl((t-11.1)/.8)),k=1-back,gL=ease(cl((t-1)/2.2))*k,gR=ease(cl((t-6.2)/1.8))*k,tilt=(ease(cl((t-2.2)/1.6))-ease(cl((t-6.4)/1.8)))*k;
+  const isPhone=innerWidth<=700;
+  G.forEach((el,i)=>{const g=i<2?gL:gR,w=W0+GROW[i][0]*g,h=H0+GROW[i][1]*g,x=X[i]-w/2,y=306-h;
     const bx=el.querySelector('.bx'),gl=el.querySelector('.gl');[bx,gl].forEach(r=>{r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',h)});
-    gl.style.opacity=i<2?(.55*g*k).toFixed(2):0;
+    gl.style.opacity=(.55*g).toFixed(2);
+    if(NEON[i]){const on=g>.05;bx.setAttribute('stroke',on?NEON[i]:'#6B6B70');gl.setAttribute('fill',NEON[i]);}
     const nm=el.querySelector('.nm');nm.setAttribute('x',X[i]);nm.setAttribute('y',y+h/2+(isPhone?9:7));
-    const ai=el.querySelector('.ai');ai.setAttribute('x',X[i]);ai.setAttribute('y',y-14);ai.style.opacity=i<2?(g*k).toFixed(2):0;
-    if(i>1){const wob=Math.sin(now/90+i)*3*tilt*k;el.setAttribute('transform',`rotate(${wob.toFixed(2)} ${X[i]} 306)`)}});
-  beam.setAttribute('transform',`rotate(${(-13*tilt*k).toFixed(2)} 400 312)`);
-  warn.style.opacity=(tilt*k>.9&&Math.floor(now/450)%2)?1:0;
-  set(t<1?0:t<2.6?1:t<4.2?2:t<7.6?3:0)};
+    const ai=el.querySelector('.ai');ai.setAttribute('x',X[i]);ai.setAttribute('y',y-14);ai.style.opacity=g.toFixed(2);if(NEON[i]){ai.textContent='AI';ai.setAttribute('fill',NEON[i])}
+    if(i>1){const wob=Math.sin(now/90+i)*3*Math.max(0,tilt-.6)/.4;el.setAttribute('transform',`rotate(${wob.toFixed(2)} ${X[i]} 306)`)}});
+  beam.setAttribute('transform',`rotate(${(-13*tilt).toFixed(2)} 400 312)`);
+  warn.style.opacity=(tilt>.9&&Math.floor(now/450)%2)?1:0;
+  set(t<1?0:t<2.6?1:t<4.2?2:t<6.2?3:t<8.2?4:t<11.1?5:0)};
 const tick=now=>{raf=0;if(!vis)return;paint(now);raf=requestAnimationFrame(tick)};
 paint(performance.now());
 if('IntersectionObserver' in window){new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){if(!t0)t0=performance.now();if(!raf)raf=requestAnimationFrame(tick)}},{threshold:.25}).observe(see)}
