@@ -531,15 +531,15 @@ body.simple #simple{display:block}
 
 <section id="silos" class="arcade"><div class="wrap">
   <div class="k">Mini game</div>
-  <h2>Blast the silos.</h2>
+  <h2>Blast the bottlenecks.</h2>
   <div class="cab">
     <div class="gboard">
     <div class="gwrap">
       <div class="gcol bad"><div class="gh">Bottlenecks <em id="gBadN">0</em></div><ul id="gBad"><li class="empty">Blast a rock</li></ul></div><canvas id="ast" role="img" aria-label="Mini game: a ship blasts rocks labeled with business problems, and each hit reveals the fix."></canvas>
-      <div class="gbtns" id="gBtns"><button class="btn gstart" type="button" id="astStart">Press start</button><button class="btn gstart gsim" type="button" id="astSim">Simulate 3x</button></div>
+      <div class="gbtns" id="gBtns"><button class="btn gstart" type="button" id="astStart">Press start</button><button class="btn gstart gsim" type="button" id="astSim">Do it for me</button></div>
       <div class="gcol good"><div class="gh">Wins <em id="gGoodN">0</em></div><ul id="gGood"><li class="empty">Fixes land here</li></ul></div></div>
     </div>
-    <p class="ghelp">Desktop: aim with the mouse and click to fire, or use arrow keys and space. Phone: tap where you want to shoot. No time? Hit Simulate 3x and watch the autopilot clear the board.</p>
+    <p class="ghelp">Desktop: aim with the mouse and click to fire, or use arrow keys and space. Phone: tap where you want to shoot. No time? Hit "Do it for me" and watch the autopilot clear the board.</p>
   </div>
 </div></section>
 
@@ -1343,11 +1343,11 @@ const draw=()=>{
   c.textAlign='left';c.font=`10px ${PF}`;c.fillStyle='#FAFAFA';c.fillText('SCORE '+String(score).padStart(5,'0'),14,24);
   for(let i=0;i<lives;i++)tri(W-24-i*22,20,-Math.PI/2,.7,'#E2C48F');
   if(sim&&st==='play'){c.textAlign='right';c.font=`9px ${PF}`;c.fillStyle='#4FD1FF';c.fillText('AUTOPILOT 3X',W-14,44)}
-  if(st==='over'){c.fillStyle='rgba(3,5,12,.78)';c.fillRect(0,0,W,H);c.textAlign='center';c.font=`${sim?13:20}px ${PF}`;c.fillStyle=sim?'#7CFF6B':'#FF4FD8';c.fillText(sim?'ALL SILOS CLEARED':'GAME OVER',W/2,H/2-30);c.font=`10px ${PF}`;c.fillStyle='#FAFAFA';c.fillText('SILOS CLEARED: '+score,W/2,H/2)}
-  if(st==='idle'){c.fillStyle='rgba(3,5,12,.78)';c.fillRect(0,0,W,H);c.textAlign='center';let fz=22;const mw=W>600?W*.44:W*.86;do{c.font=`${fz}px ${PF}`;fz--}while(fz>10&&c.measureText('BLAST THE SILOS').width>mw);c.fillStyle='#E2C48F';c.fillText('BLAST THE SILOS',W/2,H/2-40)}
+  if(st==='over'){c.fillStyle='rgba(3,5,12,.78)';c.fillRect(0,0,W,H);c.textAlign='center';c.font=`${sim?13:20}px ${PF}`;c.fillStyle=sim?'#7CFF6B':'#FF4FD8';c.fillText(sim?'ALL CLEAR':'GAME OVER',W/2,H/2-30);c.font=`10px ${PF}`;c.fillStyle='#FAFAFA';c.fillText('BOTTLENECKS CLEARED: '+score,W/2,H/2)}
+  if(st==='idle'){c.fillStyle='rgba(3,5,12,.78)';c.fillRect(0,0,W,H);c.textAlign='center';let fz=22;const mw=W>600?W*.44:W*.86;do{c.font=`${fz}px ${PF}`;fz--}while(fz>10&&c.measureText('BLAST THE BOTTLENECKS').width>mw);c.fillStyle='#E2C48F';c.fillText('BLAST THE BOTTLENECKS',W/2,H/2-40)}
 };
 const loop=t=>{const f=last?Math.min((t-last)/16.67,3):1;last=t;if(st==='play'&&vis&&!document.hidden){const n=sim?3:1;for(let i=0;i<n&&st==='play';i++)step(f)}draw();
-  if(st==='over'){firing=false;aim=null;btn.textContent='Play again';sbtn.textContent='Simulate again';btns.style.display='';cancelAnimationFrame(raf);raf=0;last=0;return}
+  if(st==='over'){firing=false;aim=null;btn.textContent='Play again';sbtn.textContent='Do it for me again';btns.style.display='';cancelAnimationFrame(raf);raf=0;last=0;return}
   raf=requestAnimationFrame(loop)};
 const go=s=>{sim=!!s;reset();st='play';btns.style.display='none';last=0;if(!raf)raf=requestAnimationFrame(loop)};
 btn.addEventListener('click',()=>go(false));sbtn.addEventListener('click',()=>go(true));
