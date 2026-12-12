@@ -218,8 +218,8 @@ li::marker{color:var(--brass)}
 .bigq.in .w{opacity:1;transform:none}
 .bigq .auto{background:linear-gradient(90deg,#4FD1FF,#FF4FD8,#7CFF6B,#4FD1FF);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bqs 6s linear infinite}
 @keyframes bqs{to{background-position:300% 0}}
-.bigq .qm{color:#E2C48F;text-shadow:0 0 30px rgba(226,196,143,.55)}.bigq.in .qm{animation:bqm 2.8s ease-in-out 1.4s infinite}
-@keyframes bqm{50%{text-shadow:0 0 60px rgba(226,196,143,.95),0 0 18px rgba(255,79,216,.5)}}
+.bigq .qm{color:#E2C48F}.bigq.in .qm{animation:bqm 2.8s ease-in-out 1.4s infinite}
+@keyframes bqm{50%{color:#FFF1D2}}
 .bqt{font:500 clamp(15px,1.6vw,20px)/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#7CFF6B;margin:0 0 18px;min-height:1.4em}.bqp{color:#E2C48F}
 .bqc{display:inline-block;width:.55em;height:1.05em;vertical-align:-.15em;background:#7CFF6B;margin-left:2px;animation:bqb 1s steps(1) infinite}@keyframes bqb{50%{opacity:0}}
 .wtop{display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,24vw,300px);gap:24px;align-items:center}
@@ -597,13 +597,33 @@ body.simple #simple{display:block}
 
 /* steps: big, bold, one per screen-ish, revealed by scroll */
 #wand .steps{display:block;border:0;margin:clamp(40px,8vh,90px) 0 0!important}
+@media(min-width:900px){#wand .steps h3{white-space:nowrap}}
 #wand .steps>div{min-height:62vh;display:flex;flex-direction:column;justify-content:center;padding:4vh 0!important;border:0!important}
 #wand .steps i{width:clamp(48px,5vw,72px);height:clamp(48px,5vw,72px);font-size:clamp(22px,2.4vw,34px);border-width:2px;margin-bottom:18px;box-shadow:0 0 24px rgba(226,196,143,.25)}
-#wand .steps h3{font-size:clamp(42px,7vw,108px);line-height:1.02;letter-spacing:-.025em;margin:0 0 16px;max-width:16ch;color:#FAFAFA;perspective:600px}
+#wand .steps h3{font-size:clamp(42px,6.6vw,104px);line-height:1.02;letter-spacing:-.025em;margin:0 0 16px;max-width:none;color:#FAFAFA;perspective:600px}
 #wand .steps h3 .sw{display:inline-block}
 #wand .steps>div:nth-child(1) h3 .sw:nth-child(3),#wand .steps>div:nth-child(2) h3 .sw:last-child,#wand .steps>div:nth-child(3) h3 .sw:nth-child(5){background:linear-gradient(90deg,#4FD1FF,#FF4FD8,#7CFF6B,#4FD1FF);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bqs 6s linear infinite}
 #wand .steps p{font:500 clamp(17px,1.7vw,24px)/1.45 Inter,Arial,sans-serif;color:#CFCFD4;max-width:36ch;text-shadow:0 1px 12px #000}
 @media(max-width:700px){#wand .steps>div{min-height:48vh}}
+
+/* problem clusters live in the background, no box */
+#problem .see{background:transparent;border:0;box-shadow:none;position:relative;padding:0}
+#problem .see::before{content:'';position:absolute;inset:-6% -8%;background:radial-gradient(closest-side,rgba(3,3,10,.85),rgba(3,3,10,.45) 60%,rgba(3,3,10,0));z-index:-1;pointer-events:none}
+#problem .seecap{text-shadow:0 1px 12px #000,0 0 4px #000}
+#cosmos{transform-origin:65% 50%}
+
+/* big bold headlines everywhere, like the wish question */
+main section:not(.hero):not(#brain):not(#problem):not(#origin) h2:not(.bigq){font-size:clamp(40px,6.4vw,100px);line-height:1.02;letter-spacing:-.025em;max-width:20ch;text-wrap:balance;margin-bottom:22px}
+#contact h2{font-size:clamp(38px,5vw,80px)!important}
+main section .lead{font-size:clamp(18px,1.6vw,23px)}
+@media(min-width:1000px){#problem h2{font-size:clamp(36px,3.9vw,60px)!important;letter-spacing:-.02em;line-height:1.03}}
+#brain h2{letter-spacing:-.02em}
+#problem{overflow-x:clip}
+
+#wand .tagl{font:600 clamp(44px,7.4vw,118px)/1.02 var(--serif);letter-spacing:-.025em;color:#FAFAFA;margin:4vh 0 10vh;min-height:40vh;display:flex;flex-wrap:wrap;align-content:center;gap:0 .26em;perspective:700px}
+#wand .tagl .tw{display:inline-block}
+#wand .tagl .g{background:linear-gradient(90deg,#4FD1FF,#FF4FD8,#7CFF6B,#4FD1FF);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bqs 6s linear infinite}
+#wand .tagl .g2{color:#E2C48F}
 </style>
 </head>
 <body>
@@ -670,6 +690,7 @@ body.simple #simple{display:block}
   <p class="bqt" aria-hidden="true"><span class="bqp">&gt;</span> <span id="bqtype"></span><i class="bqc"></i></p>
   <p class="lead">You get three wishes. I grant the top one as your first working system. The other two become your roadmap. Together they build your company brain.</p>
   <div class="steps" id="steps"></div>
+  <p class="tagl" id="tagl"><span class="tw">Your</span> <span class="tw g">Wish</span> <span class="tw">is</span> <span class="tw">My</span> <span class="tw g2">Deliverable.</span></p>
   <div class="sheet">
     <div>
       <h3>Start your wish list</h3>
@@ -826,12 +847,13 @@ body.simple #simple{display:block}
   </div>
 </div></section>
 </main>
-<footer><div class="wrap"><span>Conner Ward Consulting</span><span>Operations, systems and AI coordination for growing operators</span></div></footer>
+<footer><div class="wrap"><span>Conner Ward Consulting &middot; <i>Your Wish is My Deliverable.</i></span><span>Operations, systems and AI coordination for growing operators</span></div></footer>
 
 <div id="simple" hidden>
   <div class="sp">
     <div class="sp-top"><b>Conner Ward Consulting</b><button class="modesw" type="button" data-mode="fun">Switch to the fun site</button></div>
     <h1>Integrated operating systems for multi-department and multi-location businesses, designed around how you actually run.</h1>
+    <p class="sp-tag" style="font:600 22px var(--serif);color:#B08D57;margin:6px 0 14px">Your Wish is My Deliverable.</p>
     <p class="sp-lead">Tell me three things you wish your business did on its own. I'll design the system that makes them real.</p>
 
     <h2>What I do</h2>
@@ -1285,13 +1307,18 @@ if(window.gsap&&window.ScrollTrigger&&!matchMedia('(max-width:0px)').matches){
   gsap.from(split(document.querySelector('.hero h1')),{yPercent:115,duration:1,ease:'power4.out',stagger:.06,delay:.15});
   /* scroll-driven text: headline words rise, then each sentence of the subtext pops in, tied to scroll position */
   const sents=el=>{if(el.children.length)return[el];const t=el.textContent.trim().match(/[^.!?]+[.!?]+["”]?(?=\s|$)|[^.!?]+$/g)||[el.textContent];el.innerHTML=t.map(x=>`<span class="sn">${esc(x.trim())}</span>`).join(' ');return[...el.querySelectorAll('.sn')]};
-  document.querySelectorAll('main>section:not(.hero):not(#brain)').forEach(sec=>{const h=sec.querySelector('h2:not(.bigq)')||sec.querySelector('h2');if(!h)return;
+  document.querySelectorAll('main section:not(.hero):not(#brain)').forEach(sec=>{const h=sec.querySelector('h2:not(.bigq)')||sec.querySelector('h2');if(!h)return;
     const k=sec.querySelector('.k'),leads=[...sec.querySelectorAll('.lead')].filter(l=>!l.closest('.bridge'));
     const tl=gsap.timeline({scrollTrigger:{trigger:k||h,start:'top 90%',end:'top 32%',scrub:.6}});
     if(k)tl.from(k,{opacity:0,x:-30,duration:.4});
     if(!h.classList.contains('bigq'))tl.from(split(h),{yPercent:115,opacity:0,stagger:.06,duration:.5,ease:'power2.out'},'<.1');
     leads.forEach(l=>tl.from(sents(l),{opacity:.05,y:0,stagger:.45,duration:.5,ease:'none'},'>-.1'))});
-  document.querySelectorAll('main>section:not(#brain) .bridge').forEach(b=>gsap.from(b,{opacity:0,y:30,scale:.94,ease:'none',scrollTrigger:{trigger:b,start:'top 98%',end:'top 72%',scrub:.5}}));
+  /* zoom into the background as the problem arrives; clusters emerge from it */
+  gsap.timeline({scrollTrigger:{trigger:'#problem',start:'top bottom',end:'top 15%',scrub:.8}})
+    .fromTo('#cosmos',{scale:1},{scale:1.45,ease:'power1.in'},0)
+    .from('#seeCv',{scale:.35,opacity:0,filter:'blur(8px)',ease:'power2.out'},.15);
+  gsap.fromTo('#cosmos',{scale:1.45},{scale:1,ease:'power1.out',immediateRender:false,scrollTrigger:{trigger:'#problem',start:'bottom 85%',end:'bottom top',scrub:.8}});
+  document.querySelectorAll('main section:not(#brain) .bridge').forEach(b=>gsap.from(b,{opacity:0,y:30,scale:.94,ease:'none',scrollTrigger:{trigger:b,start:'top 98%',end:'top 72%',scrub:.5}}));
   document.querySelectorAll('#brain h2,.fp h3').forEach(h=>gsap.from(split(h),{yPercent:115,duration:.85,ease:'power3.out',stagger:.045,scrollTrigger:{trigger:h,start:'top 88%'}}));
   /* hero exit: the integrated brain comes apart into uneven departments */
   const hs=document.querySelector('.art svg'),HC=[330,226],NP=[[300,300],[392,118],[168,150],[380,392],[500,210],[462,340]];
@@ -1326,6 +1353,7 @@ if(window.gsap&&window.ScrollTrigger&&!matchMedia('(max-width:0px)').matches){
   });
   gsap.to('.screen',{yPercent:-10,ease:'none',scrollTrigger:{trigger:'#command',start:'top bottom',end:'bottom top',scrub:true}});
   gsap.fromTo('.fp',{backgroundPosition:'0% 0%'},{backgroundPosition:'100% 100%',ease:'none',scrollTrigger:{trigger:'.fp',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.from('#tagl .tw',{yPercent:90,opacity:0,rotationX:-60,scale:.9,stagger:.15,ease:'power2.out',scrollTrigger:{trigger:'#tagl',start:'top 90%',end:'top 35%',scrub:.6}});
   document.querySelectorAll('.steps>div').forEach(st=>gsap.timeline({scrollTrigger:{trigger:st,start:'top 88%',end:'top 38%',scrub:.6}})
     .from(st.querySelector('i'),{scale:0,rotation:-120,opacity:0,duration:.35,ease:'back.out(2)'})
     .from(st.querySelectorAll('.sw'),{yPercent:80,opacity:0,rotationX:-50,stagger:.12,duration:.4,ease:'power2.out'},'<.1')
