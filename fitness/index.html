@@ -4,14 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Conner Ward Consulting · Scoreboard edition</title>
-<meta name="claude:search" content="A fitness-styled alternative mockup of a consulting website, laid out like a performance dashboard. Visitors slide from today to integrated on a business fitness score, a department leaderboard, a location leaderboard that updates week by week, and a three-wish offer they can text in. Black, white and brass with neon lime, cyan and magenta accents, like a gym scoreboard or fitness tracker app.">
+<meta name="claude:search" content="A fitness-styled alternative mockup of a consulting website, laid out like a performance dashboard. Visitors slide from today to integrated on a business fitness score, a department leaderboard, a location leaderboard that updates week by week, and a three-wish offer they can text in. Black and white with neon lime, cyan and magenta accents, like a gym scoreboard or fitness tracker app.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0A0A0A;--card:#141414;--line:#262626;--ink:#F5F3EE;--dim:#A3A09A;--brass:#C9A46A;--lime:#7CFF6B;--cyan:#4FD1FF;--mag:#FF4FD8;--num:'Barlow Condensed',Impact,'Arial Narrow',sans-serif}
+:root{color-scheme:dark;--bg:#0A0A0A;--card:#141414;--line:#262626;--ink:#F5F3EE;--dim:#A3A09A;--lime:#7CFF6B;--grad:linear-gradient(100deg,#4FD1FF,#FF4FD8,#7CFF6B,#4FD1FF);--cyan:#4FD1FF;--mag:#FF4FD8;--num:'Barlow Condensed',Impact,'Arial Narrow',sans-serif}
 *{box-sizing:border-box;min-width:0}
+@keyframes shim{to{background-position:300% 0}}
+.gt{background:var(--grad);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 6s linear infinite}
 html{scroll-padding-top:64px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -22,12 +24,12 @@ h3{font-size:22px}
 p{margin:0}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 section{padding:72px 0;border-top:1px solid var(--line)}
-.kick{font-size:14px;color:var(--brass);font-weight:600;margin-bottom:10px}
+.kick{font-size:14px;color:var(--cyan);font-weight:600;margin-bottom:10px}
 .lead{color:var(--dim);font-size:17px;max-width:62ch;margin-top:14px}
 .demo{font-size:13px;color:var(--dim);margin-top:14px}
 .demo::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-right:7px;vertical-align:1px;box-shadow:0 0 8px var(--lime)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--brass);color:#0A0A0A;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid #3a3a3a}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--grad);background-size:300% 100%;animation:shim 6s linear infinite;color:#0A0A0A;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;box-shadow:0 0 22px rgba(255,79,216,.28)}
+.btn.ghost{background:transparent;animation:none;box-shadow:none;color:var(--ink);border:1px solid #3a3a3a}
 .btn:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
 .seg button{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:none;color:var(--dim);font:600 14px Inter,sans-serif;cursor:pointer}
@@ -36,8 +38,8 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 .spec .ends{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--dim);margin-bottom:6px}
 .spec .ends span:last-child{color:var(--lime)}
 .spec input{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
-.spec input::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--mag),var(--brass),var(--lime))}
-.spec input::-moz-range-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--mag),var(--brass),var(--lime))}
+.spec input::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--mag),var(--cyan),var(--lime))}
+.spec input::-moz-range-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--mag),var(--cyan),var(--lime))}
 .spec input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--ink);border:3px solid #0A0A0A;box-shadow:0 0 0 2px var(--ink),0 0 14px rgba(255,255,255,.4)}
 .spec input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--ink);border:3px solid #0A0A0A}
 .live .bar i{transition:none}
@@ -47,14 +49,14 @@ header{position:sticky;top:0;z-index:10;background:rgba(10,10,10,.86);backdrop-f
 header.hide{transform:translateY(-100%)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
 .logo{font-family:var(--num);font-size:22px;font-weight:700;text-decoration:none}
-.logo b{color:var(--brass)}
+.logo b{color:var(--lime)}
 header .btn{min-height:40px;padding:0 16px;font-size:14px}
 
 /* hero */
 .hero{padding:44px 0 64px;border:0}
 .hero .wrap{display:grid;gap:36px;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center}
 .hero .sub{font-size:19px;color:var(--ink);margin-top:18px;max-width:46ch}
-.hero .sub b{color:var(--brass);font-weight:600}
+.hero .sub b{color:var(--lime);font-weight:600}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
 .score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
@@ -91,8 +93,8 @@ header .btn{min-height:40px;padding:0 16px;font-size:14px}
 .set{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .set label{font-family:var(--num);font-size:20px;line-height:1}
 .set label small{display:block;font-family:Inter,sans-serif;font-size:12px;color:var(--dim);margin-top:4px;font-weight:500}
-.set:first-child{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass) inset}
-.set:first-child small{color:var(--brass)}
+.set:first-child{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime) inset}
+.set:first-child small{color:var(--lime)}
 .set input{width:100%;min-height:46px;background:#0d0d0d;border:1px solid #2c2c2c;border-radius:10px;color:var(--ink);font:16px Inter,sans-serif;padding:0 12px}
 .set input::placeholder{color:#6d6a65}
 #wishMsg{font-size:14px;color:var(--lime);min-height:22px;margin-top:10px}
@@ -101,7 +103,7 @@ header .btn{min-height:40px;padding:0 16px;font-size:14px}
 .plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
 .phase{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
 .phase .tag{font-size:13px;color:var(--dim);font-weight:600}
-.phase .price{font-family:var(--num);font-size:40px;line-height:1;color:var(--brass)}
+.phase .price{font-family:var(--num);font-size:40px;line-height:1;color:var(--ink)}
 .phase .price.s{font-size:22px;color:var(--ink);line-height:1.15}
 .phase ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px;color:var(--dim)}
 .phase li::before{content:"✓";color:var(--lime);margin-right:8px;font-weight:700}
@@ -119,16 +121,16 @@ header .btn{min-height:40px;padding:0 16px;font-size:14px}
 .tile .now{font-family:var(--num);font-size:46px;line-height:1;color:var(--lime);font-variant-numeric:tabular-nums}
 .tile .unit{font-size:14px;color:var(--dim)}
 .locs{margin-top:44px}
-.real{margin-top:30px;border:1px solid var(--brass);border-radius:20px;padding:22px;background:linear-gradient(135deg,rgba(201,164,106,.16),rgba(201,164,106,.03));display:grid;gap:12px}
-.real .badge{justify-self:start;font-size:13px;font-weight:600;color:#0A0A0A;background:var(--brass);padding:4px 12px;border-radius:99px}
-.real .lbl{font-size:16px;color:var(--ink);font-weight:600}
+.real{margin-top:30px;border:3px solid transparent;border-radius:20px;padding:22px;background:linear-gradient(#F5F3EE,#F5F3EE) padding-box,var(--grad) border-box;background-size:100% 100%,300% 100%;animation:shim 6s linear infinite;color:#0A0A0A;box-shadow:0 0 30px rgba(79,209,255,.25);display:grid;gap:12px}
+.real .badge{justify-self:start;font-size:13px;font-weight:600;color:#F5F3EE;background:#0A0A0A;padding:4px 12px;border-radius:99px}
+.real .lbl{font-size:16px;color:#0A0A0A;font-weight:600}
 .real .ba{display:flex;align-items:baseline;gap:12px;margin-top:6px;flex-wrap:wrap}
-.real .was{font-family:var(--num);font-size:30px;color:#77736d;text-decoration:line-through;text-decoration-color:var(--mag)}
-.real .now{font-family:var(--num);font-size:68px;line-height:1;color:var(--brass);font-variant-numeric:tabular-nums}
-.real .unit{font-size:16px;color:var(--ink)}
-.real p{color:var(--dim);font-size:15px;margin-top:6px}
+.real .was{font-family:var(--num);font-size:30px;color:#8a867f;text-decoration:line-through;text-decoration-color:var(--mag)}
+.real .now{font-family:var(--num);font-size:68px;line-height:1;color:#0A0A0A;font-variant-numeric:tabular-nums}
+.real .unit{font-size:16px;color:#0A0A0A}
+.real p{color:#55524c;font-size:15px;margin-top:6px}
 .locs .ptitle{margin-bottom:14px}
-.wk{font-family:var(--num);font-size:22px;color:var(--brass);font-variant-numeric:tabular-nums}
+.wk{font-family:var(--num);font-size:22px;color:var(--cyan);font-variant-numeric:tabular-nums}
 .lboard{position:relative;list-style:none;margin:0;padding:0}
 .lboard li{position:absolute;left:0;right:0;height:48px;display:grid;grid-template-columns:28px minmax(0,1fr) 46px 52px;align-items:center;gap:12px;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .lboard .rk{font-family:var(--num);font-size:20px;color:var(--dim);text-align:center}
@@ -137,7 +139,7 @@ header .btn{min-height:40px;padding:0 16px;font-size:14px}
 .lboard .tr{font-size:13px;font-weight:600;text-align:right}
 .lboard .sc{font-family:var(--num);font-size:26px;text-align:right;font-variant-numeric:tabular-nums}
 .built{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px;margin-top:44px}
-.built h3{font-size:19px;color:var(--brass)}
+.built h3{font-size:19px;color:var(--ink)}
 .built ul{margin:8px 0 0;padding-left:18px;color:var(--dim);font-size:15px}
 
 /* who */
@@ -156,7 +158,7 @@ header .btn{min-height:40px;padding:0 16px;font-size:14px}
 
 /* contact */
 .contact{text-align:center;padding:84px 0 64px}
-.contact .num{display:block;font-family:var(--num);font-size:clamp(44px,11vw,84px);color:var(--brass);text-decoration:none;margin:18px 0 6px;font-variant-numeric:tabular-nums}
+.contact .num{display:block;font-family:var(--num);font-size:clamp(44px,11vw,84px);color:var(--lime);text-decoration:none;margin:18px 0 6px;font-variant-numeric:tabular-nums}
 .contact p{color:var(--dim)}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13px;color:var(--dim)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -188,7 +190,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </head>
 <body>
 <header id="hdr"><div class="wrap">
- <a class="logo" href="#top">CW<b>C</b></a>
+ <a class="logo" href="#top">CW<b class="gt">C</b></a>
  <a class="btn" href="sms:+18584423171">Text me</a>
 </div></header>
 
@@ -196,7 +198,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="hero"><div class="wrap">
  <div>
   <h1>Integrated operating systems for multi-department and multi-location businesses, designed around how you actually run.</h1>
-  <p class="sub">Tell me <b>three things</b> you wish your business did on its own. I'll design the system that makes them real.</p>
+  <p class="sub">Tell me <b class="gt">three things</b> you wish your business did on its own. I'll design the system that makes them real.</p>
   <div class="cta">
    <a class="btn" href="#wishes">Start my three wishes</a>
    <a class="btn ghost" href="#proof">See the scoreboard</a>
@@ -207,7 +209,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="spec"><div class="ends"><span>Today</span><span>Integrated</span></div><input type="range" id="heroR" min="0" max="1000" value="0" aria-label="Slide from today to integrated"></div>
   <div class="score">
    <div class="ring">
-    <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#222" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#FF4FD8" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+    <svg viewBox="0 0 120 120"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop id="rs1" offset="0" stop-color="#FF4FD8"/><stop id="rs2" offset="1" stop-color="#4FD1FF"/></linearGradient></defs><circle cx="60" cy="60" r="52" fill="none" stroke="#222" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="url(#rg)" stroke-width="10" stroke-linecap="round" style="filter:drop-shadow(0 0 6px rgba(255,79,216,.45))" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
     <div class="val"><b id="scoreNum">0</b><small id="scoreTag">out of 100</small></div>
    </div>
    <div class="mets live" id="heroMets"></div>
@@ -219,7 +221,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section id="problem"><div class="wrap two">
  <div class="reveal">
-  <p class="kick">The problem</p>
+  <p class="kick"><span class="gt">The problem</span></p>
   <h2>Lopsided in speed, delivery, and communication.</h2>
   <p class="lead">Disjointed AI adoption creates lopsided departments and locations. One team speeds up with AI while the next still works by hand, so communication breaks down, handoffs stall, and the business moves at the pace of its slowest adopter.</p>
  </div>
@@ -234,7 +236,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section id="wishes"><div class="wrap">
  <div class="reveal">
-  <p class="kick">The offer</p>
+  <p class="kick"><span class="gt">The offer</span></p>
   <h2>Three wishes. Top one gets built first.</h2>
   <p class="lead">The other two become your roadmap. Type them in and text them to me.</p>
  </div>
@@ -249,7 +251,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section id="plan"><div class="wrap">
  <div class="reveal">
-  <p class="kick">Engagements</p>
+  <p class="kick"><span class="gt">Engagements</span></p>
   <h2>Three phases, each one paid for by the last.</h2>
  </div>
  <div class="plan" id="planList"></div>
@@ -258,12 +260,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section id="proof"><div class="wrap">
  <div class="reveal">
-  <p class="kick">Proof</p>
+  <p class="kick"><span class="gt">Proof</span></p>
   <h2>Built and running in multi-location operations.</h2>
   <p class="lead">Every system ships with a scoreboard, so you see the change week by week.</p>
  </div>
  <div class="real reveal">
-  <span class="badge">Real result</span>
+  <span class="badge">✓ Real result</span>
   <div><span class="lbl">Staff onboarding and training</span>
    <div class="ba"><span class="was">6 weeks</span><span class="now" id="realNum" data-v="6">6</span><span class="unit">weeks</span></div>
    <p>An integrated training and onboarding program.</p></div>
@@ -279,19 +281,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section id="who"><div class="wrap">
  <div class="reveal">
-  <p class="kick">Who I help</p>
+  <p class="kick"><span class="gt">Who I help</span></p>
   <h2>Fitness is where I trained. Systems are how I think.</h2>
  </div>
  <div class="who">
-  <div class="panel reveal"><p class="kick">Bread and butter</p><h3>Fitness and wellness operators</h3><p>Multi-location studios, clinics, med spas and equipment makers. My education and operating experience, and where I go deepest.</p></div>
-  <div class="panel reveal"><p class="kick">Any business, $2M to $50M</p><h3>The human body is the ultimate system</h3><p>A business runs on the same principles. My core skill is first-principles thinking and systems architecture.</p>
+  <div class="panel reveal"><p class="kick"><span class="gt">Bread and butter</span></p><h3>Fitness and wellness operators</h3><p>Multi-location studios, clinics, med spas and equipment makers. My education and operating experience, and where I go deepest.</p></div>
+  <div class="panel reveal"><p class="kick"><span class="gt">Any business, $2M to $50M</span></p><h3>The human body is the ultimate system</h3><p>A business runs on the same principles. My core skill is first-principles thinking and systems architecture.</p>
    <div class="chips"><span>Signals</span><span>Feedback loops</span><span>Load</span><span>Adaptation</span></div></div>
  </div>
 </div></section>
 
 <section id="me"><div class="wrap">
  <div class="reveal">
-  <p class="kick">Who I am</p>
+  <p class="kick"><span class="gt">Who I am</span></p>
   <h2>Operator turned builder.</h2>
  </div>
  <ol class="log" id="log"></ol>
@@ -299,7 +301,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="contact"><div class="wrap reveal">
  <h2>Bring three wishes. Leave with a ranked plan.</h2>
- <a class="num" href="sms:+18584423171">(858) 442-3171</a>
+ <a class="num gt" href="sms:+18584423171">(858) 442-3171</a>
  <p>Conner Ward. Text me your top wish.</p>
 </div></section>
 </main>
@@ -321,7 +323,7 @@ const count=(el,to,ms=1000,dec=0)=>{const from=+el.dataset.v||0,t0=performance.n
 /* spectrum sliders: auto-sweep, drag to take over */
 const lerp=(a,b,t)=>a+(b-a)*t;
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-const mix=t=>{const st=[[0,'#FF4FD8'],[.5,'#C9A46A'],[1,'#7CFF6B']];const k=t<.5?0:1,u=(t-st[k][0])/.5,A=hex(st[k][1]),B=hex(st[k+1][1]);return`rgb(${A.map((x,i)=>Math.round(lerp(x,B[i],u))).join(',')})`};
+const mix=t=>{const st=[[0,'#FF4FD8'],[.5,'#4FD1FF'],[1,'#7CFF6B']];const k=t<.5?0:1,u=(t-st[k][0])/.5,A=hex(st[k][1]),B=hex(st[k+1][1]);return`rgb(${A.map((x,i)=>Math.round(lerp(x,B[i],u))).join(',')})`};
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const spectrum=(input,render)=>{let t=0,dir=1,hold=0,auto=!reduce,idle=0,last=0,vis=false;
  const set=v=>{t=Math.max(0,Math.min(1,v));input.value=Math.round(t*1000);render(t)};
@@ -338,7 +340,7 @@ const H0=[88,41,33],H1=[93,90,89],mc=['var(--cyan)','var(--lime)','var(--mag)'],
 $('#heroMets').innerHTML=hn.map((m,i)=>`<div class="met"><div class="row"><span>${m}</span><b>0</b></div><div class="bar"><i style="--c:${mc[i]}"></i></div></div>`).join('');
 const hm=[...document.querySelectorAll('#heroMets .met')],arc=$('#arc');
 spectrum($('#heroR'),t=>{const e=t*t*(3-2*t);const v=H0.map((x,i)=>Math.round(lerp(x,H1[i],e)));
- const sc=Math.round(lerp(54,91,e));$('#scoreNum').textContent=sc;arc.style.strokeDashoffset=326.7*(1-sc/100);arc.style.stroke=mix(t);
+ const sc=Math.round(lerp(54,91,e));$('#scoreNum').textContent=sc;arc.style.strokeDashoffset=326.7*(1-sc/100);$('#rs1').setAttribute('stop-color',mix(Math.max(0,t-.35)));$('#rs2').setAttribute('stop-color',mix(Math.min(1,t+.35)));
  hm.forEach((el,i)=>{el.querySelector('b').textContent=v[i];el.querySelector('i').style.setProperty('--w',v[i]+'%')})});
 
 /* department leaderboard */
@@ -346,7 +348,7 @@ const DN=['Sales','Marketing','Front desk','Operations','Finance'],D0=[94,86,47,
 $('#dept').innerHTML=DN.map((d,i)=>`<li><span class="rk">${i+1}</span><div><span class="nm">${d}</span><div class="bar"><i></i></div></div><span class="sc">0</span></li>`).join('');
 const drows=[...document.querySelectorAll('#dept li')];
 spectrum($('#deptR'),t=>{const e=t*t*(3-2*t);const v=D0.map((x,i)=>Math.round(lerp(x,D1[i],e)));
- drows.forEach((li,i)=>{const c=v[i]>=80?'var(--lime)':v[i]>=45?'var(--brass)':'var(--mag)';const bi=li.querySelector('i');bi.style.setProperty('--w',v[i]+'%');bi.style.setProperty('--c',c);li.querySelector('.sc').textContent=v[i]});
+ drows.forEach((li,i)=>{const c=v[i]>=80?'var(--lime)':v[i]>=45?'var(--cyan)':'var(--mag)';const bi=li.querySelector('i');bi.style.setProperty('--w',v[i]+'%');bi.style.setProperty('--c',c);li.querySelector('.sc').textContent=v[i]});
  const lo=Math.min(...v),gap=Math.max(...v)-lo;$('#deptCap').innerHTML=`Gap between fastest and slowest: <b>${gap} points.</b> `+(gap<15?'Everyone moves together.':`The business runs at ${lo}.`)});
 
 /* wishes */
@@ -375,7 +377,7 @@ const rows=[...lb.children];let wk=0,prev=start.slice(),lbT=0;
 const lbScore=(i,w)=>{const p=w/(W-1),e=1-(1-p)**2;const wob=Math.sin((w+1)*(i+2)*1.7)*3*(1-p);return Math.round(start[i]+(end[i]-start[i])*e+wob)};
 const renderLB=()=>{const s=L.map((_,i)=>lbScore(i,wk));const order=s.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]);
  order.forEach(([v,i],r)=>{const li=rows[i];li.style.transform=`translateY(${r*RH}px)`;li.querySelector('.rk').textContent=r+1;
-  const c=v>=85?'var(--lime)':v>=60?'var(--brass)':'var(--mag)';const bi=li.querySelector('i');bi.style.setProperty('--w',v+'%');bi.style.setProperty('--c',c);
+  const c=v>=85?'var(--lime)':v>=60?'var(--cyan)':'var(--mag)';const bi=li.querySelector('i');bi.style.setProperty('--w',v+'%');bi.style.setProperty('--c',c);
   const d=v-prev[i],tr=li.querySelector('.tr');tr.textContent=wk===0?'':(d>0?'▲'+d:d<0?'▼'+(-d):'·');tr.style.color=d>0?'var(--lime)':d<0?'var(--mag)':'var(--dim)';
   count(li.querySelector('.sc'),v,600)});
  prev=s;$('#wk').textContent='Week '+(wk+1)};
@@ -392,7 +394,7 @@ $('#built').innerHTML=work.map((w,i)=>`<div class="${i>3?'x':''}"><h3>${w[0]}</h
 
 /* log */
 const log=[['Studied it','MSc in exercise physiology. How the body, the ultimate system, works.','var(--cyan)'],
- ['Ran it','Owned and ran a studio: the floor, the staff, the schedule, the numbers.','var(--brass)'],
+ ['Ran it','Owned and ran a studio: the floor, the staff, the schedule, the numbers.','var(--ink)'],
  ['Mapped it','Booking, payroll, CRM and billing, and every handoff where they broke.','var(--mag)'],
  ['Built it','Equipment software and integrations, automated reports, AI assistants, a command center.','var(--lime)']];
 $('#log').innerHTML=log.map(l=>`<li class="reveal" style="--c:${l[2]}"><div class="ck">✓</div><h3>${l[0]}</h3><p>${l[1]}</p></li>`).join('');
