@@ -434,7 +434,7 @@ body.simple #simple{display:block}
 .ch-btns .btn{min-width:150px;cursor:pointer}
 /* phone edition */
 @media(max-width:700px){
-#command,#work,#method,#problem .sym,.ghelp{display:none!important}
+#command,#work,#method,#problem .sym,.ghelp,#gym .runner,#gfloor{display:none!important}
 .on2 .lb.m{width:max-content;max-width:none;white-space:nowrap}.on2 .lb.m small{font-size:8px}.on2 .lb.m b{display:block;font-size:9px;line-height:1.7;background:none}
 .gcol{height:170px}
 .swipe{display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:84%;gap:12px!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;scroll-padding:0 16px;overscroll-behavior-x:contain}
@@ -448,10 +448,10 @@ body.simple #simple{display:block}
 .gym{margin-top:18px}
 .gym .cols.swipe{padding-top:96px;margin-top:0}
 .gfloor{flex-wrap:nowrap;justify-content:space-between;gap:4px;margin-top:22px}.gfloor svg{height:46px;width:auto}
-.inds.orbit{display:block!important;position:relative;height:350px;margin:10px -16px 0;overflow:hidden;touch-action:pan-y}
-.inds.orbit li{position:absolute;left:50%;top:50%;width:66%;margin:0;transition:none!important;will-change:transform,opacity;background:#0A0A0A!important}.inds.orbit li span{transition:opacity .25s}.inds.orbit li.far span{opacity:0}
-.inds.orbit .ring{position:absolute;left:50%;top:50%;width:92%;height:150px;border:1.5px solid rgba(226,196,143,.45);border-radius:50%;transform:translate(-50%,-50%) rotate(-8deg);box-shadow:0 0 18px rgba(226,196,143,.18),inset 0 0 18px rgba(226,196,143,.12);pointer-events:none}
-.inds.orbit .planet{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F3DDB0,#B08D57 45%,#5A4426 80%);box-shadow:0 0 40px rgba(226,196,143,.35);pointer-events:none}
+.fp{display:block!important}.inds.saturn{display:block!important;position:relative;height:350px;min-height:350px;margin:24px -16px 0;overflow:hidden;touch-action:pan-y}
+.inds.saturn li{position:absolute;left:50%;top:50%;width:66%;margin:0;transition:none!important;will-change:transform,opacity;background:#0A0A0A!important}.inds.saturn li span{transition:opacity .25s}.inds.saturn li.far span{opacity:0}
+.inds.saturn .oring{position:absolute;left:50%;top:50%;width:92%;height:150px;border:1.5px solid rgba(226,196,143,.45);border-radius:50%;transform:translate(-50%,-50%) rotate(-8deg);box-shadow:0 0 18px rgba(226,196,143,.18),inset 0 0 18px rgba(226,196,143,.12);pointer-events:none}
+.inds.saturn .oplanet{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F3DDB0,#B08D57 45%,#5A4426 80%);box-shadow:0 0 40px rgba(226,196,143,.35);pointer-events:none}
 }
 </style>
 </head>
@@ -948,7 +948,7 @@ const pos=()=>{MOB=innerWidth<=700;const {w,h,L}=per();runners.forEach(r=>place(
 const tick=t=>{raf=0;if(!vis)return;const dt=lt?Math.min(t-lt,50):16;lt=t;runners.forEach(r=>r.d+=dt*.11*r.sp);pos();raf=requestAnimationFrame(tick)};
 measure();pos();
 if(RM){gym.querySelectorAll('svg').forEach(v=>v.pauseAnimations&&v.pauseAnimations())}
-else if('IntersectionObserver' in window){new IntersectionObserver(es=>{vis=es[0].isIntersecting;lt=0;if(vis){measure();if(!raf)raf=requestAnimationFrame(tick)}}).observe(gym)}
+else if('IntersectionObserver' in window){new IntersectionObserver(es=>{vis=es[0].isIntersecting&&innerWidth>700;lt=0;if(vis){measure();if(!raf)raf=requestAnimationFrame(tick)}}).observe(gym)}
 addEventListener('resize',()=>{measure();pos()});
 }
 
@@ -1404,10 +1404,10 @@ h.addEventListener('focusin',()=>h.classList.remove('hide'))})();
 /* phone: business types orbit like Saturn's rings */
 (()=>{if(!matchMedia('(max-width:700px)').matches)return;const ul=document.getElementById('inds');if(!ul)return;
 const start=()=>{const li=[...ul.querySelectorAll('li')];if(!li.length)return setTimeout(start,200);
- ul.classList.add('orbit');const ring=document.createElement('div');ring.className='ring';const pl=document.createElement('div');pl.className='planet';ul.prepend(ring,pl);pl.style.zIndex=50;
+ ul.classList.add('saturn');const ring=document.createElement('div');ring.className='oring';const pl=document.createElement('div');pl.className='oplanet';ul.prepend(ring,pl);pl.style.zIndex=50;
  const n=li.length,tilt=-8*Math.PI/180,ct=Math.cos(tilt),stt=Math.sin(tilt);let base=0,vel=0,last=0,vis=false,raf=0,drag=null;
  const lay=()=>{const A=ul.clientWidth*.40,B=88;li.forEach((el,i)=>{const t=base+i*2*Math.PI/n,x0=Math.sin(t)*A,y0=Math.cos(t)*B,x=x0*ct-y0*stt,y=x0*stt+y0*ct,d=(Math.cos(t)+1)/2;
-   el.style.transform=`translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${(.38+.62*d*d).toFixed(3)})`;el.style.opacity=(.08+.92*d*d*d).toFixed(2);el.style.zIndex=Math.round(d*100);el.classList.toggle('far',d<.82)})};
+   el.style.transform=`translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${(.38+.62*d*d).toFixed(3)})`;el.style.opacity=(.08+.92*d*d*d).toFixed(2);el.style.zIndex=Math.round(d*100);el.classList.toggle('far',d<.93)})};
  const tick=t=>{raf=0;if(!vis)return;const dt=last?Math.min(t-last,50):16;last=t;if(!drag){base+=dt*0.00021+vel;vel*=.94}lay();raf=requestAnimationFrame(tick)};
  ul.addEventListener('pointerdown',e=>{drag={x:e.clientX,b:base,lx:e.clientX};ul.setPointerCapture&&ul.setPointerCapture(e.pointerId)});
  ul.addEventListener('pointermove',e=>{if(!drag)return;base=drag.b+(e.clientX-drag.x)*.012;vel=(e.clientX-drag.lx)*.004;drag.lx=e.clientX});
