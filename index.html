@@ -13,7 +13,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:0px){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip}
 a{color:inherit}
 h1,h2,h3{font-family:var(--serif);font-weight:600;color:var(--head);margin:0;letter-spacing:-.01em;text-wrap:balance}
@@ -153,7 +153,7 @@ li::marker{color:var(--brass)}
 @keyframes gpf{30%{transform:scale(1.12) translateY(-14px)}}
 .genie.poof .g-spark path{animation:gsp .45s ease-in-out 3}
 @media(max-width:760px){.wtop{grid-template-columns:1fr}.genie{width:200px;margin:0 auto;order:-1}}
-@media(prefers-reduced-motion:reduce){.genie *{animation:none!important}}
+@media(max-width:0px){.genie *{animation:none!important}}
 .sheet{margin-top:48px;background:#F7F4EE;color:#1A2233;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px)}
 .sheet h3{color:#14213D;font-size:24px}
 .sheet p{color:#5B6472;font-size:15.5px}
@@ -255,7 +255,7 @@ dialog::backdrop{background:rgba(14,24,48,.72)}
 .inds span:before{content:"First wish: ";color:#E2C48F}
 @media(max-width:860px){.fp{grid-template-columns:1fr}}
 /* motion */
-@media(prefers-reduced-motion:no-preference){
+@media(min-width:0px){
 .anim .rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease-out,transform .55s ease-out}
 .anim .rv.in{opacity:1;transform:none}
 .anim #links path{stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1.1s ease-out}
@@ -274,7 +274,7 @@ dialog::backdrop{background:rgba(14,24,48,.72)}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}.w>span{display:inline-block}
 #glow{display:none;position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(176,141,87,.16),rgba(176,141,87,0) 65%);pointer-events:none;z-index:4;mix-blend-mode:screen}
 .fp{background-image:radial-gradient(circle at 20% 20%,rgba(176,141,87,.18),transparent 45%),radial-gradient(circle at 80% 80%,rgba(176,141,87,.10),transparent 40%);background-size:200% 200%}
-@media(prefers-reduced-motion:no-preference){.anim .btn:hover{transform:none}}
+@media(min-width:0px){.anim .btn:hover{transform:none}}
 /* hyperspace */
 .hint{text-align:center;color:#AEB6C6;font-size:14px;margin:6px 0 0}
 .dn{cursor:pointer;outline:none}.dn:hover rect,.dn:focus-visible rect{fill:#22345E;stroke:#E2C48F;stroke-width:2}
@@ -284,7 +284,7 @@ dialog::backdrop{background:rgba(14,24,48,.72)}
 .dfoot{padding:0 24px 24px}
 #dept[open]{animation:arrive .5s cubic-bezier(.2,.8,.2,1)}
 @keyframes arrive{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){#dept[open]{animation:none}}
+@media(max-width:0px){#dept[open]{animation:none}}
 /* arcade */
 .arcade{background:#05070F;color:#DCE0EA}#origin{position:relative;z-index:4}
 .arcade h2{color:#F7F4EE}.arcade .lead{color:#C9CEDA}#origin h2,#origin .lead{max-width:none}
@@ -326,7 +326,7 @@ dialog::backdrop{background:rgba(14,24,48,.72)}
 .cap8 span{color:#C9CEDA;font-size:16px}
 .arow{padding:0 4px 6px}.arow .btn.ghost{color:#F7F4EE}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(prefers-reduced-motion:reduce){.sr{position:static;width:auto;height:auto;clip:auto;margin-top:20px;color:#C9CEDA}}
+@media(max-width:0px){.sr{position:static;width:auto;height:auto;clip:auto;margin-top:20px;color:#C9CEDA}}
 /* solar system */
 #dept{max-width:none;max-height:none;width:100vw;height:100dvh;margin:0;padding:0;background:#03050C;color:#DCE0EA;border:0}
 #dept::backdrop{background:#03050C}
@@ -752,7 +752,7 @@ const place=a=>{
   });
 };
 place(0);
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+if(!matchMedia('(max-width:0px)').matches){
   let ang=0,last=0,kick=0,sy=window.scrollY;
   window.addEventListener('scroll',()=>{const y=window.scrollY;kick+=Math.max(-40,Math.min(40,y-sy))*.004;sy=y},{passive:true});
   const tick=t=>{const dt=last?Math.min(t-last,100):0;last=t;kick*=.92;ang+=dt*2*Math.PI/45000+kick*.1;place(ang);requestAnimationFrame(tick)};
@@ -762,7 +762,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 {const IC={c:'<path d="M3 20h18M5 20V10l7-5 7 5v10M9 20v-6h6v6"/>',p:'<rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V4h8v3M3 12h18"/>',d:'<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',m:'<path d="M12 4v16M4 12h16"/><circle cx="12" cy="12" r="9"/>',l:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l2.5 8.5M16 7.5l-2.5 8.5M8.5 6h7"/>',f:'<path d="M3 20V9l5 3V9l5 3V9l5 3v8zM18 20V4h3v16"/>'};
 const I=[['c','Contractors and trades','Change orders captured in the field, priced by morning.'],['p','Professional service firms','Intake to proposal without retyping a thing.'],['d','Distributors and wholesalers','Quotes that pull live stock and margin.'],['m','Clinics and medical practices','Intake, reminders and follow-ups on one rail.'],['l','Multi-location operators','Every site on one screen.'],['f','Manufacturers','Floor issues routed to the right fix, fast.']];
 const ul=document.getElementById('inds');ul.innerHTML=I.map(i=>`<li><svg viewBox="0 0 24 24" aria-hidden="true">${IC[i[0]]}</svg><b>${i[1]}</b><span>${i[2]}</span></li>`).join('');
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const li=[...ul.children];let k=0,hov=false;ul.addEventListener('mouseenter',()=>{hov=true;li.forEach(x=>x.classList.remove('on'))});ul.addEventListener('mouseleave',()=>hov=false);setInterval(()=>{if(hov)return;li.forEach((x,j)=>x.classList.toggle('on',j===k));k=(k+1)%li.length},1600)}}
+if(!matchMedia('(max-width:0px)').matches){const li=[...ul.children];let k=0,hov=false;ul.addEventListener('mouseenter',()=>{hov=true;li.forEach(x=>x.classList.remove('on'))});ul.addEventListener('mouseleave',()=>hov=false);setInterval(()=>{if(hov)return;li.forEach((x,j)=>x.classList.toggle('on',j===k));k=(k+1)%li.length},1600)}}
 const who=[
  ['Deepest fit','Multi-unit fitness franchisees','5 to 30 units. Every studio runs AI its own way.','A Monday report for every unit.'],
  ['Strong fit','Longevity, med spa and PT clinics','Front desk, clinicians and marketing on separate tools.','One intake that feeds everyone.'],
@@ -772,7 +772,7 @@ document.getElementById('whoList').innerHTML=who.map(w=>`<div class="who"><div c
 {
 const D=[['Sales',2.4],['Marketing',1.7],['Finance',.55],['Ops',.75]],rows=document.getElementById('monRows'),err=document.getElementById('monErr'),st=document.getElementById('monSt'),mon=document.getElementById('mon');
 rows.innerHTML=D.map(d=>`<div class="mr"><b>${d[0]}</b><div class="bar"><i></i></div><em>0%</em><small></small></div>`).join('');
-const R=[...rows.children],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=[...rows.children],RM=matchMedia('(max-width:0px)').matches;
 let v,ph,t0,vis=false,raf=0,last=0;
 const reset=()=>{v=D.map(()=>0);ph='run';t0=performance.now();err.textContent='';st.textContent='RUNNING';st.className='';R.forEach(r=>{r.className='mr';r.querySelector('small').textContent=''})};
 const paint=()=>R.forEach((r,i)=>{r.querySelector('i').style.width=Math.min(v[i],100)+'%';r.querySelector('em').textContent=Math.round(Math.min(v[i],100))+'%'});
@@ -861,11 +861,11 @@ const robo=`<svg width="160" height="76" viewBox="0 0 160 76">
 const cards=[...document.querySelectorAll('#whoList .who')];
 if(cards[1]){const w=document.createElement('div');w.className='mini well';w.setAttribute('aria-hidden','true');w.innerHTML=redlight+iv;cards[1].appendChild(w)}
 document.getElementById('gfloor').innerHTML=cf+boot+robo;
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('#gym svg').forEach(v=>v.pauseAnimations&&v.pauseAnimations());
+if(matchMedia('(max-width:0px)').matches)document.querySelectorAll('#gym svg').forEach(v=>v.pauseAnimations&&v.pauseAnimations());
 }
 /* mini gym */
 {
-const gym=document.getElementById('gym'),cards=[...gym.querySelectorAll('.who')],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const gym=document.getElementById('gym'),cards=[...gym.querySelectorAll('.who')],RM=matchMedia('(max-width:0px)').matches;
 const C='#E2C48F',I='#F7F4EE',SK='#F2C9A0';
 const orbit=(cx,cy,r,ph)=>{const v=[];for(let i=0;i<=8;i++){const a=ph+i/8*Math.PI*2;v.push(`${(cx+Math.cos(a)*r).toFixed(1)},${(cy+Math.sin(a)*r).toFixed(1)}`)}return v};
 const leg=(hx,hy,cx,cy,r,ph,col,dur)=>{const pts=orbit(cx,cy,r,ph);return `<line x1="${hx}" y1="${hy}" stroke="${col}" stroke-width="2.2" stroke-linecap="round"><animate attributeName="x2" dur="${dur}s" repeatCount="indefinite" values="${pts.map(p=>p.split(',')[0]).join(';')}"/><animate attributeName="y2" dur="${dur}s" repeatCount="indefinite" values="${pts.map(p=>p.split(',')[1]).join(';')}"/></line>`};
@@ -1009,7 +1009,7 @@ pb.addEventListener('click',()=>setPlay(!play));
 const lc=document.getElementById('locs'),pickL=e=>{const sp=e.target.closest('[data-l]');if(!sp)return;loc=+sp.dataset.l;lc.querySelectorAll('span').forEach(x=>x.classList.toggle('on',x===sp));document.getElementById('tmLoc').textContent=loc?sp.textContent:'All locations';render()};
 lc.addEventListener('click',pickL);lc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickL(e)}});
 if('IntersectionObserver' in window){const tob=new IntersectionObserver(es=>{cvis=es[0].isIntersecting});tob.observe(document.querySelector('.screen'))}else cvis=true;
-setMode('m');setPlay(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+setMode('m');setPlay(!matchMedia('(max-width:0px)').matches);
 }
 const work=[
  ['Systems and software',['Software and integrations for commercial fitness equipment','A member app with scoring and progress tracking']],
@@ -1027,7 +1027,7 @@ const princ=[
  ['Scope the next phase early','Momentum never waits on a proposal.']];
 document.getElementById('princ').innerHTML=princ.map(p=>`<div><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
 /* scroll motion */
-if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+if('IntersectionObserver' in window && !matchMedia('(max-width:0px)').matches){
   document.documentElement.classList.add('anim');
   const G=!!(window.gsap&&window.ScrollTrigger);
   const groups=[G?'.hero .lead,.hero .cta':'.hero h1,.hero .lead,.hero .cta',G?'.k,.lead':'.k,h2,.lead','.sym>div','.who','.fp','.inds li','.steps>div',G?'.nope':'.tier','.work>div','.princ>div','.proof p','.card','.cc ul li'];
@@ -1080,7 +1080,7 @@ window.__burst=(p,p0)=>{
   c.globalAlpha=1};
 }
 /* GSAP motion */
-if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+if(window.gsap&&window.ScrollTrigger&&!matchMedia('(max-width:0px)').matches){
   gsap.registerPlugin(ScrollTrigger);
   const split=el=>{const ws=el.textContent.trim().split(/\s+/);el.innerHTML=ws.map(w=>`<span class="w"><span>${esc(w)}</span></span>`).join(' ');return el.querySelectorAll('.w>span')};
   gsap.from(split(document.querySelector('.hero h1')),{yPercent:115,duration:1,ease:'power4.out',stagger:.06,delay:.15});
@@ -1124,7 +1124,7 @@ const work={
  'Marketing':['One engine behind every channel',[['AI marketing engine','Agents for content, email and local search'],['Playbook library','A library of AI marketing playbooks'],['Leaderboard','Member scoring with a live in-studio leaderboard'],['Recap cards','Shareable year-in-review cards'],['Lead quizzes','Quizzes that turn visitors into leads'],['Member app','A member app with scoring and progress tracking'],['Benchmarks','Performance benchmarks from in-house testing data']]],
  'HR and training':['New hires ready faster, and it sticks',[['Academy','A training academy for every new hire'],['Manager course','A studio manager course'],['Certifications','A certification program with cheat sheets'],['Hiring checks','A knowledge check after each hire'],['Floor training app','A floor training app for new staff'],['Auto schedules','Staff schedules built weeks ahead to labor targets'],['Onboarding path','A trainer onboarding and certification path']]]};
 const dd=document.getElementById('dept'),cv=document.getElementById('warp'),cx=cv.getContext('2d');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce=matchMedia('(max-width:0px)').matches;
 let busy=false,curName='';
 const sys=document.getElementById('sys'),dl=document.getElementById('dList');let sysRun=0,pick=0,picked=false;
 const cols=['#4FD1FF','#FF4FD8','#7CFF6B','#FF9F43','#E2C48F','#A78BFA','#F87171','#5EEAD4','#FDE68A'];
@@ -1251,7 +1251,7 @@ const loop=now=>{
     if(t>hold){if(st===5){reset();mets=[];sparks=[]}else{ph='walk';t0=now}}}
   fx(now);
   raf=requestAnimationFrame(loop)};
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce=matchMedia('(max-width:0px)').matches;
 const finalStill=()=>{st=5;cur=at[5];place(cur);mark();draw(5,0,false)};
 let lastLay=lay;
 addEventListener('resize',()=>{const m=matchMedia('(max-width:700px)').matches?LAY.m:LAY.d;if(m!==lastLay){lastLay=m;build();cur=at[st];place(cur);mark();draw(st,0,false);if(ph==='walk'){ph='wait';t0=performance.now()}}});
