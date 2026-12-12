@@ -435,7 +435,7 @@ body.simple #simple{display:block}
 /* phone edition */
 @media(max-width:700px){
 #command,#work,#method,#problem .sym,.ghelp,.gcol{display:none!important}
-.on2 .lb b{display:none}.on2 .lb{top:-6px;width:auto;white-space:nowrap}.on2 .lb small{font-size:10px;background:#000;padding:2px 3px}
+.on2 .lb.m{width:max-content;max-width:none;white-space:nowrap}.on2 .lb.m small{font-size:8px}.on2 .lb.m b{display:block;font-size:9px;line-height:1.7;background:none}
 .gwrap{display:block}
 .swipe{display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:84%;gap:12px!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;scroll-padding:0 16px;overscroll-behavior-x:contain}
 .swipe::-webkit-scrollbar{display:none}
@@ -1237,7 +1237,10 @@ const build=()=>{
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);op.setAttribute('d',lay.d);od.setAttribute('d',lay.d);
   len=op.getTotalLength();at=lay.pts.map(([x,y])=>{let best=0,bd=1e9;for(let l=0;l<=len;l+=len/600){const q=op.getPointAtLength(l),d=(q.x-x)**2+(q.y-y)**2;if(d<bd){bd=d;best=l}}return best});
   od.style.strokeDasharray=len+' '+len;
-  nodes.innerHTML=L.map((l,i)=>`<div class="on2${i===4?' pu':''}${i===5?' max':''}${lay.pts[i][0]>=W/2?' r':''}" style="left:${lay.pts[i][0]/W*100}%;top:${lay.pts[i][1]/H*100}%"><div class="dot"></div><div class="lb"><small>${l[0]}</small><b>${l[1]}</b></div></div>`).join('');
+  const mob=lay===LAY.m,bw=box.clientWidth||300,sc=bw/W;
+  const ML=[[85,428,'l','EXERCISE SCIENCE STUDENT'],[192,362,'r','TRAINER'],[110,292,'l','STUDIO OWNER'],[200,234,'r','SYSTEMS BUILDER'],[168,173,'r','AI POWER-UP'],[150,4,'c','CHIEF WIZARD']];
+  nodes.innerHTML=L.map((l,i)=>{const m=ML[i],st=mob?` style="left:${((m[0]-lay.pts[i][0])*sc).toFixed(1)}px;top:${((m[1]-lay.pts[i][1])*sc).toFixed(1)}px;right:auto;text-align:${m[2]==='l'?'left':m[2]==='r'?'right':'center'};transform:translateX(${m[2]==='l'?0:m[2]==='r'?-100:-50}%)"`:'';
+   return `<div class="on2${i===4?' pu':''}${i===5?' max':''}${lay.pts[i][0]>=W/2?' r':''}" style="left:${lay.pts[i][0]/W*100}%;top:${lay.pts[i][1]/H*100}%"><div class="dot"></div><div class="lb${mob?' m':''}"${st}><small>${l[0]}</small><b>${mob?m[3]:l[1]}</b></div></div>`}).join('');
 };
 build();
 let st=0,ph='wait',t0=0,run=false,vis=false,cur=0,raf=0,flashOn=0;
@@ -1271,7 +1274,7 @@ const loop=now=>{
 const reduce=matchMedia('(max-width:0px)').matches;
 const finalStill=()=>{st=5;cur=at[5];place(cur);mark();draw(5,0,false)};
 let lastLay=lay;
-addEventListener('resize',()=>{const m=matchMedia('(max-width:700px)').matches?LAY.m:LAY.d;if(m!==lastLay){lastLay=m;build();cur=at[st];place(cur);mark();draw(st,0,false);if(ph==='walk'){ph='wait';t0=performance.now()}}});
+let lastBW=box.clientWidth;addEventListener('resize',()=>{const m=matchMedia('(max-width:700px)').matches?LAY.m:LAY.d;if(m!==lastLay||(m===LAY.m&&box.clientWidth!==lastBW)){lastBW=box.clientWidth;lastLay=m;build();cur=at[st];place(cur);mark();draw(st,0,false);if(ph==='walk'){ph='wait';t0=performance.now()}}});
 if(reduce)finalStill();
 else{
   place(at[0]);draw(0,0,false);
