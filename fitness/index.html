@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Conner Ward Consulting · Scoreboard edition</title>
-<meta name="claude:search" content="A fitness-styled alternative mockup of a consulting website, told as the story of one business owner's week and laid out like a performance dashboard. Visitors slide from today to integrated on a business fitness score, a department leaderboard, a location leaderboard that updates week by week, and a three-wish offer they can text in. Black and white with neon lime, cyan and magenta accents, like a gym scoreboard or fitness tracker app.">
+<meta name="claude:search" content="A simple fitness-styled alternative mockup of a consulting website in five short screens. Visitors slide from today to integrated on a business fitness score, see one real result, swipe through who it is for, and text in three wishes. Black and white with neon lime, cyan and magenta accents, like a gym scoreboard or fitness tracker app.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,10 @@ h2{font-size:clamp(30px,5vw,46px)}
 h3{font-size:22px}
 p{margin:0}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-section{padding:72px 0;border-top:1px solid var(--line)}
+section{padding:110px 0;border-top:0}
+.narrow{max-width:760px}
+.hero .wrap.narrow{display:block}
+#wishes .num{display:block;font-family:var(--num);font-size:clamp(40px,10vw,64px);text-decoration:none;margin-top:28px;font-variant-numeric:tabular-nums}
 .kick{font-size:14px;color:var(--cyan);font-weight:600;margin-bottom:10px}
 .lead{color:var(--dim);font-size:17px;max-width:62ch;margin-top:14px}
 .demo{font-size:13px;color:var(--dim);margin-top:14px}
@@ -53,7 +56,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 header .btn{min-height:40px;padding:0 16px;font-size:14px}
 
 /* hero */
-.hero{padding:44px 0 64px;border:0}
+.hero{padding:72px 0 40px;border:0;min-height:72vh;display:flex;align-items:center}
 .hero .wrap{display:grid;gap:36px;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center}
 .hero .sub{font-size:19px;color:var(--ink);margin-top:18px;max-width:46ch}
 .hero .sub b{color:var(--lime);font-weight:600}
@@ -133,7 +136,12 @@ header .btn{min-height:40px;padding:0 16px;font-size:14px}
 .ways{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
 .ways li{padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:500}
 .either{margin-top:12px;font-weight:600}
-.real{margin-top:26px;border:3px solid transparent;border-radius:20px;padding:22px;background:linear-gradient(#F5F3EE,#F5F3EE) padding-box,var(--grad) border-box;background-size:100% 100%,300% 100%;animation:shim 6s linear infinite;color:#0A0A0A;box-shadow:0 0 30px rgba(79,209,255,.25);display:grid;gap:12px}
+.hi{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;margin-top:30px}
+.hi>*{min-width:0}
+.hcard{border:2px solid transparent;border-radius:20px;padding:24px;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box;background-size:100% 100%,300% 100%;animation:shim 6s linear infinite;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.hcard h3{font-size:28px}.hcard p{color:var(--dim)}
+@media(max-width:860px){.hi{grid-template-columns:minmax(0,1fr)}}
+.real{margin-top:0;border:3px solid transparent;border-radius:20px;padding:22px;background:linear-gradient(#F5F3EE,#F5F3EE) padding-box,var(--grad) border-box;background-size:100% 100%,300% 100%;animation:shim 6s linear infinite;color:#0A0A0A;box-shadow:0 0 30px rgba(79,209,255,.25);display:grid;gap:12px}
 .real .badge{justify-self:start;font-size:13px;font-weight:600;color:#F5F3EE;background:#0A0A0A;padding:4px 12px;border-radius:99px}
 .real .lbl{font-size:16px;color:#0A0A0A;font-weight:600}
 .real .ba{display:flex;align-items:baseline;gap:12px;margin-top:6px;flex-wrap:wrap}
@@ -216,7 +224,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  .log{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:520px){
- section{padding:56px 0}
+ section{padding:72px 0}
  .hero{padding-top:28px}
  .score{grid-template-columns:minmax(0,1fr)}
  .ring{margin:0 auto;width:190px}
@@ -238,53 +246,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></header>
 
 <main id="top">
-<section class="hero"><div class="wrap">
- <div>
+<section class="hero"><div class="wrap narrow">
   <h1>Integrated operating systems for multi-department and multi-location businesses, designed around how you actually run.</h1>
   <p class="sub">Tell me <b class="gt">three things</b> you wish your business did on its own. I'll design the system that makes them real.</p>
-  <div class="cta">
-   <a class="btn" href="#wishes">Make a wish</a>
-   <a class="btn ghost" href="#ch1">Follow one owner's week</a>
-  </div>
- </div>
- <div class="panel monday reveal" id="ch1">
-  <p class="kick"><span class="gt">Monday, 7:00 am</span></p>
-  <h3>Five locations. Five spreadsheets. No idea how last week went.</h3>
-  <ul class="inbox" id="inbox"></ul>
-  <div class="met"><div class="row"><span>Weekly report</span><b id="inCount">0 of 5 in</b></div><div class="bar"><i id="inBar" style="--c:var(--mag)"></i></div></div>
-  <p class="demo">Illustrative example, not a real client.</p>
- </div>
+  <div class="cta"><a class="btn" href="#wishes">Make a wish</a></div>
 </div></section>
 
 <section id="problem"><div class="wrap two">
  <div class="reveal">
-  <p class="kick"><span class="gt">The cause</span></p>
   <h2>Lopsided in speed, delivery, and communication.</h2>
-  <p class="lead">Disjointed AI adoption creates lopsided departments and locations. One team speeds up with AI while the next still works by hand, so communication breaks down, handoffs stall, and the business moves at the pace of its slowest adopter.</p>
-  <ul class="ways"><li>Each team picks its own AI tools.</li><li>Or everyone gets the same tools and adopts them unevenly.</li></ul>
-  <p class="either">Either way, the scale tips.</p>
- </div>
- <div class="panel reveal">
-  <div class="ptitle"><h3>This owner's departments, today</h3></div>
-  <ol class="board" id="dept"></ol>
-  <p class="caption">Gap between fastest and slowest: <b>73 points.</b> The business runs at 21.</p>
- </div>
-</div></section>
-
-<section id="ask"><div class="wrap two">
- <div class="reveal">
-  <p class="kick"><span class="gt">The ask</span></p>
-  <h2>So the owner made three wishes.</h2>
-  <p class="lead">The top one gets built first. The other two become the roadmap.</p>
- </div>
- <ol class="sets story reveal" id="storyWishes"></ol>
-</div></section>
-
-<section id="build"><div class="wrap two">
- <div class="reveal">
-  <p class="kick"><span class="gt">The build</span></p>
-  <h2>Wish one, granted.</h2>
-  <p class="lead">One report, every location, ready at 7:00 every Monday. The departments finally move together.</p>
+  <p class="lead">One team speeds up with AI while the next works by hand. The business moves at the pace of its slowest adopter.</p>
  </div>
  <div class="panel reveal" aria-label="Business fitness score, sample">
   <div class="ptitle"><h3>Business fitness score</h3></div>
@@ -296,72 +267,48 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
    </div>
    <div class="mets live" id="heroMets"></div>
   </div>
-  <p class="demo">Illustrative example, demo data.</p>
+  <p class="demo">Demo data.</p>
  </div>
-</div>
-<div class="wrap"><div class="locs panel reveal">
-  <div class="ptitle"><h3>Every Monday after: all five locations, ranked</h3><span class="wk" id="wk">Week 1</span></div>
-  <ol class="lboard" id="lb"></ol>
-  <p class="demo">Illustrative example, demo data.</p>
-</div></div></section>
+</div></section>
 
 <section id="proof"><div class="wrap">
- <div class="reveal">
-  <p class="kick"><span class="gt">The proof</span></p>
-  <h2>That owner is an example. This part is real.</h2>
- </div>
- <div class="real reveal">
-  <span class="badge">✓ Real result</span>
-  <div><span class="lbl">New staff ready to work</span>
+ <h2 class="reveal">Built and running.</h2>
+ <div class="hi">
+  <div class="real reveal">
+   <span class="badge">✓ Real result</span>
+   <span class="lbl">Onboarding and training</span>
    <div class="ba"><span class="was">6 weeks</span><span class="now" id="realNum" data-v="6">6</span><span class="unit">weeks</span></div>
-   <p>Wish three, in real life: an integrated training and onboarding program I built for a multi-location operation.</p></div>
+  </div>
+  <div class="hcard reveal"><h3>Command center</h3><p>Every location and department on one screen.</p></div>
+  <div class="hcard reveal"><h3>Schedule and payroll automation</h3><p>Schedules built weeks out to a labor target, tied to payroll.</p></div>
  </div>
- <h3 class="bh reveal">Also built and running in multi-location operations</h3>
- <div class="built reveal" id="built"></div>
 </div></section>
 
 <section id="who"><div class="wrap">
  <div class="reveal">
-  <p class="kick"><span class="gt">Who this is for</span></p>
-  <h2>Fitness and wellness operators.</h2>
-  <p class="lead">My education and operating experience. Where I go deepest.</p>
+  <h2>Built for fitness and wellness operators.</h2>
+  <p class="lead">And any business from $2M to $50M. Systems are how I think.</p>
  </div>
  <div class="gym" id="gym"><div class="cols" id="whoList"></div><div class="gfloor" id="gfloor" aria-hidden="true"></div><div class="runner" id="runner" aria-hidden="true"></div></div>
- <div class="panel anyb reveal"><p class="kick"><span class="gt">And any business, $2M to $50M</span></p><h3>Fitness is where I trained. Systems are how I think.</h3><p>The human body is the ultimate system. A business runs on the same principles: signals, feedback loops, load and adaptation.</p></div>
 </div></section>
 
-<section id="wishes"><div class="wrap">
+<section id="wishes"><div class="wrap narrow">
  <div class="reveal">
-  <p class="kick"><span class="gt">Your turn</span></p>
-  <h2>What would you wish for?</h2>
-  <p class="lead">Type up to three. Your top one gets built first.</p>
+  <h2>Make a wish.</h2>
+  <p class="lead">Your top one gets built first.</p>
  </div>
  <form class="sets reveal" id="wishForm" autocomplete="off">
   <div class="set"><label for="w1">Wish 1<small>Built first</small></label><input id="w1" placeholder="One weekly report for every location"></div>
   <div class="set"><label for="w2">Wish 2<small>Roadmap</small></label><input id="w2" placeholder="Every lead answered the same day"></div>
   <div class="set"><label for="w3">Wish 3<small>Roadmap</small></label><input id="w3" placeholder="New staff ready faster"></div>
-  <div class="cta" style="margin-top:6px"><button class="btn" type="submit">Text me my list</button><button class="btn ghost" type="button" id="copy">Copy list</button></div>
+  <div class="cta" style="margin-top:6px"><button class="btn" type="submit">Text me my list</button></div>
   <p id="wishMsg" role="status"></p>
  </form>
- <h3 class="bh reveal">How it runs: three phases, each one paid for by the last</h3>
- <div class="plan" id="planList"></div>
- <p class="note">Software and travel at cost. Billed 50/50.</p>
-</div></section>
-
-<section id="me"><div class="wrap">
- <div class="reveal">
-  <p class="kick"><span class="gt">Who's behind it</span></p>
-  <h2>Operator turned builder.</h2>
-   </div>
- <ol class="log" id="log"></ol>
-</div></section>
-
-<section class="contact"><div class="wrap reveal">
- <h2>Bring three wishes. Leave with a ranked plan.</h2>
+ <p class="note reveal">Starts with a three-week coordination audit, $3,850. Build and retainer are scoped in the audit.</p>
  <a class="num gt" href="sms:+18584423171">(858) 442-3171</a>
- <p>Conner Ward. Text me your top wish.</p>
 </div></section>
 </main>
+
 
 
 <footer><div class="wrap"><span>Conner Ward Consulting</span><span>Scoreboard edition, mockup</span></div></footer>
@@ -399,66 +346,10 @@ spectrum($('#heroR'),t=>{const e=t*t*(3-2*t);const v=H0.map((x,i)=>Math.round(le
  const sc=Math.round(lerp(54,91,e));$('#scoreNum').textContent=sc;arc.style.strokeDashoffset=326.7*(1-sc/100);$('#rs1').setAttribute('stop-color',mix(Math.max(0,t-.35)));$('#rs2').setAttribute('stop-color',mix(Math.min(1,t+.35)));
  hm.forEach((el,i)=>{el.querySelector('b').textContent=v[i];el.querySelector('i').style.setProperty('--w',v[i]+'%')})});
 
-/* department leaderboard */
-const DN=['Sales','Marketing','Front desk','Operations','Finance'],D0=[94,86,47,32,21],D1=[92,90,88,89,86];
-$('#dept').innerHTML=DN.map((d,i)=>`<li><span class="rk">${i+1}</span><div><span class="nm">${d}</span><div class="bar"><i></i></div></div><span class="sc">0</span></li>`).join('');
-const drows=[...document.querySelectorAll('#dept li')];
-drows.forEach((li,i)=>{const v=D0[i],c=v>=80?'var(--lime)':v>=45?'var(--cyan)':'var(--mag)';li.querySelector('.sc').textContent=v;const bi=li.querySelector('i');bi.style.setProperty('--c',c);bi.dataset.w=v+'%'});
-
-/* chapter 1: Monday inbox */
-const inbox=[['Location A','sheet_v3_FINAL.xlsx'],['Location B','No report yet'],['Location C','PDF in an email'],['Location D','Different template'],['Location E','No report yet']];
-$('#inbox').innerHTML=inbox.map(r=>`<li class="${r[1].startsWith('No')?'miss':''}"><span>${r[0]}</span><span>${r[1]}</span></li>`).join('');
-const playInbox=()=>{const li=[...document.querySelectorAll('#inbox li')];let n=0;
- li.forEach((x,i)=>setTimeout(()=>{x.classList.add('on');if(!x.classList.contains('miss'))n++;$('#inCount').textContent=n+' of 5 in';$('#inBar').style.setProperty('--w',n*20+'%')},400+i*500))};
-
-/* chapter 3: the owner's wishes */
-const sw=[['Wish 1','Built first','One weekly report for every location'],['Wish 2','Roadmap','Every lead answered the same day'],['Wish 3','Roadmap','New staff ready faster']];
-$('#storyWishes').innerHTML=sw.map(w=>`<li class="set"><label>${w[0]}<small>${w[1]}</small></label><div>${w[2]}</div></li>`).join('');
-
 /* wishes */
 const list=()=>['w1','w2','w3'].map((id,i)=>{const v=$('#'+id).value.trim();return v?`${i+1}. ${v}`:''}).filter(Boolean);
 $('#wishForm').addEventListener('submit',e=>{e.preventDefault();const l=list();if(!l.length){$('#wishMsg').textContent='Add at least one wish first.';$('#w1').focus();return}
  const body=encodeURIComponent('My three wishes:\n'+l.join('\n'));location.href=`sms:${phone}?&body=${body}`;$('#wishMsg').textContent='Opening your messages. Or text (858) 442-3171.'});
-$('#copy').addEventListener('click',async()=>{const l=list();if(!l.length){$('#wishMsg').textContent='Add at least one wish first.';return}
- try{await navigator.clipboard.writeText('My three wishes:\n'+l.join('\n'));$('#wishMsg').textContent='Copied. Paste it into a text to (858) 442-3171.'}catch(_){$('#wishMsg').textContent='Copy blocked here. Text your list to (858) 442-3171.'}});
-
-/* plan */
-const plan=[['Phase 1','Coordination Audit','$3,850','3 weeks',['Up to three departments','Wishes ranked by cost','Credited toward a build'],1,'var(--cyan)'],
- ['Phase 2','First System Build','Scoped in the audit','',['Your top wish, live','Training included'],2,'var(--lime)'],
- ['Phase 3','Growth Retainer','Scoped in the audit','',['The rest of your list','Monthly review'],3,'var(--mag)']];
-$('#planList').innerHTML=plan.map(p=>`<div class="phase reveal"><span class="tag">${p[0]}${p[3]?' · '+p[3]:''}</span><h3>${p[1]}</h3><span class="price${p[2].startsWith('$')?'':' s'}">${p[2]}</span><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul><div class="seg-bar" style="--c:${p[6]}">${[1,2,3].map(n=>`<i class="${n<=p[5]?'on':''}"></i>`).join('')}</div></div>`).join('');
-
-/* location leaderboard */
-const L=['Location A','Location B','Location C','Location D','Location E'];
-const start=[78,52,66,41,58],end=[93,90,91,88,92],W=12,RH=56;
-const lb=$('#lb');lb.style.height=(L.length*RH)+'px';
-lb.innerHTML=L.map(n=>`<li><span class="rk"></span><div><span class="nm">${n}</span><div class="bar"><i></i></div></div><span class="tr"></span><span class="sc" data-v="0">0</span></li>`).join('');
-const rows=[...lb.children];let wk=0,prev=start.slice(),lbT=0;
-const lbScore=(i,w)=>{const p=w/(W-1),e=1-(1-p)**2;const wob=Math.sin((w+1)*(i+2)*1.7)*3*(1-p);return Math.round(start[i]+(end[i]-start[i])*e+wob)};
-const renderLB=()=>{const s=L.map((_,i)=>lbScore(i,wk));const order=s.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]);
- order.forEach(([v,i],r)=>{const li=rows[i];li.style.transform=`translateY(${r*RH}px)`;li.querySelector('.rk').textContent=r+1;
-  const c=v>=85?'var(--lime)':v>=60?'var(--cyan)':'var(--mag)';const bi=li.querySelector('i');bi.style.setProperty('--w',v+'%');bi.style.setProperty('--c',c);
-  const d=v-prev[i],tr=li.querySelector('.tr');tr.textContent=wk===0?'':(d>0?'▲'+d:d<0?'▼'+(-d):'·');tr.style.color=d>0?'var(--lime)':d<0?'var(--mag)':'var(--dim)';
-  count(li.querySelector('.sc'),v,600)});
- prev=s;$('#wk').textContent='Week '+(wk+1)};
-const runLB=()=>{clearInterval(lbT);wk=0;prev=start.slice();renderLB();lbT=setInterval(()=>{wk++;if(wk>=W){clearInterval(lbT);setTimeout(runLB,3500);return}renderLB()},1100)};
-
-/* built list */
-const work=[['Systems and software',['Software and integrations for commercial fitness equipment','A member app with scoring and progress tracking']],
- ['Member experience',['Intake that builds a personal starting plan','Automated progress reports and status updates']],
- ['AI and automation',['AI assistants on one shared knowledge base','An SMS booking assistant tied to the CRM']],
- ['Operations',['Scheduling automation that hits labor targets','A command center for six locations']],
- ['Data',['Revenue per machine and per location','Performance benchmarks from in-house testing']],
- ['People',['A training academy and manager course','Hiring with built-in knowledge checks']]];
-$('#built').innerHTML=work.map((w,i)=>`<div class="${i>3?'x':''}"><h3>${w[0]}</h3><ul>${w[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
-
-/* log */
-const log=[['Studied it','MSc in exercise physiology. How the body, the ultimate system, works.','var(--cyan)'],
- ['Ran it','Owned and ran a studio: the floor, the staff, the schedule, the numbers.','var(--ink)'],
- ['Mapped it','Booking, payroll, CRM and billing, and every handoff where they broke.','var(--mag)'],
- ['Built it','Equipment software and integrations, automated reports, AI assistants, a command center.','var(--lime)']];
-$('#log').innerHTML=log.map(l=>`<li class="reveal" style="--c:${l[2]}"><div class="ck">✓</div><h3>${l[0]}</h3><p>${l[1]}</p></li>`).join('');
-
 
 /* who this is for: ported from the live site */
 const who=[
@@ -616,9 +507,6 @@ if(matchMedia('(max-width:700px)').matches){const el=$('#whoList'),kids=[...el.c
 
 /* on-scroll triggers */
 const once=(el,fn)=>{if(!('IntersectionObserver' in window)){fn();return}const ob=new IntersectionObserver(es=>{if(es[0].isIntersecting){ob.disconnect();fn()}},{threshold:.3});ob.observe(el)};
-once(lb,runLB);
-once($('#inbox'),playInbox);
-once($('#dept'),()=>drows.forEach((li,i)=>setTimeout(()=>{const bi=li.querySelector('i');bi.style.setProperty('--w',bi.dataset.w)},i*150)));
 once($('#realNum'),()=>count($('#realNum'),2,1400));
 const rv=document.querySelectorAll('.reveal');
 if('IntersectionObserver' in window){const rob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rob.unobserve(e.target)}}),{threshold:.12});rv.forEach(el=>rob.observe(el))}else rv.forEach(el=>el.classList.add('in'));
