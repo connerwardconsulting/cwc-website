@@ -361,6 +361,7 @@ dialog::backdrop{background:rgba(5,5,5,.72)}
 @media(min-width:0px){
 .anim .rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease-out,transform .55s ease-out}
 .anim .rv.in{opacity:1;transform:none}
+.sn{transition:none}
 .anim #links path{opacity:0;transition:opacity 1.1s ease-out}
 .anim .art.in #links path{opacity:1}
 .anim #nodes>g>g{opacity:0;transform:scale(.85);transform-box:fill-box;transform-origin:center;transition:opacity .4s ease-out,transform .4s ease-out}
@@ -1206,7 +1207,7 @@ const princ=[
 if('IntersectionObserver' in window && !matchMedia('(max-width:0px)').matches){
   document.documentElement.classList.add('anim');
   const G=!!(window.gsap&&window.ScrollTrigger);
-  const groups=[G?'.hero .lead,.hero .cta':'.hero h1,.hero .lead,.hero .cta',G?'.k,.lead':'.k,h2,.lead','.sym>div','.who','.fp','.inds li','.steps>div',G?'.nope':'.tier','.work>div','.princ>div','.proof p','.card','.cc ul li'];
+  const groups=[G?'.hero .lead,.hero .cta':'.hero h1,.hero .lead,.hero .cta',G?'#brain .k,#brain .lead':'.k,h2,.lead','.sym>div','.who','.fp','.inds li','.steps>div',G?'.nope':'.tier','.work>div','.princ>div','.proof p','.card','.cc ul li'];
   const seen=new Set();
   groups.forEach(sel=>{let n=0,last=null;document.querySelectorAll(sel).forEach(el=>{if(seen.has(el))return;seen.add(el);el.classList.add('rv');const par=el.parentElement;n=par===last?n+1:0;last=par;el.style.transitionDelay=Math.min(n,6)*80+'ms'})});
   document.querySelectorAll('#links path').forEach((p,i)=>p.style.transitionDelay=(300+i*120)+'ms');
@@ -1264,7 +1265,16 @@ if(window.gsap&&window.ScrollTrigger&&!matchMedia('(max-width:0px)').matches){
   gsap.registerPlugin(ScrollTrigger);
   const split=el=>{const ws=el.textContent.trim().split(/\s+/);el.innerHTML=ws.map(w=>`<span class="w"><span>${esc(w)}</span></span>`).join(' ');return el.querySelectorAll('.w>span')};
   gsap.from(split(document.querySelector('.hero h1')),{yPercent:115,duration:1,ease:'power4.out',stagger:.06,delay:.15});
-  document.querySelectorAll('main h2:not(.bigq),.fp h3').forEach(h=>gsap.from(split(h),{yPercent:115,duration:.85,ease:'power3.out',stagger:.045,scrollTrigger:{trigger:h,start:'top 88%'}}));
+  /* scroll-driven text: headline words rise, then each sentence of the subtext pops in, tied to scroll position */
+  const sents=el=>{if(el.children.length)return[el];const t=el.textContent.trim().match(/[^.!?]+[.!?]+["”]?(?=\s|$)|[^.!?]+$/g)||[el.textContent];el.innerHTML=t.map(x=>`<span class="sn">${esc(x.trim())}</span>`).join(' ');return[...el.querySelectorAll('.sn')]};
+  document.querySelectorAll('main>section:not(.hero):not(#brain)').forEach(sec=>{const h=sec.querySelector('h2:not(.bigq)')||sec.querySelector('h2');if(!h)return;
+    const k=sec.querySelector('.k'),leads=[...sec.querySelectorAll('.lead')].filter(l=>!l.closest('.bridge'));
+    const tl=gsap.timeline({scrollTrigger:{trigger:k||h,start:'top 90%',end:'top 32%',scrub:.6}});
+    if(k)tl.from(k,{opacity:0,x:-30,duration:.4});
+    if(!h.classList.contains('bigq'))tl.from(split(h),{yPercent:115,opacity:0,stagger:.06,duration:.5,ease:'power2.out'},'<.1');
+    leads.forEach(l=>tl.from(sents(l),{opacity:.05,y:0,stagger:.45,duration:.5,ease:'none'},'>-.1'))});
+  document.querySelectorAll('main>section:not(#brain) .bridge').forEach(b=>gsap.from(b,{opacity:0,y:30,scale:.94,ease:'none',scrollTrigger:{trigger:b,start:'top 98%',end:'top 72%',scrub:.5}}));
+  document.querySelectorAll('#brain h2,.fp h3').forEach(h=>gsap.from(split(h),{yPercent:115,duration:.85,ease:'power3.out',stagger:.045,scrollTrigger:{trigger:h,start:'top 88%'}}));
   /* hero exit: the integrated brain comes apart into uneven departments */
   const hs=document.querySelector('.art svg'),HC=[330,226],NP=[[300,300],[392,118],[168,150],[380,392],[500,210],[462,340]];
   const drift=(tl,at,dur)=>{const shared=[...hs.children].filter(e=>e.tagName!=='defs'&&!e.classList.contains('lobe')&&e.id!=='nodes');
