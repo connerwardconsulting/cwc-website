@@ -610,7 +610,7 @@ body.simple #simple{display:block}
 
 /* problem clusters live in the background, no box */
 #problem .see{background:transparent;border:0;box-shadow:none;position:relative;padding:0}
-#problem .seespace{aspect-ratio:1/.56;width:100%}@media(max-width:560px){#problem .seespace{aspect-ratio:1/1.15}}
+#problem .seespace{aspect-ratio:1/.56;width:100%}@media(max-width:560px){#problem .seespace{aspect-ratio:1/1.5}#problem .seecap{position:absolute;left:0;right:0;top:53%;transform:translateY(-50%);margin:0 auto!important;min-height:0!important}}
 #problem .seecap{margin-top:22px;font:600 clamp(26px,3.2vw,46px)/1.12 var(--serif)!important;letter-spacing:-.015em;color:#FAFAFA!important;text-wrap:balance;min-height:2.3em;background:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0!important;max-width:22ch!important;text-shadow:0 2px 18px #000,0 1px 12px #000,0 0 4px #000}
 
 /* big bold headlines everywhere, like the wish question */
@@ -1699,7 +1699,7 @@ const init=()=>{D=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;c
 /* cluster layout from the problem section's placeholder */
 const layout=()=>{const box=document.getElementById('see');if(!box||document.body.classList.contains('simple'))return null;const r=box.getBoundingClientRect();if(r.bottom<-H*.6||r.top>H*1.6)return null;
   const w=r.width,h=r.height,ph=w<520;
-  const L=ph?[{n:'SALES + MARKETING',ai:1,x:.5,y:.34,r:.3*w,k:20},{n:'FINANCE',x:.17,y:.68,r:.1*w,k:3},{n:'OPERATIONS',x:.5,y:.74,r:.1*w,k:4},{n:'HR',x:.83,y:.68,r:.1*w,k:3}]
+  const L=ph?[{n:'SALES + MARKETING',ai:1,x:.5,y:.27,r:.25*w,k:20},{n:'FINANCE',x:.17,y:.8,r:.1*w,k:3},{n:'OPERATIONS',x:.5,y:.84,r:.1*w,k:4},{n:'HR',x:.83,y:.8,r:.1*w,k:3}]
            :[{n:'SALES + MARKETING',ai:1,x:.3,y:.55,r:.36*h,k:30},{n:'FINANCE',x:.74,y:.12,r:.1*h,k:3},{n:'OPERATIONS',x:.88,y:.42,r:.1*h,k:4},{n:'HR',x:.74,y:.7,r:.1*h,k:3}];
   L.forEach(l=>{l.x=r.left+l.x*w;l.y=r.top+l.y*h});const cy=r.top+h/2;
   const dv=cy-H/2;return{L,k:Math.max(0,Math.min(1,(1-Math.abs(dv)/(H*(dv<0?.34:.5)))*2.2))}};
