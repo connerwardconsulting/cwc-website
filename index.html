@@ -315,7 +315,7 @@ dialog::backdrop{background:rgba(5,5,5,.72)}
 @keyframes ofl{0%{opacity:.9}100%{opacity:0}}
 @keyframes fl{50%{opacity:.35}}
 @media(max-width:700px){
-.omap{aspect-ratio:300/470}
+.omap{aspect-ratio:300/510}
 .on2 .lb{top:-10px;transform:none;width:46vw;max-width:200px;text-align:left;left:20px}
 .on2.r .lb{left:auto;right:20px;text-align:right}
 .on2 .lb b{font-size:10px}.on2 .lb small{font-size:9px}
@@ -1234,7 +1234,7 @@ const draw=(lv,frame,flash)=>{
 };
 const svg=document.getElementById('osvg'),op=document.getElementById('opath'),od=document.getElementById('odone'),nodes=document.getElementById('onodes'),fl=document.getElementById('oflash'),cap=document.getElementById('cap8'),box=document.getElementById('omap');
 const LAY={d:{vb:[1000,420],d:'M80 320 C 150 320 190 290 255 290 S 370 260 430 260 S 545 230 605 230 S 690 195 735 195 C 820 195 850 120 910 70',pts:[[80,320],[255,290],[430,260],[605,230],[735,195],[910,70]]},
- m:{vb:[300,470],d:'M60 418 C 60 395 240 405 240 375 S 60 345 60 310 S 240 280 240 245 S 185 200 185 180 C 185 125 150 100 150 55',pts:[[60,418],[240,375],[60,310],[240,245],[185,180],[150,55]]}};
+ m:{vb:[300,510],d:'M60 458 C 60 435 240 445 240 415 S 60 385 60 350 S 240 320 240 285 S 185 240 185 220 C 185 165 150 140 150 95',pts:[[60,458],[240,415],[60,350],[240,285],[185,220],[150,95]]}};
 let lay,len=0,at=[],W=1,H=1;
 const build=()=>{
   lay=matchMedia('(max-width:700px)').matches?LAY.m:LAY.d;[W,H]=lay.vb;
@@ -1242,7 +1242,7 @@ const build=()=>{
   len=op.getTotalLength();at=lay.pts.map(([x,y])=>{let best=0,bd=1e9;for(let l=0;l<=len;l+=len/600){const q=op.getPointAtLength(l),d=(q.x-x)**2+(q.y-y)**2;if(d<bd){bd=d;best=l}}return best});
   od.style.strokeDasharray=len+' '+len;
   const mob=lay===LAY.m,bw=box.clientWidth||300,sc=bw/W;
-  const ML=[[85,428,'l','EXERCISE SCIENCE STUDENT'],[192,362,'r','TRAINER'],[110,292,'l','STUDIO OWNER'],[200,234,'r','SYSTEMS BUILDER'],[168,173,'r','AI POWER-UP'],[150,4,'c','CHIEF WIZARD']];
+  const ML=[[85,468,'l','EXERCISE SCIENCE STUDENT'],[192,402,'r','TRAINER'],[110,332,'l','STUDIO OWNER'],[200,274,'r','SYSTEMS BUILDER'],[168,213,'r','AI POWER-UP'],[150,2,'c','CHIEF WIZARD']];
   nodes.innerHTML=L.map((l,i)=>{const m=ML[i],st=mob?` style="left:${((m[0]-lay.pts[i][0])*sc).toFixed(1)}px;top:${((m[1]-lay.pts[i][1])*sc).toFixed(1)}px;right:auto;text-align:${m[2]==='l'?'left':m[2]==='r'?'right':'center'};transform:translateX(${m[2]==='l'?0:m[2]==='r'?-100:-50}%)"`:'';
    return `<div class="on2${i===4?' pu':''}${i===5?' max':''}${lay.pts[i][0]>=W/2?' r':''}" style="left:${lay.pts[i][0]/W*100}%;top:${lay.pts[i][1]/H*100}%"><div class="dot"></div><div class="lb${mob?' m':''}"${st}><small>${l[0]}</small><b>${mob?m[3]:l[1]}</b></div></div>`}).join('');
 };
