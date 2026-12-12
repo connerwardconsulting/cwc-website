@@ -690,16 +690,6 @@ main section .lead{font-size:clamp(18px,1.6vw,23px)}
   <p class="lead">You get three wishes. I grant the top one as your first working system. The other two become your roadmap. Together they build your company brain.</p>
   <div class="steps" id="steps"></div>
   <p class="tagl" id="tagl"><span class="tw">Your</span> <span class="tw g">Wish</span> <span class="tw">is</span> <span class="tw">My</span> <span class="tw g2">Deliverable.</span></p>
-  <div class="sheet">
-    <div>
-      <h3>Start your wish list</h3>
-      <p>Three wishes, biggest on top. Copy them and text them to me. Stuck? Open the examples.</p>
-    </div>
-    <form id="wishes" autocomplete="off">
-      <div id="wishRows"></div>
-      <div class="row"><button class="btn" type="submit">Copy my list</button><button class="btn ghost" type="button" id="openEx">See 10 example wishes</button><span id="copied" aria-live="polite"></span></div>
-    </form>
-  </div>
 
   <a class="bridge" href="#engage">Here is how it gets built.<i aria-hidden="true">&darr;</i></a>
 </div></section>
@@ -709,13 +699,15 @@ main section .lead{font-size:clamp(18px,1.6vw,23px)}
   <h2>Three steps, each one paid for by the last.</h2>
     <div class="ladder" id="ladder"></div>
   <p class="fine">Software and travel at cost. Billed 50/50.</p>
-  <div class="bres"><h3>What integration does for your business scorecard.</h3><p>Drag from today to integrated.</p>
-  <div class="score" aria-label="Business score, demo data">
-    <div class="sch"><b>Business score</b><span>Demo data</span></div>
-    <div class="spec"><div class="ends"><span>Today</span><span>Integrated</span></div><input type="range" id="scR" min="0" max="1000" value="0" aria-label="Slide from today to integrated"></div>
-    <div class="sbody2"><div class="ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="srg" x1="0" y1="0" x2="1" y2="1"><stop id="srs1" offset="0" stop-color="#FF4FD8"/><stop id="srs2" offset="1" stop-color="#4FD1FF"/></linearGradient></defs><circle cx="60" cy="60" r="52" fill="none" stroke="#1E1E22" stroke-width="10"/><circle id="sArc" cx="60" cy="60" r="52" fill="none" stroke="url(#srg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg><div class="val"><b id="sNum">0</b><small>out of 100</small></div></div>
-    <div class="mets" id="sMets"></div></div>
-  </div>
+  <div class="sheet" id="wishlist">
+    <div>
+      <h3>Start your wish list</h3>
+      <p>Three wishes, biggest on top. Copy them and text them to me. Stuck? Open the examples.</p>
+    </div>
+    <form id="wishes" autocomplete="off">
+      <div id="wishRows"></div>
+      <div class="row"><button class="btn" type="submit">Copy my list</button><button class="btn ghost" type="button" id="openEx">See 10 example wishes</button><span id="copied" aria-live="polite"></span></div>
+    </form>
   </div>
 
   <a class="bridge" href="#work">Here is what that has looked like.<i aria-hidden="true">&darr;</i></a>
@@ -912,7 +904,7 @@ main section .lead{font-size:clamp(18px,1.6vw,23px)}
   <div class="space">
     <div class="sh"><div><p class="sk">Department</p><h3 id="dTitle"></h3><p id="dSub"></p></div><button class="x" type="button" id="closeD" aria-label="Close">&times;</button></div>
     <div class="sbody">
-      <div class="side"><ol class="dl" id="dList"></ol><div class="sf"><a class="btn" href="#wand" id="dWish">Make this my wish</a></div></div>
+      <div class="side"><ol class="dl" id="dList"></ol><div class="sf"><a class="btn" href="#wishlist" id="dWish">Make this my wish</a></div></div>
       <div class="sys" id="sys"><div class="sun" id="sun"></div></div>
     </div>
   </div>
