@@ -634,6 +634,7 @@ main section .bridge{position:relative;z-index:3;text-shadow:0 1px 12px #000,0 0
 @media(min-width:900px){#brain .bsplit>.bridge{grid-column:1/-1;justify-self:center;margin-top:8px}}
 @media(max-width:899px){#problem{padding-bottom:16vh}#wand{padding-top:12vh}}
 @media(min-width:701px){#wand .steps{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(18px,2.4vw,36px)}#wand .steps h3{font-size:clamp(30px,3.3vw,50px)}#wand .steps>div{grid-template-columns:auto 1fr}}
+#wand .tagl.stmt{font-size:clamp(34px,5vw,80px);max-width:22ch;min-height:auto;margin:0 0 8vh;display:block}
 </style>
 </head>
 <body>
@@ -702,6 +703,7 @@ main section .bridge{position:relative;z-index:3;text-shadow:0 1px 12px #000,0 0
   <div class="steps" id="steps"></div>
   <p class="tagl" id="tagl"><span class="tw">Your</span> <span class="tw g">Wish</span> <span class="tw">is</span> <span class="tw">My</span> <span class="tw g2">Deliverable.</span></p>
 
+  <p class="tagl stmt" id="stmt"><span class="tw">The</span> <span class="tw">era</span> <span class="tw">of</span> <span class="tw">one-size-fits-all</span> <span class="tw">software</span> <span class="tw">is</span> <span class="tw">over.</span><br><span class="tw">Your</span> <span class="tw">systems</span> <span class="tw">can</span> <span class="tw">now</span> <span class="tw">be</span> <span class="tw g">built</span> <span class="tw g">around</span> <span class="tw g">you.</span></p>
   <a class="bridge" href="#engage">Here is how it gets built.<i aria-hidden="true">&darr;</i></a>
 </div></section>
 
@@ -871,6 +873,7 @@ main section .bridge{position:relative;z-index:3;text-shadow:0 1px 12px #000,0 0
       <li><b>Any business with several departments or locations</b> that's losing $10k+ a year to duplicate work, dropped handoffs and low visibility. That's usually 10+ staff, 2+ locations, or meaningful operational complexity. First principles and systems architecture work anywhere teams need to communicate and hand off work.</li>
     </ul>
 
+    <p class="sp-tag" style="font:600 20px var(--serif);color:var(--head);margin:30px 0 0">The era of one-size-fits-all software is over. Your systems can now be built around you.</p>
     <h2>How it works</h2>
     <ol>
       <li><b>Make three wishes.</b> One call. Tell me the three things you would automate.</li>
@@ -1308,6 +1311,7 @@ if(window.gsap&&window.ScrollTrigger&&!matchMedia('(max-width:0px)').matches){
   });
   gsap.to('.screen',{yPercent:-10,ease:'none',scrollTrigger:{trigger:'#command',start:'top bottom',end:'bottom top',scrub:true}});
   gsap.fromTo('.fp',{backgroundPosition:'0% 0%'},{backgroundPosition:'100% 100%',ease:'none',scrollTrigger:{trigger:'.fp',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.from('#stmt .tw',{yPercent:90,opacity:0,rotationX:-60,stagger:.1,ease:'power2.out',scrollTrigger:{trigger:'#stmt',start:'top 92%',end:'top 40%',scrub:.6}});
   gsap.from('#tagl .tw',{yPercent:90,opacity:0,rotationX:-60,scale:.9,stagger:.15,ease:'power2.out',scrollTrigger:{trigger:'#tagl',start:'top 90%',end:'top 35%',scrub:.6}});
   document.querySelectorAll('.steps>div').forEach(st=>gsap.timeline({scrollTrigger:{trigger:st,start:'top 95%',end:'top 62%',scrub:.5}})
     .from(st.querySelector('i'),{scale:0,rotation:-120,opacity:0,duration:.35,ease:'back.out(2)'})
