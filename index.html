@@ -210,6 +210,15 @@ li::marker{color:var(--brass)}
 .tier li{margin:5px 0}
 .fine{margin-top:18px;font-size:14px;color:var(--slate)}
 /* work */
+.win{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center;margin-top:32px;padding:clamp(20px,3vw,34px);background:#0A0A0B;border:1px solid rgba(176,141,87,.45);border-left:4px solid var(--brass)}
+.wnum{display:flex;align-items:baseline;gap:14px;font-family:var(--serif);white-space:nowrap}
+.wnum span{font-size:clamp(26px,3.4vw,40px);color:#8A8A90;text-decoration:line-through;text-decoration-color:rgba(255,79,109,.7)}
+.wnum i{font-style:normal;color:var(--brass);font-size:clamp(22px,3vw,34px)}
+.wnum b{font-size:clamp(40px,6vw,72px);color:#E2C48F;font-weight:600;text-shadow:0 0 24px rgba(226,196,143,.35)}
+.wtxt small{display:block;font:600 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7CFF6B;margin-bottom:6px}
+.wtxt h3{margin:0 0 6px;color:#FAFAFA;font-size:clamp(19px,2vw,24px)}
+.wtxt p{margin:0;color:#BDBDC2}
+@media(max-width:700px){.win{grid-template-columns:1fr;gap:10px;padding:18px}#work .work{display:none}}
 .work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px;margin-top:36px}
 @media(max-width:860px){.work{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.work{grid-template-columns:1fr}}
@@ -476,7 +485,7 @@ body.simple #simple{display:block}
 .ch-btns .btn{min-width:150px;cursor:pointer}
 /* phone edition */
 @media(max-width:700px){
-#command,#work,#method,#problem .sym,.ghelp,#gym .runner,#gfloor{display:none!important}
+#command,#method,#problem .sym,.ghelp,#gym .runner,#gfloor{display:none!important}
 .on2 .lb.m{width:max-content;max-width:250px;white-space:normal}.on2 .lb.m small{font-size:14px;line-height:1.5}.on2 .lb.m b{display:block;font-size:18px;line-height:1.35;background:none}
 .gcol{height:170px}
 .swipe{display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:84%;gap:12px!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;scroll-padding:0 16px;overscroll-behavior-x:contain}
@@ -674,6 +683,10 @@ body.simple #simple{display:block}
 <section id="work"><div class="wrap">
   <div class="k">Selected work</div>
   <h2>Built and running in multi-location operations.</h2>
+  <div class="win">
+    <div class="wnum"><span>6 weeks</span><i aria-hidden="true">&rarr;</i><b>2 weeks</b></div>
+    <div class="wtxt"><small>Result</small><h3>Staff onboarding and training, cut from 6 weeks to 2.</h3><p>One integrated training and onboarding program: hiring, training, certification and floor practice connected end to end.</p></div>
+  </div>
   <div class="work" id="workList"></div>
 </div></section>
 
@@ -782,6 +795,11 @@ body.simple #simple{display:block}
       <li><b>Coordination audit.</b> Three weeks. $3,850. I map the handoffs and rank your wishes.</li>
       <li><b>Grant the wishes.</b> I build your top wish first. The price is set in the audit.</li>
     </ol>
+
+    <h2>Results</h2>
+    <ul>
+      <li>Staff onboarding and training cut from 6 weeks to 2 weeks with one integrated training and onboarding program.</li>
+    </ul>
 
     <h2>Schedule a call</h2>
     <form id="callForm" class="sp-form" autocomplete="on">
