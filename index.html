@@ -81,6 +81,46 @@ header .btn{min-height:40px;padding:0 16px;font-size:14.5px;flex:none}
 .sym b{font-family:var(--serif);font-size:18px;color:var(--head);font-weight:600}
 .sym span{color:var(--slate);font-size:15.5px}
 @media(max-width:560px){.sym div{grid-template-columns:1fr;gap:2px}}
+.bridge{display:flex;align-items:center;justify-content:center;gap:10px;margin:clamp(28px,4vw,44px) auto 0;width:max-content;max-width:100%;text-align:center;font:italic 500 clamp(16px,1.8vw,20px)/1.35 var(--serif);color:#E2C48F;text-decoration:none;opacity:.9}
+.bridge i{font-style:normal;display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+.bridge:hover{opacity:1;text-decoration:underline}
+.bridge.phone{display:none}@media(max-width:700px){.bridge.phone{display:flex}}
+.score{background:#0A0A0B;border:1px solid #2A2A2E;padding:clamp(16px,2.4vw,26px)}
+.sch{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.sch b{color:#FAFAFA;font:600 17px var(--serif)}.sch span{font-size:12px;color:#9A9A9E}
+.sch span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#7CFF6B;margin-right:6px;box-shadow:0 0 8px #7CFF6B}
+.spec .ends{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:#9A9A9E}.spec .ends span:last-child{color:#7CFF6B}
+.spec input{-webkit-appearance:none;appearance:none;width:100%;height:40px;background:transparent;margin:0;cursor:pointer}
+.spec input::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,#FF4FD8,#4FD1FF,#7CFF6B)}
+.spec input::-moz-range-track{height:6px;border-radius:99px;background:linear-gradient(90deg,#FF4FD8,#4FD1FF,#7CFF6B)}
+.spec input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#FAFAFA;border:3px solid #0A0A0A;box-shadow:0 0 0 2px #FAFAFA,0 0 14px rgba(255,255,255,.4)}
+.spec input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#FAFAFA;border:3px solid #0A0A0A}
+.sbody2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;margin-top:8px}
+.ring{position:relative;width:clamp(110px,12vw,140px)}.ring svg{display:block;width:100%}
+.ring .val{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ring b{font:600 clamp(30px,3.4vw,40px)/1 var(--serif);color:#FAFAFA}.ring small{font-size:11px;color:#9A9A9E}
+.mets{display:grid;gap:12px}.met .mrow{display:flex;justify-content:space-between;font-size:14px;color:#CCCCCC;margin-bottom:5px}.met .mrow b{color:#FAFAFA}
+.met .bar{height:7px;background:#1E1E22;border-radius:99px;overflow:hidden}.met .bar i{display:block;height:100%;width:var(--w,0%);background:var(--c);box-shadow:0 0 10px var(--c);border-radius:99px}
+.p3{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.pc{background:#0A0A0B;border:1px solid #2A2A2E;border-top:3px solid var(--brass);padding:clamp(16px,2.4vw,26px)}
+.pc small{display:block;font:600 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#4FD1FF;margin-bottom:6px}
+.pc h3{margin:0 0 6px;color:#FAFAFA;font-size:clamp(18px,1.9vw,22px)}.pc p{margin:0;color:#BDBDC2;font-size:15px}
+@media(max-width:700px){.p3{grid-template-columns:1fr}.sbody2{gap:16px}.ring{width:104px}}
+.brainv{max-width:760px;margin:26px auto 0}.brainv svg{display:block;width:100%;height:auto}
+.rg polygon{fill:var(--c);fill-opacity:.1;stroke:#0A0A0A;stroke-width:3;transition:fill-opacity .6s}
+.rg.hot polygon{fill-opacity:.42;transition:fill-opacity .15s}
+.gyri{fill:none;stroke:rgba(226,196,143,.18);stroke-width:2;stroke-linecap:round}
+.bout{fill:none;stroke:#B08D57;stroke-width:2.5}
+.blink{fill:none;stroke:rgba(226,196,143,.22);stroke-width:1.5;stroke-dasharray:3 5}
+.bn{fill:var(--c);filter:drop-shadow(0 0 5px var(--c))}
+.bhub{animation:bhub 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes bhub{50%{transform:scale(1.25);opacity:.75}}
+.bl{font:700 15px Inter,Arial,sans-serif;letter-spacing:.08em;fill:#FAFAFA;text-anchor:middle;paint-order:stroke;stroke:#050505;stroke-width:4px;stroke-linejoin:round}
+.roles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 6px}
+.roles button{font:600 14px Inter,Arial,sans-serif;color:#D8D8DC;background:#111;border:1px solid #333;border-radius:999px;padding:8px 16px;cursor:pointer;transition:all .25s}
+.roles button.on{color:#0A0A0A;background:#E2C48F;border-color:#E2C48F}
+.rg.off polygon{fill-opacity:.02}.bn.off,.blink.off{opacity:.12}.bl.off{opacity:.22}.bn,.blink,.bl{transition:opacity .5s}
+.bperm{text-align:center;color:#E2C48F;font-weight:600;font-size:15px;margin:2px 0 0}
+.bcap{text-align:center;color:#BDBDC2;font-size:15px;margin:6px 0 0;min-height:1.5em}
+@media(max-width:700px){.bl{font-size:19px;letter-spacing:.04em}}
 /* lopsided seesaw */
 .see{margin:40px 0 0;background:#000;border:1px solid #2A2A2E;box-shadow:0 0 40px rgba(79,209,255,.08);padding:clamp(14px,3vw,32px) clamp(10px,3vw,32px) clamp(12px,2vw,22px)}
 .see svg{display:block;width:100%;height:auto;overflow:visible}
@@ -510,7 +550,7 @@ body.simple #simple{display:block}
 <header><div class="wrap">
   <a class="brand" href="#top"><span class="mark">CW</span>Conner Ward Consulting</a>
   <nav aria-label="Sections">
-    <a href="#silos">Game</a><a href="#wand">The offer</a><a href="#engage">Engagements</a><a href="#who">Who I help</a><a href="#work">Work</a><a href="#command">Command centers</a><a href="#advantage">Advantage</a><a href="#origin">Origin</a>
+    <a href="#problem">Problem</a><a href="#silos">Game</a><a href="#wand">Wishes</a><a href="#brain">Brain</a><a href="#engage">Build</a><a href="#work">Proof</a><a href="#who">Who it&rsquo;s for</a><a href="#advantage">About</a>
   </nav>
   <button class="modesw" type="button" data-mode="simple">Simple site</button>
   <a class="btn" href="sms:+18584423171">Text me</a>
@@ -543,16 +583,16 @@ body.simple #simple{display:block}
 
 <section id="problem"><div class="wrap two">
   <div>
-    <div class="k">The problem</div>
+    <div class="k">1 &middot; The problem</div>
     <h2>Lopsided in speed, delivery, and communication.</h2>
     <p class="lead">Disjointed AI adoption creates lopsided departments and locations. One team speeds up with AI while the next still works by hand, so communication breaks down, handoffs stall, and the business moves at the pace of its slowest adopter.</p>
   </div>
   <div>
-  <div class="sym">
-    <div><b>Skewed timelines</b><span>One team ships in hours, then waits days.</span></div>
-    <div><b>Mixed messages</b><span>Same client, two tools, two answers.</span></div>
-    <div><b>Messy paperwork</b><span>Quotes and change orders in five formats.</span></div>
-    <div><b>Manual reporting</b><span>Mondays lost stitching exports together.</span></div>
+  <div class="score" aria-label="Business score, demo data">
+    <div class="sch"><b>Business score</b><span>Demo data</span></div>
+    <div class="spec"><div class="ends"><span>Today</span><span>Integrated</span></div><input type="range" id="scR" min="0" max="1000" value="0" aria-label="Slide from today to integrated"></div>
+    <div class="sbody2"><div class="ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="srg" x1="0" y1="0" x2="1" y2="1"><stop id="srs1" offset="0" stop-color="#FF4FD8"/><stop id="srs2" offset="1" stop-color="#4FD1FF"/></linearGradient></defs><circle cx="60" cy="60" r="52" fill="none" stroke="#1E1E22" stroke-width="10"/><circle id="sArc" cx="60" cy="60" r="52" fill="none" stroke="url(#srg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg><div class="val"><b id="sNum">0</b><small>out of 100</small></div></div>
+    <div class="mets" id="sMets"></div></div>
   </div>
   </div>
 </div>
@@ -572,10 +612,12 @@ body.simple #simple{display:block}
     </svg>
     <p class="seecap" id="seeCap">Every department starts even.</p>
   </div>
+
+  <a class="bridge" href="#silos">Every business has a few of these. Clear some yourself.<i aria-hidden="true">&darr;</i></a>
 </div></section>
 
 <section id="silos" class="arcade"><div class="wrap">
-  <div class="k">Mini game</div>
+  <div class="k">2 &middot; The bottlenecks</div>
   <h2>Blast the bottlenecks.</h2>
   <div class="cab">
     <div class="gboard">
@@ -587,14 +629,16 @@ body.simple #simple{display:block}
     </div>
     <p class="ghelp">Desktop: aim with the mouse and click to fire, or use arrow keys and space. Phone: tap where you want to shoot. No time? Hit "Do it for me" and watch the autopilot clear the board, or hit AI POWER UP to clear everything at once.</p>
   </div>
+
+  <a class="bridge" href="#wand">One at a time is slow. Name three and I clear them for you.<i aria-hidden="true">&darr;</i></a>
 </div></section>
 
 <section id="wand" class="dark"><div class="wrap">
-  <div class="k">The offer</div>
+  <div class="k">3 &middot; Your three wishes</div>
   <div class="wtop">
   <div>
   <h2>If you could automate one thing, what would it be?</h2>
-  <p class="lead">You get three wishes. I grant the top one as your first working system. The other two become your roadmap.</p>
+  <p class="lead">You get three wishes. I grant the top one as your first working system. The other two become your roadmap. Together they build your company brain.</p>
   </div>
   <div class="genie" id="genie" aria-hidden="true">
     <svg viewBox="0 0 260 330">
@@ -653,41 +697,57 @@ body.simple #simple{display:block}
       <div class="row"><button class="btn" type="submit">Copy my list</button><button class="btn ghost" type="button" id="openEx">See 10 example wishes</button><span id="copied" aria-live="polite"></span></div>
     </form>
   </div>
+
+  <a class="bridge" href="#brain">Every wish plugs into one company brain.<i aria-hidden="true">&darr;</i></a>
+</div></section>
+
+<section id="brain" class="dark"><div class="wrap">
+  <div class="k">4 &middot; The company brain</div>
+  <h2>Every wish plugs into one company brain.</h2>
+  <p class="lead">A shared knowledge base and integration layer that every department and every AI tool draws from. The human body is the ultimate system. Your business can run like one. It is permission-based, so everyone sees only what their role needs.</p>
+  <div class="brainv" id="brainv" aria-label="Animation: a brain with regions for each department, passing signals through one shared memory at the center.">
+    <div class="roles" id="roles" role="group" aria-label="See the brain by role"><button type="button" data-r="owner" class="on">Owner</button><button type="button" data-r="mgr">Manager</button><button type="button" data-r="trainer">Trainer</button><button type="button" data-r="desk">Front desk</button></div>
+    <svg viewBox="80 20 500 410" aria-hidden="true">
+      <defs><clipPath id="bclip"><path d="M120 250 C 92 205 108 128 178 96 C 222 56 300 44 362 64 C 424 58 494 96 512 150 C 546 186 546 250 506 282 C 492 316 448 336 398 330 C 366 350 324 352 300 336 C 260 346 208 342 180 316 C 142 306 120 286 120 250 Z"/><path d="M392 322 C 400 364 470 380 506 350 C 528 330 520 296 500 286 C 470 300 430 318 392 322 Z"/></clipPath>
+      <radialGradient id="bhub"><stop offset="0" stop-color="#FFE8B8"/><stop offset=".5" stop-color="#E2C48F" stop-opacity=".6"/><stop offset="1" stop-color="#E2C48F" stop-opacity="0"/></radialGradient></defs>
+      <g clip-path="url(#bclip)"><g class="rg" data-k="front" style="--c:#4FD1FF"><polygon points="100,30 232,30 245,225 100,300"/></g><g class="rg" data-k="sales" style="--c:#FF4FD8"><polygon points="232,30 372,30 335,185 245,225"/></g><g class="rg" data-k="ops" style="--c:#7CFF6B"><polygon points="372,30 570,30 570,175 335,185"/></g><g class="rg" data-k="fin" style="--c:#FF9F43"><polygon points="335,185 570,175 570,282 392,262"/></g><g class="rg" data-k="mkt" style="--c:#A78BFA"><polygon points="100,300 245,225 335,185 392,262 340,330 100,330"/></g><g class="rg" data-k="hr" style="--c:#E2C48F"><polygon points="392,262 570,282 570,420 330,420 340,330"/></g>
+        <path class="gyri" d="M150 200 c20 -30 50 -20 60 -50 M200 110 c30 10 40 40 80 30 M300 80 c10 30 50 30 60 60 M390 80 c0 30 40 40 70 30 M470 130 c-10 30 20 50 50 50 M420 200 c20 -10 40 10 60 0 M170 270 c30 -10 50 10 80 -5 M260 300 c20 -20 50 -10 70 -30 M420 330 c20 10 50 10 70 -10 M430 350 c20 5 40 5 60 -8"/>
+      </g>
+      <path d="M120 250 C 92 205 108 128 178 96 C 222 56 300 44 362 64 C 424 58 494 96 512 150 C 546 186 546 250 506 282 C 492 316 448 336 398 330 C 366 350 324 352 300 336 C 260 346 208 342 180 316 C 142 306 120 286 120 250 Z" class="bout"/><path d="M392 322 C 400 364 470 380 506 350 C 528 330 520 296 500 286 C 470 300 430 318 392 322 Z" class="bout"/>
+      <path d="M318 338 C 324 372 332 398 340 424" class="bout" fill="none"/>
+      <path class="blink" d="M172 143 Q 245.0 146.5 318 210"/><path class="blink" d="M300 90 Q 309.0 120.0 318 210"/><path class="blink" d="M450 98 Q 384.0 124.0 318 210"/><path class="blink" d="M478 200 Q 398.0 175.0 318 210"/><path class="blink" d="M232 258 Q 275.0 204.0 318 210"/><path class="blink" d="M455 308 Q 386.5 229.0 318 210"/><circle class="bn" cx="172" cy="143" r="5" style="--c:#4FD1FF"/><circle class="bn" cx="300" cy="90" r="5" style="--c:#FF4FD8"/><circle class="bn" cx="450" cy="98" r="5" style="--c:#7CFF6B"/><circle class="bn" cx="478" cy="200" r="5" style="--c:#FF9F43"/><circle class="bn" cx="232" cy="258" r="5" style="--c:#A78BFA"/><circle class="bn" cx="455" cy="308" r="5" style="--c:#E2C48F"/>
+      <circle cx="318" cy="210" r="34" fill="url(#bhub)" class="bhub"/><circle cx="318" cy="210" r="9" fill="#FFE8B8"/>
+      <g id="bsig"></g>
+      <text class="bl" x="172" y="165">FRONT DESK</text><text class="bl" x="300" y="112">SALES</text><text class="bl" x="450" y="120">OPERATIONS</text><text class="bl" x="478" y="222">FINANCE</text><text class="bl" x="232" y="280">MARKETING</text><text class="bl" x="455" y="330">HR + TRAINING</text>
+    </svg>
+    <p class="bperm">One shared brain. Everyone sees only what their role needs.</p>
+    <p class="bcap"><span id="bcap" aria-live="polite">Owner: every region, every location.</span></p>
+  </div>
+  <a class="bridge" href="#engage">Here is how it gets built.<i aria-hidden="true">&darr;</i></a>
 </div></section>
 
 <section id="engage"><div class="wrap">
-  <div class="k">Engagements</div>
+  <div class="k">5 &middot; The build</div>
   <h2>Three steps, each one paid for by the last.</h2>
     <div class="ladder" id="ladder"></div>
   <p class="fine">Software and travel at cost. Billed 50/50.</p>
-</div></section>
 
-<section id="who"><div class="wrap">
-  <div class="k">Who I help: bread and butter</div>
-  <h2>Fitness and wellness operators.</h2>
-  <p class="lead">My education and operating experience. Where I go deepest.</p>
-  <div class="gym" id="gym"><div class="cols" id="whoList"></div><div class="gfloor" id="gfloor" aria-hidden="true"></div><div class="runner" id="runner" aria-hidden="true"></div></div>
-</div></section>
-
-<section id="beyond" style="padding-top:0"><div class="wrap">
-  <div class="fp">
-    <div>
-      <div class="k">Who I help: any business</div>
-      <h3>Fitness is where I trained. Systems are how I think.</h3>
-      <p>I studied the human body, the ultimate system. A business runs on the same principles: signals, feedback loops, load and adaptation. My natural skill set is first-principles thinking and systems architecture, and it works in any business from $2M to $50M.</p>
-    </div>
-    <ul class="inds" id="inds"></ul>
-  </div>
+  <a class="bridge" href="#work">Here is what that has looked like.<i aria-hidden="true">&darr;</i></a>
 </div></section>
 
 <section id="work"><div class="wrap">
-  <div class="k">Selected work</div>
+  <div class="k">6 &middot; The proof</div>
   <h2>Built and running in multi-location operations.</h2>
   <div class="win">
     <div class="wnum"><span>6 weeks</span><i aria-hidden="true">&rarr;</i><b>2 weeks</b></div>
     <div class="wtxt"><small>Result</small><h3>Staff onboarding and training, cut from 6 weeks to 2.</h3><p>One integrated training and onboarding program: hiring, training, certification and floor practice connected end to end.</p></div>
   </div>
-  <div class="work" id="workList"></div>
+  <div class="p3">
+    <div class="pc"><small>Command center</small><h3>Every location's reporting in one view.</h3><p>Sales, operations, staffing, finance and customers on one screen, updated from the tools the team already uses.</p></div>
+    <div class="pc"><small>Schedule and payroll automation</small><h3>Schedules built weeks ahead, tied to payroll.</h3><p>Staff schedules generated to labor-hour targets, so the hours worked and the hours paid line up.</p></div>
+  </div>
+
+  <a class="bridge phone" href="#who">Built for operators like these.<i aria-hidden="true">&darr;</i></a>
 </div></section>
 
 <section id="command"><div class="wrap cc">
@@ -707,10 +767,32 @@ body.simple #simple{display:block}
     </div>
     <p class="cap">Illustration only, not client data.</p>
   </div>
+
+  <a class="bridge" href="#who">Built for operators like these.<i aria-hidden="true">&darr;</i></a>
+</div></section>
+
+<section id="who"><div class="wrap">
+  <div class="k">7 &middot; Who it&rsquo;s for</div>
+  <h2>Fitness and wellness operators.</h2>
+  <p class="lead">My education and operating experience. Where I go deepest.</p>
+  <div class="gym" id="gym"><div class="cols" id="whoList"></div><div class="gfloor" id="gfloor" aria-hidden="true"></div><div class="runner" id="runner" aria-hidden="true"></div></div>
+</div></section>
+
+<section id="beyond" style="padding-top:0"><div class="wrap">
+  <div class="fp">
+    <div>
+      <div class="k">Who I help: any business</div>
+      <h3>Fitness is where I trained. Systems are how I think.</h3>
+      <p>I studied the human body, the ultimate system. A business runs on the same principles: signals, feedback loops, load and adaptation. My natural skill set is first-principles thinking and systems architecture, and it works in any business from $2M to $50M.</p>
+    </div>
+    <ul class="inds" id="inds"></ul>
+  </div>
+
+  <a class="bridge" href="#advantage">Who's behind it.<i aria-hidden="true">&darr;</i></a>
 </div></section>
 
 <section id="advantage" class="dark"><div class="wrap">
-  <div class="k">The unfair advantage</div>
+  <div class="k">8 &middot; Who&rsquo;s behind it</div>
   <h2>Operator turned builder.</h2>
   <p class="lead">I built the systems that ran my own operation. Now I build them for other businesses, because every process I streamline spreads the impact further.</p>
   <ol class="advl" id="advl">
@@ -730,14 +812,6 @@ body.simple #simple{display:block}
   </svg></div>
 </div></section>
 
-<section id="method"><div class="wrap">
-  <div class="k">How I work</div>
-  <h2>Four rules.</h2>
-  <div class="princ" id="princ"></div>
-</div></section>
-
-<div class="proof"><div class="wrap"><p>The first draft of this site took about 90 seconds. Five minutes of edits later, it was live. <b>Imagine what a month of focused work does inside your business.</b></p></div></div>
-
 <section id="origin" class="arcade"><div class="wrap">
   <div class="k">The origin story</div>
   <h2>Every stage of my career built a skill through thousands of hours of experience.</h2>
@@ -753,11 +827,13 @@ body.simple #simple{display:block}
     <div class="cap8" id="cap8" aria-live="polite"><b>Press start</b><span>Scroll here to play.</span></div>
   </div>
   <ol class="sr" id="lvls"></ol>
+
+  <a class="bridge" href="#contact">Your turn.<i aria-hidden="true">&darr;</i></a>
 </div></section>
 
 <section id="contact" class="dark contact"><div class="wrap grid">
   <div>
-    <div class="k">Start here</div>
+    <div class="k">9 &middot; Your turn</div>
     <h2>Bring three wishes. Leave with a ranked plan.</h2>
   </div>
   <div class="card">
@@ -780,7 +856,7 @@ body.simple #simple{display:block}
     <ul>
       <li>Find where work gets stuck between your departments.</li>
       <li>Build one working system for your biggest problem: an automation, a report, or an AI assistant.</li>
-      <li>Keep improving it, one wish at a time.</li>
+      <li>Keep improving it, one wish at a time, toward a company brain: one shared knowledge base every department and AI tool draws from.</li>
     </ul>
 
     <h2>Who I do it for</h2>
@@ -1128,14 +1204,14 @@ const work=[
  ['Operations',['Scheduling automation that hits labor targets','One command center for six locations']],
  ['Data',['Revenue per machine and per location','Performance benchmarks from in-house testing']],
  ['People',['A training academy and manager course','Hiring with built-in knowledge checks']]];
-document.getElementById('workList').innerHTML=work.map(w=>`<div><h3>${w[0]}</h3><ul>${w[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+(document.getElementById('workList')||{}).innerHTML=work.map(w=>`<div><h3>${w[0]}</h3><ul>${w[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
 const princ=[
  ['Hours saved are not profit','Every wish gets a dollar figure first.'],
  ['Not everything is an agent','Sometimes a form or a rule wins.'],
  ['Data foundations first','Fix the source before the shortcut.'],
  ['Scope the next phase early','Momentum never waits on a proposal.']];
-document.getElementById('princ').innerHTML=princ.map(p=>`<div><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
+(document.getElementById('princ')||{}).innerHTML=princ.map(p=>`<div><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
 /* scroll motion */
 if('IntersectionObserver' in window && !matchMedia('(max-width:0px)').matches){
   document.documentElement.classList.add('anim');
@@ -1534,6 +1610,47 @@ const frame=()=>{raf=0;const desk=innerWidth>=900;const r=svg.getBoundingClientR
  if(Math.abs(tgt-cur)>.3)raf=requestAnimationFrame(frame)};
 const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);kick()})();
+</script>
+<script>
+/* score slider: today to integrated, demo data */
+(()=>{const inp=document.getElementById('scR');if(!inp)return;
+const lerp=(a,b,t)=>a+(b-a)*t,hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=t=>{const st=['#FF4FD8','#4FD1FF','#7CFF6B'],k=t<.5?0:1,u=(t-k*.5)/.5,A=hex(st[k]),B=hex(st[k+1]);return`rgb(${A.map((x,i)=>Math.round(lerp(x,B[i],u))).join(',')})`};
+const N=['Speed','Delivery','Communication'],C=['#4FD1FF','#7CFF6B','#FF4FD8'],H0=[88,41,33],H1=[93,90,89];
+const box=document.getElementById('sMets');box.innerHTML=N.map((m,i)=>`<div class="met"><div class="mrow"><span>${m}</span><b>0</b></div><div class="bar"><i style="--c:${C[i]}"></i></div></div>`).join('');
+const ms=[...box.children],arc=document.getElementById('sArc'),num=document.getElementById('sNum'),s1=document.getElementById('srs1'),s2=document.getElementById('srs2');
+let t=0,dir=1,hold=900,auto=true,idle=0,vis=false,last=performance.now();
+const render=v=>{t=Math.max(0,Math.min(1,v));inp.value=Math.round(t*1000);const e=t*t*(3-2*t),sc=Math.round(lerp(54,91,e));num.textContent=sc;arc.style.strokeDashoffset=326.7*(1-sc/100);
+  s1.setAttribute('stop-color',mix(Math.max(0,t-.35)));s2.setAttribute('stop-color',mix(Math.min(1,t+.35)));
+  ms.forEach((el,i)=>{const x=Math.round(lerp(H0[i],H1[i],e));el.querySelector('b').textContent=x;el.querySelector('i').style.setProperty('--w',x+'%')})};
+inp.addEventListener('input',()=>{auto=false;clearTimeout(idle);idle=setTimeout(()=>{auto=true;hold=400},3500);render(inp.value/1000)});
+const tick=now=>{const dt=Math.min(60,now-last);last=now;if(vis&&auto){if(hold>0)hold-=dt;else{let e=t+dir*dt/3200;if(e>=1||e<=0){dir=-dir;hold=1600;e=Math.max(0,Math.min(1,e))}render(e)}}requestAnimationFrame(tick)};
+render(0);requestAnimationFrame(tick);
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(inp);else vis=true;
+})();
+</script>
+<script>
+/* company brain: signals between departments through shared memory */
+(()=>{const v=document.getElementById('brainv');if(!v)return;
+const R=[...v.querySelectorAll('.rg')],N=[...v.querySelectorAll('.bn')].map(c=>[+c.getAttribute('cx'),+c.getAttribute('cy'),c.style.getPropertyValue('--c')]),G=document.getElementById('bsig'),H=[318,210],ns='http://www.w3.org/2000/svg';
+let sig=[],vis=false,last=0,next=0,ok=[0,1,2,3,4,5],auto=true,ri=0;
+const B=[...v.querySelectorAll('.bn')],L=[...v.querySelectorAll('.bl')],K=[...v.querySelectorAll('.blink')],RB=[...document.querySelectorAll('#roles button')],cap=document.getElementById('bcap');
+const ROLE={owner:[[0,1,2,3,4,5],'Owner: every region, every location.'],mgr:[[0,1,2,4,5],'Manager: their location\'s operations, sales and team. No payroll details.'],trainer:[[2,5],'Trainer: training, schedules and their own clients.'],desk:[[0,1],'Front desk: bookings, answers and new clients.']};
+const setRole=r=>{ok=ROLE[r][0];cap.textContent=ROLE[r][1];RB.forEach(b=>b.classList.toggle('on',b.dataset.r===r));[R,B,L,K].forEach(A=>A.forEach((e,i)=>e.classList.toggle('off',!ok.includes(i))))};
+RB.forEach((b,i)=>b.addEventListener('click',()=>{auto=false;ri=i;setRole(b.dataset.r)}));
+setInterval(()=>{if(!auto||!vis)return;ri=(ri+1)%RB.length;setRole(RB[ri].dataset.r)},4200);
+const q=(a,b,t)=>{const c=[(a[0]+b[0])/2,(a[1]+b[1])/2-30],u=1-t;return[u*u*a[0]+2*u*t*c[0]+t*t*b[0],u*u*a[1]+2*u*t*c[1]+t*t*b[1]]};
+const fire=()=>{const n=ok.length,ai=Math.floor(Math.random()*n);let bi=Math.floor(Math.random()*(n-1));if(bi>=ai)bi++;const a=ok[ai],b=ok[bi];
+  const el=document.createElementNS(ns,'circle');el.setAttribute('r','6');el.setAttribute('fill',N[a][2]);el.style.filter=`drop-shadow(0 0 6px ${N[a][2]})`;G.appendChild(el);
+  R[a].classList.add('hot');setTimeout(()=>R[a].classList.remove('hot'),350);sig.push({a,b,t:0,el})};
+const tick=now=>{requestAnimationFrame(tick);if(!vis)return;const dt=Math.min(50,now-(last||now));last=now;
+  if(now>next){fire();next=now+520+Math.random()*420}
+  sig=sig.filter(s=>{s.t+=dt/1500;let p;if(s.t<.5)p=q(N[s.a],H,s.t*2);else{p=q(H,N[s.b],(s.t-.5)*2);if(!s.sw){s.sw=1;s.el.setAttribute('fill',N[s.b][2]);s.el.style.filter=`drop-shadow(0 0 6px ${N[s.b][2]})`}}
+    if(s.t>=1){s.el.remove();R[s.b].classList.add('hot');setTimeout(()=>R[s.b].classList.remove('hot'),450);return false}
+    s.el.setAttribute('cx',p[0].toFixed(1));s.el.setAttribute('cy',p[1].toFixed(1));return true})};
+requestAnimationFrame(tick);
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;last=0}).observe(v);else vis=true;
+})();
 </script>
 </body>
 </html>
