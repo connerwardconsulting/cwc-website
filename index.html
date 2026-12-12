@@ -513,7 +513,7 @@ body.simple #simple{display:block}
         <g id="links" stroke="#B08D57" stroke-width="1.5" fill="none"></g>
                 <g id="nodes" font-family="Inter,Arial,sans-serif" font-size="13"></g>
         <g id="hub"><rect x="200" y="180" width="160" height="60" fill="#FAFAFA"/>
-        <text x="280" y="217" text-anchor="middle" font-family="Source Serif 4,Georgia,serif" font-size="22" font-weight="600" fill="#0A0A0A">One system</text>
+        <text x="280" y="217" text-anchor="middle" font-family="Source Serif 4,Georgia,serif" font-size="22" font-weight="600" fill="#0A0A0A">Integrated</text>
 </g>
       </svg>
       <canvas id="burst" aria-hidden="true"></canvas>
@@ -1352,7 +1352,7 @@ else{
 {
 const cv=document.getElementById('ast'),c=cv.getContext('2d'),btn=document.getElementById('astStart'),sbtn=document.getElementById('astSim'),btns=document.getElementById('gBtns'),pbtn=document.getElementById('astPow');let sim=false,pw=null,pwr=false;
 const W=640,H=400,PF='"Press Start 2P", monospace';
-const FIX=[['SILOS','One system'],['MANUAL REPORTS','Auto reports'],['SPREADSHEET CHAOS','Single source of truth'],['DUPLICATE TOOLS','One stack'],['LOST HANDOFFS','Tracked handoffs'],['ROGUE AI','Shared AI brain'],['MISSED LEADS','Answered in minutes'],['MESSY CHANGE ORDERS','Captured once']];
+const FIX=[['SILOS','Integrated system'],['MANUAL REPORTS','Auto reports'],['SPREADSHEET CHAOS','Single source of truth'],['DUPLICATE TOOLS','One stack'],['LOST HANDOFFS','Tracked handoffs'],['ROGUE AI','Shared AI brain'],['MISSED LEADS','Answered in minutes'],['MESSY CHANGE ORDERS','Captured once']];
 let st='idle',ship,rocks,shots,parts,pops,score,lives,wave,keys={},aim=null,firing=false,cool=0,inv=0,last=0,vis=true,raf=0,deck=[];
 const size=()=>{const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth;cv.width=w*d;cv.height=w*10/16*d;c.setTransform(cv.width/W,0,0,cv.height/H,0,0)};
 const wrap=o=>{o.x=(o.x+W)%W;o.y=(o.y+H)%H};
