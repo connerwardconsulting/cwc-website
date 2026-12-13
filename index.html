@@ -599,11 +599,11 @@ dialog::backdrop{background:rgba(5,5,5,.72)}
 footer{background:#050505;color:#9A9A9E;font-size:14px;padding:22px 0}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
-/* simple mode + chooser */
+/* simple mode */
 .modesw{background:none;border:1px solid rgba(169,177,194,.6);color:inherit;font:500 13px var(--sans);padding:8px 12px;cursor:pointer;margin-right:8px}
 .modesw:hover{border-color:var(--brass)}
 header .modesw{color:#E6E9F0}
-body.simple>*:not(#simple):not(#chooser):not(script):not(dialog){display:none!important}
+body.simple>*:not(#simple):not(script):not(dialog){display:none!important}
 body.simple #simple{display:block}
 #simple{background:var(--bg);color:var(--ink);min-height:100vh}
 .sp{max-width:680px;margin:0 auto;padding:28px 20px 64px;font:17px/1.6 var(--sans)}
@@ -619,14 +619,6 @@ body.simple #simple{display:block}
 .sp-form .btn{justify-self:start;cursor:pointer}
 .sp-note{font-size:14px;color:var(--slate);margin:0}
 .sp-contact{margin-top:24px}.sp-contact a{color:#4A5266;font-weight:600}
-#chooser{position:fixed;inset:0;z-index:1000;background:rgba(5,7,15,.82);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
-#chooser[hidden]{display:none}
-.ch-box{background:var(--navy);color:#E2E2E2;border:1px solid var(--brass);max-width:560px;padding:clamp(24px,5vw,40px);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.ch-k{color:var(--brass);font-weight:600;font-size:14px;margin-bottom:10px}
-.ch-box h2{color:#FAFAFA;font:600 clamp(22px,3.4vw,30px)/1.2 var(--serif);margin:0 0 10px}
-.ch-box p{margin:0 0 22px;color:#CCCCCC}
-.ch-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.ch-btns .btn{min-width:150px;cursor:pointer}
 /* phone edition */
 @media(max-width:700px){
 #command,#method,#problem .sym,.ghelp,#gym .runner,#gfloor{display:none!important}
@@ -760,7 +752,6 @@ main .hero,#brain{overflow-x:clip}@media(max-width:700px){.art::before,.brainv::
   <div>
     <div class="k chap"><span class="kn">02</span><span class="kt">The problem</span></div>
     <h2>Disjointed AI adoption creates lopsided departmental speed, communication, and delivery.</h2>
-    <p class="lead">One team speeds up with AI while the next still works by hand. Handoffs stall, messages cross, and the business moves at the pace of its slowest adopter.</p>
   </div>
 </div>
 <div class="wrap">  <div class="see" id="see" aria-label="Animation: Sales and Marketing form a dense, busy cluster of neurons running on AI. Finance, Operations and HR are sparse clusters with few connections, and signals stall on the way to them.">
@@ -773,7 +764,6 @@ main .hero,#brain{overflow-x:clip}@media(max-width:700px){.art::before,.brainv::
   <div class="k chap"><span class="kn">03</span><span class="kt">Your three wishes</span></div>
   <h2 class="bigq" id="bigq"><span class="w">If</span> <span class="w">you</span> <span class="w">could</span> <span class="w auto">automate</span> <span class="w">one</span> <span class="w">thing,</span><br><span class="w">what</span> <span class="w">would</span> <span class="w">it</span> <span class="w qm">be?</span></h2>
   <p class="bqt" aria-hidden="true"><span class="bqp">&gt;</span> <span id="bqtype"></span><i class="bqc"></i></p>
-  <p class="lead">Name three things you wish ran on their own, or three places where your teams clash. We&rsquo;ll map how your teams hand off work, together. Then I connect it all through your company brain, an integrated operating system.</p>
   <div class="steps" id="steps"></div>
   <p class="tagl" id="tagl"><span class="tw">Your</span> <span class="tw g">Wish</span> <span class="tw">is</span> <span class="tw">My</span> <span class="tw g2">Deliverable.</span></p>
 
@@ -958,14 +948,7 @@ main .hero,#brain{overflow-x:clip}@media(max-width:700px){.art::before,.brainv::
     <p class="sp-contact">Or text Conner directly: <a href="sms:+18584423171">(858) 442-3171</a></p>
   </div>
 </div>
-<div id="chooser" role="dialog" aria-modal="true" aria-labelledby="chTitle" hidden>
-  <div class="ch-box">
-    <div class="ch-k">Conner Ward Consulting</div>
-    <h2 id="chTitle">Do you want the fun, AI-enhanced experience or the simple, straight-to-the-point site?</h2>
-    <p>CWC does both.</p>
-    <div class="ch-btns"><button class="btn" type="button" data-mode="fun">Fun site</button><button class="btn ghost" type="button" data-mode="simple">Simple site</button></div>
-  </div>
-</div>
+
 
 
 <div id="glow" aria-hidden="true"></div>
@@ -1065,7 +1048,7 @@ const who=[
  ['Strong fit','Fitness equipment and wellness tech makers','Sales, support and service tangled in tickets.','Every service call logged once.']];
 document.getElementById('whoList').innerHTML=who.map(w=>`<div class="who"><div class="t">${w[0]}</div><h3>${w[1]}</h3><p>${w[2]}</p><div class="w">Example wish: "${w[3]}"</div></div>`).join('');
 /* problem caption: the clusters themselves are drawn by the background (cosmos) */
-{const cap=document.getElementById('seeCap'),CAP=['Sales and marketing adopted AI. Their work moves fast.','Finance, operations and HR still work by hand.','Work passed between them waits, so the whole business slows down.'];let ci=0;
+{const cap=document.getElementById('seeCap'),CAP=['Sales and marketing adopted AI. Their work moves fast.','Finance, operations and HR still work by hand.','Work passed between them waits, so the whole business slows down.','AI pays off when it is used on purpose, with structure, built around what your business needs.'];let ci=0;
 setInterval(()=>{const r=cap.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;ci=(ci+1)%CAP.length;cap.textContent=CAP[ci]},3400)}
 /* more gym scenes */
 {
@@ -1209,9 +1192,9 @@ addEventListener('resize',()=>{measure();pos()});
 }
 
 const steps=[
- ['Make three wishes.','Book a call and name your three: things you wish ran on their own, or places your teams clash. I size each one.'],
+ ['Make three wishes.','Book a call and name three things you wish ran on their own, or three places your teams clash. I size each one.'],
  ['Map every handoff.','In a three-week coordination audit, we map how work moves between your teams together and rank your wishes by impact.'],
- ['Get your wishes granted.','I build them as working systems connected to your company brain, starting with the top wish.']];
+ ['Get your wishes granted.','I build each wish into your company brain as an automated loop that delivers finished work, starting with the top wish. Your people get their time back for what only humans do well, like relationships.']];
 document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div><i>${i+1}</i><h3>${s[0].split(' ').map(w=>`<span class="sw">${w}</span>`).join(' ')}</h3><p>${s[1]}</p></div>`).join('');
 
 const ex=['Monday report for every location, built automatically','Change orders captured once and sent to billing','New client intake that feeds scheduling and follow-up'];
@@ -1691,13 +1674,13 @@ size();ship={x:W/2,y:H/2,a:-Math.PI/2,vx:0,vy:0};wave=1;score=0;lives=3;shots=[]
 </script>
 <script>
 {
-const KEY='cwc-mode',ch=document.getElementById('chooser'),sp=document.getElementById('simple');
-const set=(m,save=true)=>{const simple=m==='simple';document.body.classList.toggle('simple',simple);sp.hidden=!simple;ch.hidden=true;if(save)try{sessionStorage.setItem(KEY,m)}catch(e){}
+const KEY='cwc-mode',sp=document.getElementById('simple');
+const set=(m,save=true)=>{const simple=m==='simple';document.body.classList.toggle('simple',simple);sp.hidden=!simple;if(save)try{sessionStorage.setItem(KEY,m)}catch(e){}
   scrollTo(0,0);if(!simple&&window.ScrollTrigger)setTimeout(()=>ScrollTrigger.refresh(),50)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b)set(b.dataset.mode)});
 let saved=null;try{saved=sessionStorage.getItem(KEY)}catch(e){}
 const q=new URLSearchParams(location.search).get('mode');
-if(q==='simple'||q==='fun')set(q,false);else if(saved)set(saved,false);else{ch.hidden=false;ch.querySelector('.btn').focus()}
+if(q==='simple'||q==='fun')set(q,false);else if(saved)set(saved,false);
 document.getElementById('callForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),g=k=>(f.get(k)||'').toString().trim();
   const body=`Hi Conner, I'd like to schedule a call.\nName: ${g('name')}\nCompany: ${g('company')}\nContact: ${g('contact')}\nBest time: ${g('time')}\nWould automate: ${g('wish')}`;
   location.href='sms:+18584423171?&body='+encodeURIComponent(body);
