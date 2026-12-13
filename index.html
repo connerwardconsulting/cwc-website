@@ -261,6 +261,18 @@ li::marker{color:var(--brass)}
 .row .btn.ghost{color:#FAFAFA}
 #msg{font-size:14.5px;color:#6B6B70}
 #copied{font-size:14.5px;color:#0A0A0A;font-weight:500}
+.belt{margin-top:32px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.belt .track{display:flex;gap:16px;width:max-content;animation:belt 48s linear infinite}
+.belt:hover .track,.belt.hold .track{animation-play-state:paused}
+@keyframes belt{to{transform:translateX(calc(-50% - 8px))}}
+.rc{flex:0 0 clamp(260px,30vw,360px);background:linear-gradient(150deg,rgba(14,15,24,.92),rgba(8,8,14,.88));border:1px solid rgba(169,177,194,.3);border-top:3px solid #A9B1C2;padding:22px 22px 24px}
+.rc small{display:block;font:600 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#4FD1FF;margin-bottom:10px}
+.rc h3{margin:0 0 8px;color:#FAFAFA;font-size:clamp(20px,2vw,26px);line-height:1.2}
+.rc p{margin:0;color:#BDBDC2;font-size:15px;line-height:1.5}
+.rc.real{border-top-color:#7CFF6B}.rc.real small{color:#7CFF6B}.rc.real h3{font-size:clamp(26px,2.6vw,34px)}
+.rc .ws{color:#8A8A90;text-decoration:line-through;text-decoration-color:rgba(255,79,109,.7);font-weight:400}
+.beltnote{margin:14px 0 0;color:#8D93A3;font-size:14px}
+@media(prefers-reduced-motion:reduce){.belt{overflow-x:auto}.belt .track{animation:none}}
 /* ladder */
 .ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px;align-items:stretch}
 @media(max-width:860px){.ladder{grid-template-columns:1fr}}
@@ -274,6 +286,7 @@ li::marker{color:var(--brass)}
 .tier.hi .p small{color:#B4B4B8}
 .tier ul{padding-left:18px;margin:16px 0 0;font-size:15px}
 .tier li{margin:5px 0}
+.tier .dur{font-size:13.5px;color:#A9B1C2;margin:2px 0 0}.tier .what{margin:14px 0 0;font-size:16px;color:var(--head);font-weight:500;line-height:1.45}.tier.hi .what,.tier.hi .walk{color:#F2F4F8}.tier .dur{color:var(--slate)}.tier.hi .dur{color:#A9B1C2}.tier .walk{margin:auto 0 0;padding-top:16px;border-top:1px solid rgba(120,128,145,.3);font-size:15px;color:var(--head);line-height:1.45}.tier ul{margin-bottom:18px}.tier .walk b{display:block;font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#A9B1C2;margin-bottom:4px}
 .fine{margin-top:18px;font-size:14px;color:var(--slate)}
 /* work */
 .win{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center;margin-top:32px;padding:clamp(20px,3vw,34px);background:#0A0A0B;border:1px solid rgba(169,177,194,.45);border-left:4px solid var(--brass)}
@@ -728,7 +741,7 @@ main .hero,#brain{overflow-x:clip}@media(max-width:700px){.art::before,.brainv::
 
 <section id="engage"><div class="wrap">
   <div class="k">4 &middot; The build</div>
-  <h2>Three steps, each one paid for by the last.</h2>
+  <h2>Start small. Each step earns the next.</h2>
     <div class="ladder" id="ladder"></div>
   <p class="fine">Software and travel at cost. Billed 50/50.</p>
   <div class="sheet" id="wishlist">
@@ -747,15 +760,9 @@ main .hero,#brain{overflow-x:clip}@media(max-width:700px){.art::before,.brainv::
 
 <section id="work"><div class="wrap">
   <div class="k">5 &middot; The proof</div>
-  <h2>Built and running in multi-location operations.</h2>
-  <div class="win">
-    <div class="wnum"><span>6 weeks</span><i aria-hidden="true">&rarr;</i><b>2 weeks</b></div>
-    <div class="wtxt"><small>Result</small><h3>Staff onboarding and training, cut from 6 weeks to 2.</h3><p>One integrated training and onboarding program: hiring, training, certification and floor practice connected end to end.</p></div>
-  </div>
-  <div class="p3">
-    <div class="pc"><small>Command center</small><h3>Every location's reporting in one view.</h3><p>Sales, operations, staffing, finance and customers on one screen, updated from the tools the team already uses.</p></div>
-    <div class="pc"><small>Schedule and payroll automation</small><h3>Schedules built weeks ahead, tied to payroll.</h3><p>Staff schedules generated to labor-hour targets, so the hours worked and the hours paid line up.</p></div>
-  </div>
+  <h2>Previous Project Results</h2>
+  <div class="belt" id="belt"><div class="track"><div class="rc real"><small>Result</small><h3><span class="ws">6 weeks</span> &rarr; 2 weeks</h3><p>Staff onboarding and training, cut by two thirds with one integrated program.</p></div><div class="rc"><small>Command center</small><h3>Every location in one view.</h3><p>Sales, staffing, finance and customers, updated from the tools the team already uses.</p></div><div class="rc"><small>Schedule and payroll</small><h3>Schedules built weeks ahead.</h3><p>Generated to labor-hour targets, so hours worked and hours paid line up.</p></div><div class="rc"><small>AI assistants</small><h3>One shared knowledge base.</h3><p>Website, scheduling and staff assistants all answer from the same source.</p></div><div class="rc"><small>Equipment software</small><h3>Machines that talk to the business.</h3><p>Software and integrations for commercial fitness equipment.</p></div><div aria-hidden="true" class="rc real"><small>Result</small><h3><span class="ws">6 weeks</span> &rarr; 2 weeks</h3><p>Staff onboarding and training, cut by two thirds with one integrated program.</p></div><div aria-hidden="true" class="rc"><small>Command center</small><h3>Every location in one view.</h3><p>Sales, staffing, finance and customers, updated from the tools the team already uses.</p></div><div aria-hidden="true" class="rc"><small>Schedule and payroll</small><h3>Schedules built weeks ahead.</h3><p>Generated to labor-hour targets, so hours worked and hours paid line up.</p></div><div aria-hidden="true" class="rc"><small>AI assistants</small><h3>One shared knowledge base.</h3><p>Website, scheduling and staff assistants all answer from the same source.</p></div><div aria-hidden="true" class="rc"><small>Equipment software</small><h3>Machines that talk to the business.</h3><p>Software and integrations for commercial fitness equipment.</p></div></div></div>
+  <p class="beltnote">The result in green is measured. The rest are systems built and running.</p>
 
   <a class="bridge phone" href="#who">Built for operators like these.<i aria-hidden="true">&darr;</i></a>
 </div></section>
@@ -1219,10 +1226,10 @@ document.getElementById('openEx').addEventListener('click',openEx);
 document.getElementById('closeEx').addEventListener('click',()=>dlg.close?dlg.close():dlg.removeAttribute('open'));
 dlg.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close()});
 const ladder=[
- ['Step 1','Coordination Audit','$3,850','3 weeks',['Up to three departments','Wishes ranked by cost','Credited toward a build'],false],
- ['Step 2','First System Build','Scoped in the audit','',['Your top wish, live','Training included'],true],
- ['Step 3','Growth Retainer','Scoped in the audit','',['The rest of your list','Monthly review'],false]];
-document.getElementById('ladder').innerHTML=ladder.map(t=>`<div class="tier${t[5]?' hi':''}"><div class="s">${t[0]}</div><h3>${t[1]}</h3><div class="p">${t[2].startsWith('$')?`<span class="cnt" data-to="${t[2].replace(/\D/g,'')}">${t[2]}</span>`:t[2]}${t[3]?` <small>${t[3]}</small>`:''}</div><ul>${t[4].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+ ['Step 1','Coordination Audit','$3,850','3 weeks','We map how work moves between your teams and size your three wishes.',['Interviews with the leads of up to three departments','A map of every handoff, tool and spreadsheet between them','Each wish sized by cost, time saved and risk','Credited toward your build if you start within 60 days'],'A ranked plan and a fixed price for your top wish.',false],
+ ['Step 2','First System Build','Scoped in the audit','Timeline set in the audit','I build your top wish as a working system connected to your company brain.',['One cross-department workflow, built and live','Connected to the tools your team already uses','Training and simple how-to guides for your team','Your next wish scoped before this one ships'],'Your top wish running and your company brain started.',true],
+ ['Step 3','Growth Retainer','Scoped in the audit','Monthly, quarterly or annual','We keep granting wishes, one at a time.',['A monthly review of what is working and what is stuck','The next wish on your list, built and connected','Fixes and updates as your tools and teams change'],'A business that gets more connected every month.',false]];
+document.getElementById('ladder').innerHTML=ladder.map(t=>`<div class="tier${t[7]?' hi':''}"><div class="s">${t[0]}</div><h3>${t[1]}</h3><div class="p">${t[2].startsWith('$')?`<span class="cnt" data-to="${t[2].replace(/\D/g,'')}">${t[2]}</span>`:t[2]}</div><div class="dur">${t[3]}</div><p class="what">${t[4]}</p><ul>${t[5].map(x=>`<li>${x}</li>`).join('')}</ul><p class="walk"><b>You walk away with</b> ${t[6]}</p></div>`).join('');
 
 const tiles=[['Sales',['Pipeline',72],['Closed',48]],['Operations',['Capacity used',81],['Open tasks',35]],['Staffing',['Hours vs target',92],['Open shifts',20]],['Finance',['Revenue vs plan',64],['Payables due',30]],['Customers',['Active',77],['New this week',42]],['Marketing',['Leads',58],['Booked',46]]];
 document.getElementById('tiles').innerHTML=tiles.map(t=>`<div class="tile"><b>${t[0]}</b>${t.slice(1).map(m=>`<span class="v">${m[1]}%</span>${m[0]}<i style="--w:${m[1]}%"></i>`).join('')}</div>`).join('');
@@ -1360,8 +1367,9 @@ if(window.gsap&&window.ScrollTrigger&&!matchMedia('(max-width:0px)').matches){
     gsap.to('.hero .grid>div:first-child',{y:-70,opacity:0,ease:'power1.in',scrollTrigger:{trigger:'.hero',start:'top top',end:'+=45%',scrub:.5}});
     gsap.timeline({scrollTrigger:{trigger:'#brain',start:'top top',end:'+=100%',scrub:.6,pin:true}})
       .from('#brain .bpts li',{opacity:0,x:-40,stagger:.5,duration:.6,ease:'power2.out'}).to({},{duration:.4});
-    gsap.timeline({scrollTrigger:{trigger:'#engage',start:'top top',end:'+=90%',scrub:.7,pin:true}})
+    if(innerHeight>=880)gsap.timeline({scrollTrigger:{trigger:'#engage',start:'top top',end:'+=90%',scrub:.7,pin:true}})
       .from('.tier',{x:160,opacity:0,stagger:.35,ease:'power2.out'});
+    else gsap.from('.tier',{y:40,opacity:0,stagger:.12,duration:.6,ease:'power2.out',scrollTrigger:{trigger:'.ladder',start:'top 85%'}});
   });
   mm.add('(max-width:899px)',()=>{
     if(innerWidth>700)gsap.from('.tier',{y:40,opacity:0,stagger:.12,duration:.6,ease:'power2.out',scrollTrigger:{trigger:'.ladder',start:'top 85%'}});
@@ -1655,9 +1663,12 @@ addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{t
 h.addEventListener('focusin',()=>h.classList.remove('hide'))})();
 </script>
 <script>
+
+/* results conveyor: pause while touched */
+{const b=document.getElementById('belt');if(b){let t=0;b.addEventListener('touchstart',()=>{clearTimeout(t);b.classList.add('hold')},{passive:true});b.addEventListener('touchend',()=>{t=setTimeout(()=>b.classList.remove('hold'),1800)})}}
 /* phone: swipe carousels */
 (()=>{if(!matchMedia('(max-width:700px)').matches)return;
-['whoList','ladder'].forEach(id=>{const el=document.getElementById(id);if(!el)return;
+['whoList'].forEach(id=>{const el=document.getElementById(id);if(!el)return;
  const go=()=>{const kids=[...el.children];if(!kids.length)return setTimeout(go,200);el.classList.add('swipe');
   const d=document.createElement('div');d.className='sdots';d.setAttribute('aria-hidden','true');d.innerHTML=kids.map(()=>'<i></i>').join('')+'<span>Swipe</span>';el.after(d);
   const dots=[...d.querySelectorAll('i')];
