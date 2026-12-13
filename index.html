@@ -295,6 +295,10 @@ li::marker{color:var(--brass)}
 .wish input:focus~.wline{transform:scaleX(1)}
 .wish input:focus{outline:none}
 .wspark{position:fixed;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px #FF4FD8,0 0 26px 8px rgba(79,209,255,.6);pointer-events:none;z-index:200}
+.startcta{text-align:center;margin:clamp(70px,14vh,160px) 0 clamp(20px,4vh,40px)}
+.startcta h3{font:600 clamp(40px,5.6vw,84px)/1.05 var(--serif);letter-spacing:-.02em;color:#FAFAFA;margin:0 0 clamp(22px,4vh,40px);text-shadow:0 2px 30px rgba(0,0,0,.8)}
+.startcta h3 .g{background:linear-gradient(90deg,#4FD1FF,#FF4FD8,#7CFF6B,#4FD1FF);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bqs 6s linear infinite;filter:drop-shadow(0 0 18px rgba(255,79,216,.4))}
+.btn.big{min-height:64px!important;padding:0 44px!important;font-size:clamp(18px,1.6vw,22px)!important;box-shadow:0 0 30px rgba(255,79,216,.35),0 0 60px rgba(79,209,255,.2);width:auto!important}
 /* ladder */
 .ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px;align-items:stretch}
 @media(max-width:860px){.ladder{grid-template-columns:1fr}}
@@ -767,7 +771,11 @@ main .hero,#brain{overflow-x:clip}@media(max-width:700px){.art::before,.brainv::
   <h2>Start small. Each step earns the next.</h2>
     <div class="ladder" id="ladder"></div>
   
-  <div class="sheet" id="wishlist">
+  <div class="startcta" id="startcta">
+    <h3>Ready to make <span class="g">a wish?</span></h3>
+    <a class="btn big" href="sms:+18584423171">Text me to start</a>
+  </div>
+  <div hidden aria-hidden="true"><div class="sheet" id="wishlist">
     <div class="wl-head">
       <h3>Make your <span class="g">three wishes.</span></h3>
       <p>Biggest one first. Each wish you make lights a star.</p>
@@ -777,7 +785,7 @@ main .hero,#brain{overflow-x:clip}@media(max-width:700px){.art::before,.brainv::
       <div id="wishRows"></div>
       <div class="row"><button class="btn" type="submit">Copy my wishes</button><button class="btn ghost" type="button" id="openEx">Need ideas? See 10</button><span id="copied" aria-live="polite"></span></div>
     </form>
-  </div>
+  </div></div>
 </div></section>
 
 <section id="work"><div class="wrap">
@@ -955,7 +963,7 @@ main .hero,#brain{overflow-x:clip}@media(max-width:700px){.art::before,.brainv::
   <div class="space">
     <div class="sh"><div><p class="sk">Department</p><h3 id="dTitle"></h3><p id="dSub"></p></div><button class="x" type="button" id="closeD" aria-label="Close">&times;</button></div>
     <div class="sbody">
-      <div class="side"><ol class="dl" id="dList"></ol><div class="sf"><a class="btn" href="#wishlist" id="dWish">Make this my wish</a></div></div>
+      <div class="side"><ol class="dl" id="dList"></ol><div class="sf"><a class="btn" href="sms:+18584423171" id="dWish">Text me about this</a></div></div>
       <div class="sys" id="sys"><div class="sun" id="sun"></div></div>
     </div>
   </div>
@@ -1486,11 +1494,7 @@ document.querySelectorAll('#brainv .rg').forEach(g=>{g.dataset.i={front:0,sales:
   g.addEventListener('click',()=>go(g));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(g)}})});
 document.getElementById('closeD').addEventListener('click',()=>dd.close());
 dd.addEventListener('click',e=>{if(e.target===dd)dd.close()});
-document.getElementById('dWish').addEventListener('click',()=>{
-  const v=vals(),txt=work[curName][1][pick][1];
-  if(!v.includes(txt)){const i=v.findIndex(x=>!x);if(i>=0){document.getElementById('w'+i).value=txt;try{localStorage.setItem(KEY,JSON.stringify(vals()))}catch(e){}}}
-  dd.close();
-});
+document.getElementById('dWish').addEventListener('click',()=>{const txt=work[curName][1][pick][1];document.getElementById('dWish').href='sms:+18584423171?&body='+encodeURIComponent('My wish: '+txt);setTimeout(()=>dd.close(),50)});
 }
 /* origin level map */
 {
@@ -1849,7 +1853,7 @@ const frame=now=>{requestAnimationFrame(frame);if(document.hidden||document.body
   const lay=layout(),kt=lay?lay.k:0;K+=(kt-K)*Math.min(1,step/260);if(K<.002)K=0;
   if(asg&&lay&&lay.id!==asgId&&K<.05){release();K=0}
   if(lay)lay0id=lay.id;if(K>0&&!asg&&lay)assign(lay.L,raw);if(K===0&&asg)release();
-  ez=K*K*(3-2*K);const zc=[W*.5,H*.5],Z=1+.12*ez;let calm=0;['bigq','tagl','stmt','wishlist'].forEach(id=>{const bq=document.getElementById(id);if(!bq)return;const r=bq.getBoundingClientRect();if(r.bottom>0&&r.top<H)calm=Math.max(calm,Math.min(1,Math.min(r.bottom,H-r.top)/(H*.4))*(id==='bigq'?1:1.25))});calm=Math.min(1,calm);
+  ez=K*K*(3-2*K);const zc=[W*.5,H*.5],Z=1+.12*ez;let calm=0;['bigq','tagl','stmt','startcta'].forEach(id=>{const bq=document.getElementById(id);if(!bq)return;const r=bq.getBoundingClientRect();if(r.bottom>0&&r.top<H)calm=Math.max(calm,Math.min(1,Math.min(r.bottom,H-r.top)/(H*.4))*(id==='bigq'?1:1.25))});calm=Math.min(1,calm);
   /* display positions: free neurons zoom outward and dim; assigned ones travel into their cluster and shrink */
   const pos=raw.map((p,i)=>{const o=N[i];if(o.g>=0&&lay){const l=lay.L[o.g];if(!l)return[zc[0]+(p[0]-zc[0])*Z,zc[1]+(p[1]-zc[1])*Z];const t=[l.x+o.off[0]*l.rx,l.y+o.off[1]*l.ry];return[p[0]+(t[0]-p[0])*ez,p[1]+(t[1]-p[1])*ez]}return[zc[0]+(p[0]-zc[0])*Z,zc[1]+(p[1]-zc[1])*Z]});
   const scl=i=>{const o=N[i];if(o.g<0||!lay||!lay.L[o.g])return Z;return 1+((lay.L[o.g].ai?.42:.6)-1)*ez};
