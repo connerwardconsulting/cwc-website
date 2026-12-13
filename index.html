@@ -1377,10 +1377,10 @@ if(window.gsap&&window.ScrollTrigger&&!matchMedia('(max-width:0px)').matches){
       tl.to(tg,{opacity:lit?1:.3,duration:dur,ease:'sine.in'},at);
       tl.to(tg[0],{filter:lit?'brightness(1.7) saturate(1.6)':'saturate(.5) brightness(.6)',duration:dur},at)})};
   /* hero exit: the hero brain travels down and becomes the company brain in chapter 1 */
-  (()=>{const art=document.querySelector('.art'),hsv=art.querySelector('svg'),grid=document.querySelector('.hero .grid'),bv=document.getElementById('brainv'),tsv=bv&&bv.querySelector('svg'),hint=art.querySelector('.hint');if(!tsv)return;
+  (()=>{const art=document.querySelector('.art'),hsv=art.querySelector('svg'),grid=document.querySelector('.hero .grid'),bv=document.getElementById('brainv'),tsv0=bv&&bv.querySelector('svg'),tsv=tsv0&&(document.getElementById('bzoom')||tsv0),hint=art.querySelector('.hint');if(!tsv)return;
     let off=null;const meas=()=>{art.style.transform='none';const g=grid.getBoundingClientRect(),a=art.getBoundingClientRect(),h=hsv.getBoundingClientRect();off={ax:a.left-g.left,ay:a.top-g.top,sx:h.left-a.left,sy:h.top-a.top,w:h.width}};
     const ez=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,cl=v=>Math.max(0,Math.min(1,v));let sm=0,last=-1;
-    const f=()=>{requestAnimationFrame(f);if(innerWidth<900){if(last!==-2){last=-2;art.style.transform='none';art.style.opacity=1;art.style.visibility='';tsv.style.opacity=1}return}if(last===-2)last=-1;if(!off)meas();const t=tsv.getBoundingClientRect(),g0=grid.getBoundingClientRect(),y0=innerWidth>=900?innerHeight*.18:Math.max(innerHeight*.12,scrollY+g0.top+off.ay+off.sx*0+hsv.getBoundingClientRect().height*0+off.sy+off.w*.82-innerHeight*.92),y1=Math.max(y0+1,innerWidth>=900?scrollY+document.getElementById('brain').getBoundingClientRect().top:scrollY+t.top-innerHeight*.5+t.height*.5);
+    const f=()=>{requestAnimationFrame(f);if(!off)meas();const t=tsv.getBoundingClientRect(),g0=grid.getBoundingClientRect(),y0=innerHeight*(innerWidth>=900?.18:.06),y1=Math.max(y0+1,scrollY+document.getElementById('brain').getBoundingClientRect().top);
       const raw=cl((scrollY-y0)/(y1-y0));sm+=(raw-sm)*.18;if(Math.abs(sm-raw)<.0005)sm=raw;if(sm===last)return;last=sm;const p=ez(cl(sm/.8)),fd=cl((sm-.8)/.2);
       if(sm>=.999){art.style.opacity=0;art.style.visibility='hidden';tsv.style.opacity=1;return}
       art.style.visibility='';const g=grid.getBoundingClientRect(),ax=g.left+off.ax,ay=g.top+off.ay,s=1+(t.width/off.w-1)*p,
