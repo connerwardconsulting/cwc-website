@@ -1853,7 +1853,7 @@ const frame=now=>{requestAnimationFrame(frame);if(document.hidden||document.body
   const lay=layout(),kt=lay?lay.k:0;K+=(kt-K)*Math.min(1,step/260);if(K<.002)K=0;
   if(asg&&lay&&lay.id!==asgId&&K<.05){release();K=0}
   if(lay)lay0id=lay.id;if(K>0&&!asg&&lay)assign(lay.L,raw);if(K===0&&asg)release();
-  ez=K*K*(3-2*K);const zc=[W*.5,H*.5],Z=1+.12*ez;let calm=0;['bigq','tagl','stmt','startcta'].forEach(id=>{const bq=document.getElementById(id);if(!bq)return;const r=bq.getBoundingClientRect();if(r.bottom>0&&r.top<H)calm=Math.max(calm,Math.min(1,Math.min(r.bottom,H-r.top)/(H*.4))*(id==='bigq'?1:1.25))});calm=Math.min(1,calm);
+  ez=K*K*(3-2*K);const zc=[W*.5,H*.5],Z=1+.12*ez;let calm=0;['bigq','tagl','stmt','startcta'].forEach(id=>{const bq=document.getElementById(id);if(!bq)return;const r=bq.getBoundingClientRect();if(r.bottom>0&&r.top<H)calm=Math.max(calm,Math.min(1,Math.min(r.bottom,H-r.top)/(H*.4))*(id==='bigq'?1:1.25))});document.querySelectorAll('main section h2:not(.bigq)').forEach(ph=>{const r=ph.getBoundingClientRect();if(r.bottom>0&&r.top<H)calm=Math.max(calm,Math.min(1,Math.min(r.bottom,H-r.top)/(H*.3))*(1-ez)*.8)});calm=Math.min(1,calm);
   /* display positions: free neurons zoom outward and dim; assigned ones travel into their cluster and shrink */
   const pos=raw.map((p,i)=>{const o=N[i];if(o.g>=0&&lay){const l=lay.L[o.g];if(!l)return[zc[0]+(p[0]-zc[0])*Z,zc[1]+(p[1]-zc[1])*Z];const t=[l.x+o.off[0]*l.rx,l.y+o.off[1]*l.ry];return[p[0]+(t[0]-p[0])*ez,p[1]+(t[1]-p[1])*ez]}return[zc[0]+(p[0]-zc[0])*Z,zc[1]+(p[1]-zc[1])*Z]});
   const scl=i=>{const o=N[i];if(o.g<0||!lay||!lay.L[o.g])return Z;return 1+((lay.L[o.g].ai?.42:.6)-1)*ez};
