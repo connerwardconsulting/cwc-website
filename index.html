@@ -647,6 +647,7 @@ body.simple #simple{display:block}
 #problem>.wrap{max-width:none;margin:0;width:100%}#problem>.wrap:first-child{padding-right:0}#problem .see{margin:0}#problem h2{font-size:clamp(30px,3.1vw,42px)}#problem .bridge{margin-top:18px}}
 .hero .grid>div:first-child{background:linear-gradient(150deg,rgba(8,8,16,.55),rgba(8,8,16,.35));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(217,222,232,.16);border-radius:18px;padding:clamp(18px,2.6vw,34px);margin-left:calc(-1*clamp(18px,2.6vw,34px));box-shadow:0 20px 60px rgba(0,0,0,.35)}
 @media(max-width:700px){.hero .grid>div:first-child{margin-left:0}}
+@media(max-width:560px){.hero h1{font-size:clamp(23px,6.6vw,27px)!important;line-height:1.1;letter-spacing:-.01em;margin-bottom:14px}.hero .grid>div:first-child{padding:16px 14px!important;margin-left:-8px!important;margin-right:-8px}}
 .bigq{background:none}#wand .bigq,#wand .bqt,#wand>.wrap>.lead{position:relative}
 
 /* steps: big, bold, one per screen-ish, revealed by scroll */
@@ -663,6 +664,7 @@ body.simple #simple{display:block}
 /* problem clusters live in the background, no box */
 #problem .see{background:transparent;border:0;box-shadow:none;position:relative;padding:0}
 #problem .seespace{aspect-ratio:1/.56;width:100%}@media(max-width:560px){#problem .seespace{aspect-ratio:1/1.5}#problem .seecap{position:absolute;left:0;right:0;top:61%;transform:translateY(-50%);margin:0 auto!important;min-height:0!important}}
+#see{--fv:1}#problem #seeCap{filter:opacity(var(--fv))}
 #problem .seecap{margin-top:22px;font:600 clamp(26px,3.2vw,46px)/1.12 var(--serif)!important;letter-spacing:-.015em;color:#FAFAFA!important;text-wrap:balance;min-height:2.3em;background:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0!important;max-width:22ch!important;text-shadow:0 2px 18px #000,0 1px 12px #000,0 0 4px #000}
 
 /* big bold headlines everywhere, like the wish question */
@@ -765,9 +767,9 @@ main .hero,#brain{overflow-x:clip}@media(max-width:700px){.art::before,.brainv::
   <h2 class="bigq" id="bigq"><span class="w">If</span> <span class="w">you</span> <span class="w">could</span> <span class="w auto">automate</span> <span class="w">one</span> <span class="w">thing,</span><br><span class="w">what</span> <span class="w">would</span> <span class="w">it</span> <span class="w qm">be?</span></h2>
   <p class="bqt" aria-hidden="true"><span class="bqp">&gt;</span> <span id="bqtype"></span><i class="bqc"></i></p>
   <div class="steps" id="steps"></div>
-  <p class="tagl" id="tagl"><span class="tw">Your</span> <span class="tw g">Wish</span> <span class="tw">is</span> <span class="tw">My</span> <span class="tw g2">Deliverable.</span></p>
-
   <p class="tagl stmt" id="stmt"><span class="tw">The</span> <span class="tw">era</span> <span class="tw">of</span> <span class="tw">one-size-fits-all</span> <span class="tw">software</span> <span class="tw">is</span> <span class="tw">over.</span><br><span class="tw">Your</span> <span class="tw">systems</span> <span class="tw">can</span> <span class="tw">now</span> <span class="tw">be</span> <span class="tw g">built</span> <span class="tw g">around</span> <span class="tw g">you.</span></p>
+
+  <p class="tagl" id="tagl"><span class="tw">Your</span> <span class="tw g">Wish</span> <span class="tw">is</span> <span class="tw">My</span> <span class="tw g2">Deliverable.</span></p>
 </div></section>
 
 <section id="engage"><div class="wrap">
@@ -1049,7 +1051,7 @@ const who=[
 document.getElementById('whoList').innerHTML=who.map(w=>`<div class="who"><div class="t">${w[0]}</div><h3>${w[1]}</h3><p>${w[2]}</p><div class="w">Example wish: "${w[3]}"</div></div>`).join('');
 /* problem caption: the clusters themselves are drawn by the background (cosmos) */
 {const cap=document.getElementById('seeCap'),CAP=['Sales and marketing adopted AI. Their work moves fast.','Finance, operations and HR still work by hand.','Work passed between them waits, so the whole business slows down.','AI pays off when it is used on purpose, with structure, built around what your business needs.'];let ci=0;
-setInterval(()=>{const r=cap.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;ci=(ci+1)%CAP.length;cap.textContent=CAP[ci]},3400)}
+window.__seeCap=i=>{if(i===ci)return;ci=i;window.__seeStep=i;cap.style.transition='opacity .25s';cap.style.opacity=0;setTimeout(()=>{cap.textContent=CAP[ci];cap.style.opacity=''},250)}}
 /* more gym scenes */
 {
 const SK='#F2C9A0',EQ='#9A9A9E',C='#D9DEE8';
@@ -1399,8 +1401,10 @@ if(window.gsap&&window.ScrollTrigger&&!matchMedia('(max-width:0px)').matches){
       const fx=(t.x-50)/510,fy=(t.y-30)/410;gsap.to(bz,{xPercent:(.5-fx*t.s)*100,yPercent:(.5-fy*t.s)*100,scale:t.s,duration:1.1,ease:'power2.inOut',overwrite:true});
       clearInterval(typ);if(A){A.textContent='';if(t.cls==='st-chat'){let k=0;typ=setInterval(()=>{A.textContent=ans.slice(0,++k);if(k>=ans.length)clearInterval(typ)},28)}}};
     gsap.set(bz,{transformOrigin:'0 0'});go(0);
-    ScrollTrigger.create({trigger:'#brain',start:'top top',end:()=>'+='+Math.round(innerHeight*3.4),pin:true,anticipatePin:1,onUpdate:st=>go(Math.min(ST.length-1,Math.floor(st.progress*ST.length*.999)))});
+    ScrollTrigger.create({trigger:'#brain',start:'top top',end:()=>'+='+Math.round(innerHeight*6),pin:true,anticipatePin:1,onUpdate:st=>go(Math.min(ST.length-1,Math.floor(st.progress*ST.length*.999)))});
   })();
+  /* problem: the section holds while the clusters form and each caption steps in, one per stretch of scroll */
+  if(document.getElementById('see'))ScrollTrigger.create({trigger:innerWidth>=1000?'#problem':'#see',pin:'#problem',start:innerWidth>=1000?'top top':'center 55%',end:()=>'+='+Math.round(innerHeight*2.6),anticipatePin:1,onUpdate:st=>window.__seeCap&&window.__seeCap(Math.min(3,Math.floor(st.progress*4*.999))),onLeaveBack:()=>window.__seeCap&&window.__seeCap(0)});
   const mm=gsap.matchMedia();
   mm.add('(min-width:900px)',()=>{
     gsap.to('.hero .grid>div:first-child',{y:-70,opacity:0,ease:'power1.in',scrollTrigger:{trigger:'.hero',start:'top top',end:'+=45%',scrub:.5}});
@@ -1804,14 +1808,14 @@ const init=()=>{D=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;c
   for(let i=0;i<W*H/1800;i++){d.globalAlpha=.25+Math.random()*.6;d.fillStyle='#fff';const z=D*(Math.random()<.92?.8:1.6);d.fillRect(Math.random()*dust.width,Math.random()*dust.height,z,z)}
   asg=false;N.forEach(o=>o.g=-1)};
 /* formations: the background's own neurons gather into shapes tied to a section's content */
-let asgId=null;
+let asgId=null,hlA=1,hlM=1;const seeCapEl=document.getElementById('seeCap');
 const kOf=(top,bot)=>{const dv=(top+bot)/2-H/2;return Math.max(0,Math.min(1,(1-Math.abs(dv)/(H*(dv<0?.34:.5)))*2.2))};
 const near=(top,bot)=>!(bot<-H*.6||top>H*1.6);
 const FORMS=[
  ['see',()=>{const box=document.getElementById('see');if(!box)return null;const r=box.getBoundingClientRect();if(!near(r.top,r.bottom))return null;
   const w=r.width,h=r.height,ph=w<520;
   const L=ph?[{n:'SALES + MARKETING',ai:1,x:.5,y:.27,r:.25*w,k:20},{n:'FINANCE',x:.17,y:.8,r:.1*w,k:3},{n:'OPERATIONS',x:.5,y:.84,r:.1*w,k:4},{n:'HR',x:.83,y:.8,r:.1*w,k:3}]
-           :[{n:'SALES + MARKETING',ai:1,x:.3,y:.55,r:.36*h,k:30},{n:'FINANCE',x:.74,y:.12,r:.1*h,k:3},{n:'OPERATIONS',x:.88,y:.42,r:.1*h,k:4},{n:'HR',x:.74,y:.7,r:.1*h,k:3}];
+           :[{n:'SALES + MARKETING',ai:1,x:.3,y:.42,r:.3*h,k:30},{n:'FINANCE',x:.72,y:.1,r:.09*h,k:3},{n:'OPERATIONS',x:.9,y:.36,r:.09*h,k:4},{n:'HR',x:.72,y:.6,r:.09*h,k:3}];
   L.forEach(l=>{l.x=r.left+l.x*w;l.y=r.top+l.y*h});return{L,k:kOf(r.top,r.bottom)}}],
  /* the three wish steps: each number becomes a small cluster, chained 1 to 2 to 3 */
  ['steps',()=>{const is=[...document.querySelectorAll('#wand .steps i')];if(is.length<2)return null;const rs=is.map(e=>e.getBoundingClientRect());
@@ -1868,7 +1872,9 @@ const frame=now=>{requestAnimationFrame(frame);if(document.hidden||document.body
   /* brain focus: when a brain is on screen, background neurons step back, most of all around the brain */
   const BR=[];[document.querySelector('.art svg'),document.querySelector('#brainv svg')].forEach(e=>{if(!e)return;const r=e.getBoundingClientRect();if(r.bottom<0||r.top>H||r.width<20)return;const vis=Math.min(1,Math.min(r.bottom,H-r.top,r.height)/(r.height*.6));BR.push({x:r.left+r.width/2,y:r.top+r.height*.5,rx:r.width*.62,ry:r.height*.72,v:vis})});
   const bfoc=i=>{let f=1;BR.forEach(b=>{const p=pos[i],d=Math.hypot((p[0]-b.x)/b.rx,(p[1]-b.y)/b.ry);const near=Math.max(0,Math.min(1,(1.6-d)/.9));f*=1-b.v*(.45+.4*near)});return f};
-  const alp=i=>(N[i].g>=0?(N[i].g===0||!lay?1:1-.35*ez):.8-.6*ez)*(1-.55*calm)*bfoc(i);
+  const st=asgId==='see'?(window.__seeStep|0):2;hlA+=((st===1?.4:1)-hlA)*.12;hlM+=((st===0?.35:1)-hlM)*.12;
+  if(seeCapEl){const v=asgId==='see'?Math.max(0,Math.min(1,(ez-.7)/.3)):1;seeCapEl.style.visibility=v<.02?'hidden':'';seeCapEl.parentNode.style.setProperty('--fv',v)}
+  const alp=i=>(N[i].g>=0?(N[i].g===0||!lay?hlA:(1-.35*ez)*hlM):.8-.6*ez)*(1-.55*calm)*(1-1.6*ez*(1-ez))*bfoc(i);
   const axs=N.map((o,i)=>{const p=pos[i],sc=scl(i);let tp=null;const nt=o.t>=0?pos[o.t]:null,ct=o.ct>=0?pos[o.ct]:null;
     if(ct&&nt)tp=[nt[0]+(ct[0]-nt[0])*ez,nt[1]+(ct[1]-nt[1])*ez];else if(ct&&ez>.5)tp=ct;else if(nt&&!(o.g>=0&&ez>.5))tp=nt;
     if(tp&&Math.hypot(tp[0]-p[0],tp[1]-p[1])>420)tp=null;return axon(o,p,tp,sc)});
