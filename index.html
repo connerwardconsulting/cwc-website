@@ -663,7 +663,7 @@ body.simple #simple{display:block}
 
 /* problem clusters live in the background, no box */
 #problem .see{background:transparent;border:0;box-shadow:none;position:relative;padding:0}
-#problem .seespace{aspect-ratio:1/.56;width:100%}@media(max-width:560px){#problem .seespace{aspect-ratio:auto;height:calc(100svh - 40px)}#problem .seecap{position:absolute;left:0;right:0;top:61%;transform:translateY(-50%);margin:0 auto!important;min-height:0!important}}
+#problem .seespace{aspect-ratio:1/.56;width:100%}@media(max-width:560px){#problem .seespace{aspect-ratio:auto;height:calc(100svh - 150px);max-height:640px}#problem .seecap{position:absolute;left:0;right:0;top:55%;transform:translateY(-50%);margin:0 auto!important;min-height:0!important}}
 #see{--fv:1}#problem #seeCap{filter:opacity(var(--fv))}
 #problem .seecap{margin-top:22px;font:600 clamp(26px,3.2vw,46px)/1.12 var(--serif)!important;letter-spacing:-.015em;color:#FAFAFA!important;text-wrap:balance;min-height:2.3em;background:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0!important;max-width:22ch!important;text-shadow:0 2px 18px #000,0 1px 12px #000,0 0 4px #000}
 
@@ -1405,7 +1405,7 @@ if(window.gsap&&window.ScrollTrigger&&!matchMedia('(max-width:0px)').matches){
     ScrollTrigger.create({trigger:'#brain',start:'top top',end:()=>'+='+Math.round(innerHeight*6),pin:true,anticipatePin:1,onUpdate:st=>go(Math.min(ST.length-1,Math.floor(st.progress*ST.length*.999)))});
   })();
   /* problem: the section holds while the clusters form and each caption steps in, one per stretch of scroll */
-  if(document.getElementById('see'))ScrollTrigger.create({trigger:innerWidth>=1000?'#problem':'#see',pin:'#problem',start:innerWidth>=1000?'top top':'top 20px',end:()=>'+='+Math.round(innerHeight*2.6),anticipatePin:1,onUpdate:st=>window.__seeCap&&window.__seeCap(Math.min(3,Math.floor(st.progress*4*.999))),onLeaveBack:()=>window.__seeCap&&window.__seeCap(0)});
+  if(document.getElementById('see'))ScrollTrigger.create({trigger:innerWidth>=1000?'#problem':'#see',pin:'#problem',start:innerWidth>=1000?'top top':'center 48%',end:()=>'+='+Math.round(innerHeight*2.6),anticipatePin:1,onUpdate:st=>window.__seeCap&&window.__seeCap(Math.min(3,Math.floor(st.progress*4*.999))),onLeaveBack:()=>window.__seeCap&&window.__seeCap(0)});
   const mm=gsap.matchMedia();
   mm.add('(min-width:900px)',()=>{
     gsap.to('.hero .grid>div:first-child',{y:-70,opacity:0,ease:'power1.in',scrollTrigger:{trigger:'.hero',start:'top top',end:'+=45%',scrub:.5}});
@@ -1815,7 +1815,7 @@ const near=(top,bot)=>!(bot<-H*.6||top>H*1.6);
 const FORMS=[
  ['see',()=>{const box=document.getElementById('see');if(!box)return null;const r=box.getBoundingClientRect();if(!near(r.top,r.bottom))return null;
   const w=r.width,h=r.height,ph=w<520;
-  const L=ph?[{n:'SALES + MARKETING',ai:1,x:.5,y:.27,r:.25*w,k:20},{n:'FINANCE',x:.17,y:.8,r:.1*w,k:3},{n:'OPERATIONS',x:.5,y:.84,r:.1*w,k:4},{n:'HR',x:.83,y:.8,r:.1*w,k:3}]
+  const L=ph?[{n:'SALES + MARKETING',ai:1,x:.5,y:.27,r:.24*w,k:20},{n:'FINANCE',x:.17,y:.74,r:.1*w,k:3},{n:'OPERATIONS',x:.5,y:.77,r:.1*w,k:4},{n:'HR',x:.83,y:.74,r:.1*w,k:3}]
            :[{n:'SALES + MARKETING',ai:1,x:.3,y:.42,r:.3*h,k:30},{n:'FINANCE',x:.72,y:.06,r:.08*h,k:3},{n:'OPERATIONS',x:.9,y:.28,r:.08*h,k:4},{n:'HR',x:.74,y:.5,r:.08*h,k:3}];
   L.forEach(l=>{l.x=r.left+l.x*w;l.y=r.top+l.y*h});return{L,k:kOf(r.top,r.bottom)}}],
  /* the three wish steps: each number becomes a small cluster, chained 1 to 2 to 3 */
