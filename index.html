@@ -273,6 +273,10 @@ li::marker{color:var(--brass)}
 .rc .ws{color:#8A8A90;text-decoration:line-through;text-decoration-color:rgba(255,79,109,.7);font-weight:400}
 .beltnote{margin:14px 0 0;color:#8D93A3;font-size:14px}
 @media(prefers-reduced-motion:reduce){.belt{overflow-x:auto}.belt .track{animation:none}}
+.k.chap{display:flex;align-items:center;gap:clamp(14px,2vw,28px);margin:0 0 clamp(14px,2.4vh,26px);color:inherit;font-size:inherit}
+.k.chap .kn{display:inline-block;font:700 clamp(64px,9vw,140px)/.85 var(--serif);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px rgba(217,222,232,.85);text-shadow:none;filter:drop-shadow(0 0 18px rgba(79,209,255,.25))}
+.k.chap .kt{display:inline-block;font:700 clamp(22px,3vw,44px)/1.05 var(--sans);letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(90deg,#F4F6FB,#A9B1C2);-webkit-background-clip:text;background-clip:text;color:transparent;padding-left:clamp(14px,2vw,28px);border-left:2px solid rgba(169,177,194,.45)}
+#brain .k.chap .kt{font-size:clamp(16px,1.6vw,26px);letter-spacing:.04em;white-space:nowrap}#brain .k.chap .kn{font-size:clamp(52px,5.6vw,90px)}
 /* ladder */
 .ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px;align-items:stretch}
 @media(max-width:860px){.ladder{grid-template-columns:1fr}}
@@ -640,7 +644,10 @@ main section .lead{font-size:clamp(18px,1.6vw,23px)}
 #wand .tagl{font:600 clamp(44px,7.4vw,118px)/1.02 var(--serif);letter-spacing:-.025em;color:#FAFAFA;margin:4vh 0 10vh;min-height:40vh;display:flex;flex-wrap:wrap;align-content:center;gap:0 .26em;perspective:700px}
 #wand .tagl .tw{display:inline-block}
 #wand .tagl .g{background:linear-gradient(90deg,#4FD1FF,#FF4FD8,#7CFF6B,#4FD1FF);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bqs 6s linear infinite}
-#wand .tagl .g2{color:#D9DEE8}
+#wand .tagl .g2{background:linear-gradient(90deg,#4FD1FF,#FF4FD8,#7CFF6B,#4FD1FF);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bqs 6s linear infinite}
+#wand .tagl .g,#wand .tagl .g2{filter:drop-shadow(0 0 22px rgba(255,79,216,.45)) drop-shadow(0 0 40px rgba(79,209,255,.3))}
+#wand .tagl{min-height:92vh!important;margin:0!important;justify-content:center;text-align:center;font-size:clamp(54px,9.6vw,150px)!important;text-shadow:0 2px 30px rgba(0,0,0,.8)}
+#wand .tagl.stmt{display:flex!important;max-width:none!important;font-size:clamp(40px,6.6vw,108px)!important}#wand .tagl.stmt br{flex-basis:100%;content:''}
 
 /* readability: soft dark glass behind body text over the neurons */
 main section:not(.hero) .lead,#brain .bpts,#wand .steps p,#brainv .bhint{background:linear-gradient(150deg,rgba(8,8,16,.66),rgba(8,8,16,.5));-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border:1px solid rgba(217,222,232,.12);border-radius:14px;padding:12px 16px;width:fit-content;max-width:100%;box-sizing:border-box}
@@ -698,7 +705,7 @@ main .hero,#brain{overflow-x:clip}@media(max-width:700px){.art::before,.brainv::
 
 <section id="brain" class="dark"><div class="wrap bsplit">
   <div class="bcopy">
-  <div class="k">1 &middot; The company brain</div>
+  <div class="k chap"><span class="kn">01</span><span class="kt">The company brain</span></div>
   <h2>Build your company brain.</h2>
   <p class="lead">A shared knowledge base and integration layer for every department and every AI tool. The human body is the ultimate system. Your business can run like one.</p>
   <ul class="bpts">
@@ -716,7 +723,7 @@ main .hero,#brain{overflow-x:clip}@media(max-width:700px){.art::before,.brainv::
 
 <section id="problem"><div class="wrap">
   <div>
-    <div class="k">2 &middot; The problem</div>
+    <div class="k chap"><span class="kn">02</span><span class="kt">The problem</span></div>
     <h2>Disjointed AI adoption creates lopsided departmental speed, communication, and delivery.</h2>
     <p class="lead">One team speeds up with AI while the next still works by hand. Handoffs stall, messages cross, and the business moves at the pace of its slowest adopter.</p>
   </div>
@@ -730,7 +737,7 @@ main .hero,#brain{overflow-x:clip}@media(max-width:700px){.art::before,.brainv::
 </div></section>
 
 <section id="wand" class="dark"><div class="wrap">
-  <div class="k">3 &middot; Your three wishes</div>
+  <div class="k chap"><span class="kn">03</span><span class="kt">Your three wishes</span></div>
   <h2 class="bigq" id="bigq"><span class="w">If</span> <span class="w">you</span> <span class="w">could</span> <span class="w auto">automate</span> <span class="w">one</span> <span class="w">thing,</span><br><span class="w">what</span> <span class="w">would</span> <span class="w">it</span> <span class="w qm">be?</span></h2>
   <p class="bqt" aria-hidden="true"><span class="bqp">&gt;</span> <span id="bqtype"></span><i class="bqc"></i></p>
   <p class="lead">Name three things you wish ran on their own, or three places where your teams clash. We&rsquo;ll map how your teams hand off work, together. Then I connect it all through your company brain, an integrated operating system.</p>
@@ -742,7 +749,7 @@ main .hero,#brain{overflow-x:clip}@media(max-width:700px){.art::before,.brainv::
 </div></section>
 
 <section id="engage"><div class="wrap">
-  <div class="k">4 &middot; The build</div>
+  <div class="k chap"><span class="kn">04</span><span class="kt">The build</span></div>
   <h2>Start small. Each step earns the next.</h2>
     <div class="ladder" id="ladder"></div>
   <p class="fine">Software and travel at cost. Billed 50/50.</p>
@@ -761,7 +768,7 @@ main .hero,#brain{overflow-x:clip}@media(max-width:700px){.art::before,.brainv::
 </div></section>
 
 <section id="work"><div class="wrap">
-  <div class="k">5 &middot; The proof</div>
+  <div class="k chap"><span class="kn">05</span><span class="kt">The proof</span></div>
   <h2>Previous Project Results</h2>
   <div class="belt" id="belt"><div class="track"><div class="rc real"><small>Result</small><h3><span class="ws">6 weeks</span> &rarr; 2 weeks</h3><p>Staff onboarding and training, cut by two thirds with one integrated program.</p></div><div class="rc"><small>Command center</small><h3>Every location in one view.</h3><p>Sales, staffing, finance and customers, updated from the tools the team already uses.</p></div><div class="rc"><small>Schedule and payroll</small><h3>Schedules built weeks ahead.</h3><p>Generated to labor-hour targets, so hours worked and hours paid line up.</p></div><div class="rc"><small>AI assistants</small><h3>One shared knowledge base.</h3><p>Website, scheduling and staff assistants all answer from the same source.</p></div><div class="rc"><small>Equipment software</small><h3>Machines that talk to the business.</h3><p>Software and integrations for commercial fitness equipment.</p></div><div aria-hidden="true" class="rc real"><small>Result</small><h3><span class="ws">6 weeks</span> &rarr; 2 weeks</h3><p>Staff onboarding and training, cut by two thirds with one integrated program.</p></div><div aria-hidden="true" class="rc"><small>Command center</small><h3>Every location in one view.</h3><p>Sales, staffing, finance and customers, updated from the tools the team already uses.</p></div><div aria-hidden="true" class="rc"><small>Schedule and payroll</small><h3>Schedules built weeks ahead.</h3><p>Generated to labor-hour targets, so hours worked and hours paid line up.</p></div><div aria-hidden="true" class="rc"><small>AI assistants</small><h3>One shared knowledge base.</h3><p>Website, scheduling and staff assistants all answer from the same source.</p></div><div aria-hidden="true" class="rc"><small>Equipment software</small><h3>Machines that talk to the business.</h3><p>Software and integrations for commercial fitness equipment.</p></div></div></div>
   <p class="beltnote">The result in green is measured. The rest are systems built and running.</p>
@@ -791,7 +798,7 @@ main .hero,#brain{overflow-x:clip}@media(max-width:700px){.art::before,.brainv::
 </div></section>
 
 <section id="who"><div class="wrap">
-  <div class="k">6 &middot; Who it&rsquo;s for</div>
+  <div class="k chap"><span class="kn">06</span><span class="kt">Who it&rsquo;s for</span></div>
   <h2>Fitness, wellness and longevity businesses.</h2>
   <p class="lead">Multi-location studios, clinics, med spas and equipment makers. This is my field, so beyond building your systems I bring ideas from inside the industry.</p>
   <div class="gym" id="gym"><div class="cols" id="whoList"></div><div class="gfloor" id="gfloor" aria-hidden="true"></div><div class="runner" id="runner" aria-hidden="true"></div></div>
@@ -811,7 +818,7 @@ main .hero,#brain{overflow-x:clip}@media(max-width:700px){.art::before,.brainv::
 </div></section>
 
 <section id="silos" class="arcade"><div class="wrap">
-  <div class="k">7 &middot; The bottlenecks</div>
+  <div class="k chap"><span class="kn">07</span><span class="kt">The bottlenecks</span></div>
   <h2>Blast the bottlenecks.</h2>
   <div class="cab">
     <div class="gboard">
@@ -828,7 +835,7 @@ main .hero,#brain{overflow-x:clip}@media(max-width:700px){.art::before,.brainv::
 </div></section>
 
 <section id="advantage" class="dark"><div class="wrap">
-  <div class="k">8 &middot; Who&rsquo;s behind it</div>
+  <div class="k chap"><span class="kn">08</span><span class="kt">Who&rsquo;s behind it</span></div>
   <h2>Operator turned builder.</h2>
   <p class="lead">I built the systems that ran my own operation. Now I build them for other businesses, because every process I streamline spreads the impact further.</p>
   <ol class="advl" id="advl">
@@ -869,7 +876,7 @@ main .hero,#brain{overflow-x:clip}@media(max-width:700px){.art::before,.brainv::
 
 <section id="contact" class="dark contact"><div class="wrap grid">
   <div>
-    <div class="k">9 &middot; Your turn</div>
+    <div class="k chap"><span class="kn">09</span><span class="kt">Your turn</span></div>
     <h2>Bring three wishes. Leave with a ranked plan.</h2>
   </div>
   <div class="card">
@@ -1339,10 +1346,12 @@ if(window.gsap&&window.ScrollTrigger&&!matchMedia('(max-width:0px)').matches){
   document.querySelectorAll('main section:not(.hero):not(#brain)').forEach(sec=>{const h=sec.querySelector('h2:not(.bigq)')||sec.querySelector('h2');if(!h)return;
     const k=sec.querySelector('.k'),leads=[...sec.querySelectorAll('.lead')].filter(l=>!l.closest('.bridge'));
     const tl=gsap.timeline({scrollTrigger:{trigger:k||h,start:'top 90%',end:'top 32%',scrub:.6}});
-    if(k)tl.from(k,{opacity:0,x:-30,duration:.4});
+    if(k&&k.classList.contains('chap'))tl.from(k.querySelector('.kn'),{opacity:0,yPercent:60,scale:.7,duration:.45,ease:'power2.out'}).from(k.querySelector('.kt'),{opacity:0,x:-50,duration:.4,ease:'power2.out'},'<.15');
+    else if(k)tl.from(k,{opacity:0,x:-30,duration:.4});
     if(!h.classList.contains('bigq'))tl.from(split(h),{yPercent:115,opacity:0,stagger:.06,duration:.5,ease:'power2.out'},'<.1');
     leads.forEach(l=>tl.from(sents(l),{opacity:.05,y:0,stagger:.45,duration:.5,ease:'none'},'>-.1'))});
   document.querySelectorAll('main section:not(#brain) .bridge').forEach(b=>gsap.from(b,{opacity:0,y:30,scale:.94,ease:'none',scrollTrigger:{trigger:b,start:'top 98%',end:'top 72%',scrub:.5}}));
+  document.querySelectorAll('#brain .k.chap').forEach(k=>gsap.timeline({scrollTrigger:{trigger:k,start:'top 92%',end:'top 50%',scrub:.6}}).from(k.querySelector('.kn'),{opacity:0,yPercent:60,scale:.7}).from(k.querySelector('.kt'),{opacity:0,x:-50},'<.15'));
   document.querySelectorAll('#brain h2,.fp h3').forEach(h=>gsap.from(split(h),{yPercent:115,duration:.85,ease:'power3.out',stagger:.045,scrollTrigger:{trigger:h,start:'top 88%'}}));
   /* hero exit: the integrated brain comes apart into uneven departments */
   const hs=document.querySelector('.art svg'),HC=[330,226],NP=[[300,300],[392,118],[168,150],[380,392],[500,210],[462,340]];
@@ -1670,7 +1679,7 @@ h.addEventListener('focusin',()=>h.classList.remove('hide'))})();
 {const b=document.getElementById('belt');if(b){let t=0;b.addEventListener('touchstart',()=>{clearTimeout(t);b.classList.add('hold')},{passive:true});b.addEventListener('touchend',()=>{t=setTimeout(()=>b.classList.remove('hold'),1800)})}}
 /* phone: swipe carousels */
 (()=>{if(!matchMedia('(max-width:700px)').matches)return;
-['whoList'].forEach(id=>{const el=document.getElementById(id);if(!el)return;
+['whoList','ladder'].forEach(id=>{const el=document.getElementById(id);if(!el)return;
  const go=()=>{const kids=[...el.children];if(!kids.length)return setTimeout(go,200);el.classList.add('swipe');
   const d=document.createElement('div');d.className='sdots';d.setAttribute('aria-hidden','true');d.innerHTML=kids.map(()=>'<i></i>').join('')+'<span>Swipe</span>';el.after(d);
   const dots=[...d.querySelectorAll('i')];
@@ -1772,22 +1781,38 @@ const init=()=>{D=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;c
   dust=document.createElement('canvas');dust.width=cv.width;dust.height=cv.height*1.4;const d=dust.getContext('2d');
   for(let i=0;i<W*H/1800;i++){d.globalAlpha=.25+Math.random()*.6;d.fillStyle='#fff';const z=D*(Math.random()<.92?.8:1.6);d.fillRect(Math.random()*dust.width,Math.random()*dust.height,z,z)}
   asg=false;N.forEach(o=>o.g=-1)};
-/* cluster layout from the problem section's placeholder */
-const layout=()=>{const box=document.getElementById('see');if(!box||document.body.classList.contains('simple'))return null;const r=box.getBoundingClientRect();if(r.bottom<-H*.6||r.top>H*1.6)return null;
+/* formations: the background's own neurons gather into shapes tied to a section's content */
+let asgId=null;
+const kOf=(top,bot)=>{const dv=(top+bot)/2-H/2;return Math.max(0,Math.min(1,(1-Math.abs(dv)/(H*(dv<0?.34:.5)))*2.2))};
+const near=(top,bot)=>!(bot<-H*.6||top>H*1.6);
+const FORMS=[
+ ['see',()=>{const box=document.getElementById('see');if(!box)return null;const r=box.getBoundingClientRect();if(!near(r.top,r.bottom))return null;
   const w=r.width,h=r.height,ph=w<520;
   const L=ph?[{n:'SALES + MARKETING',ai:1,x:.5,y:.27,r:.25*w,k:20},{n:'FINANCE',x:.17,y:.8,r:.1*w,k:3},{n:'OPERATIONS',x:.5,y:.84,r:.1*w,k:4},{n:'HR',x:.83,y:.8,r:.1*w,k:3}]
            :[{n:'SALES + MARKETING',ai:1,x:.3,y:.55,r:.36*h,k:30},{n:'FINANCE',x:.74,y:.12,r:.1*h,k:3},{n:'OPERATIONS',x:.88,y:.42,r:.1*h,k:4},{n:'HR',x:.74,y:.7,r:.1*h,k:3}];
-  L.forEach(l=>{l.x=r.left+l.x*w;l.y=r.top+l.y*h});const cy=r.top+h/2;
-  const dv=cy-H/2;return{L,k:Math.max(0,Math.min(1,(1-Math.abs(dv)/(H*(dv<0?.34:.5)))*2.2))}};
+  L.forEach(l=>{l.x=r.left+l.x*w;l.y=r.top+l.y*h});return{L,k:kOf(r.top,r.bottom)}}],
+ /* the three wish steps: each number becomes a small cluster, chained 1 to 2 to 3 */
+ ['steps',()=>{const is=[...document.querySelectorAll('#wand .steps i')];if(is.length<2)return null;const rs=is.map(e=>e.getBoundingClientRect());
+  const top=Math.min(...rs.map(r=>r.top)),bot=Math.max(...rs.map(r=>r.bottom));if(!near(top,bot)||rs[0].width<4)return null;
+  return{L:rs.map((r,i)=>({n:'',x:r.left+r.width/2,y:r.top+r.height/2,ai:1,r:r.width*1.1,k:5,link:i<rs.length-1?i+1:-1})),k:kOf(top-H*.15,bot+H*.15)}}],
+ /* contact: neurons converge into a ring around the phone card */
+ ['contact',()=>{const e=document.querySelector('#contact .card');if(!e)return null;const r=e.getBoundingClientRect();if(!near(r.top,r.bottom)||r.width<4)return null;
+  return{L:[{n:'',ring:1,x:r.left+r.width/2,y:r.top+r.height/2,rx:r.width*.64,ry:r.height*.85,k:14}],k:kOf(r.top-H*.2,r.bottom+H*.2)}}]];
+const layout=()=>{if(document.body.classList.contains('simple'))return null;let best=null;
+  FORMS.forEach(([id,f])=>{const o=f();if(!o)return;o.id=id;if(!best||o.k>best.k||(o.k===best.k&&id===asgId))best=o});
+  if(best)best.L.forEach(l=>{l.rx=l.rx||l.r;l.ry=l.ry||l.r});return best};
 const assign=(L,pos)=>{const free=new Set(N.map((_,i)=>i));CLU=L.map((l,gi)=>{const ids=[...free].sort((a,b)=>Math.hypot(pos[a][0]-l.x,pos[a][1]-l.y)-Math.hypot(pos[b][0]-l.x,pos[b][1]-l.y)).slice(0,l.k);
-    const offs=[];ids.forEach(i=>{free.delete(i);let o,tries=0;do{const a=Math.random()*6.283,rr=Math.sqrt(Math.random())*(l.ai?1:.75);o=[Math.cos(a)*rr,Math.sin(a)*rr];tries++}while(tries<30&&offs.some(q=>Math.hypot(q[0]-o[0],q[1]-o[1])<(l.ai?.3:.6)));offs.push(o);N[i].off=o;N[i].g=gi});
+    const offs=[];ids.forEach((i,jj)=>{free.delete(i);let o,tries=0;if(l.ring){const a=jj/ids.length*6.283+Math.random()*.25;offs.push(o=[Math.cos(a),Math.sin(a)]);N[i].off=o;N[i].g=gi;return}do{const a=Math.random()*6.283,rr=Math.sqrt(Math.random())*(l.ai?1:.75);o=[Math.cos(a)*rr,Math.sin(a)*rr];tries++}while(tries<30&&offs.some(q=>Math.hypot(q[0]-o[0],q[1]-o[1])<(l.ai?.3:.6)));offs.push(o);N[i].off=o;N[i].g=gi});
     ids.forEach((i,j)=>{const others=ids.filter(x=>x!==i);N[i].ct=others.length?others.sort((a,b)=>Math.hypot(N[a].off[0]-N[i].off[0],N[a].off[1]-N[i].off[1])-Math.hypot(N[b].off[0]-N[i].off[0],N[b].off[1]-N[i].off[1]))[Math.floor(Math.random()*Math.min(3,others.length))]:-1});
     return ids});
+  /* chained formations: one axon from each cluster to the next */
+  CLU.forEach((ids,gi)=>{const l=L[gi];if(!(l.link>=0)||!ids.length||!CLU[l.link]||!CLU[l.link].length)return;const t=L[l.link];
+    const src=ids.slice().sort((a,b)=>Math.hypot(l.x+N[a].off[0]*l.rx-t.x,l.y+N[a].off[1]*l.ry-t.y)-Math.hypot(l.x+N[b].off[0]*l.rx-t.x,l.y+N[b].off[1]*l.ry-t.y))[0];N[src].ct=CLU[l.link][0]});
   /* one bridge axon from the AI cluster to each manual cluster: the handoff */
-  CLU.forEach((ids,gi)=>{if(L[gi].ai||!ids.length||!CLU[0].length)return;const tgt=ids[0],l0=L[0];
-    const src=CLU[0].filter(i=>!N[i].br).sort((a,b)=>Math.hypot(l0.x+N[a].off[0]*l0.r-L[gi].x,l0.y+N[a].off[1]*l0.r-L[gi].y)-Math.hypot(l0.x+N[b].off[0]*l0.r-L[gi].x,l0.y+N[b].off[1]*l0.r-L[gi].y))[0];
-    if(src!=null){N[src].ct=tgt;N[src].br=1}});asg=true};
-const release=()=>{N.forEach(o=>{o.g=-1;o.ct=-1;o.br=0});CLU=[];asg=false};
+  if(L[0].ai)CLU.forEach((ids,gi)=>{if(L[gi].ai||!ids.length||!CLU[0].length)return;const tgt=ids[0],l0=L[0];
+    const src=CLU[0].filter(i=>!N[i].br).sort((a,b)=>Math.hypot(l0.x+N[a].off[0]*l0.rx-L[gi].x,l0.y+N[a].off[1]*l0.ry-L[gi].y)-Math.hypot(l0.x+N[b].off[0]*l0.rx-L[gi].x,l0.y+N[b].off[1]*l0.ry-L[gi].y))[0];
+    if(src!=null){N[src].ct=tgt;N[src].br=1}});asg=true;asgId=lay0id};
+let lay0id=null;const release=()=>{N.forEach(o=>{o.g=-1;o.ct=-1;o.br=0});CLU=[];asg=false;asgId=null};
 /* axon geometry: soma -> terminal, as a cubic curve */
 const axon=(o,p,tp,sc)=>{const a=o.sh.ax;let ex,ey;if(tp){const dx=tp[0]-p[0],dy=tp[1]-p[1],d=Math.hypot(dx,dy)||1;const stop=Math.max(0,d-16*sc);ex=p[0]+dx/d*stop;ey=p[1]+dy/d*stop}else{ex=p[0]+Math.cos(a)*o.alen*sc;ey=p[1]+Math.sin(a)*o.alen*sc}
   const dx=ex-p[0],dy=ey-p[1];return[p[0],p[1],p[0]+Math.cos(a)*Math.hypot(dx,dy)*.35,p[1]+Math.sin(a)*Math.hypot(dx,dy)*.35,p[0]+dx*.7-dy*o.wv,p[1]+dy*.7+dx*o.wv,ex,ey]};
@@ -1812,11 +1837,12 @@ const frame=now=>{requestAnimationFrame(frame);if(document.hidden||document.body
   c.drawImage(dust,0,(sy*.02%(H*.4))*D,dust.width,dust.height-(sy*.02%(H*.4))*D,0,0,W,(dust.height-(sy*.02%(H*.4))*D)/D);
   const raw=N.map(o=>{o.x+=o.vx*step*.06;o.y+=o.vy*step*.06;if(o.x<-30)o.x=W+30;if(o.x>W+30)o.x=-30;if(o.y<-30)o.y=H2;if(o.y>H2)o.y=-30;let y=(o.y-par)%H2;if(y<0)y+=H2;return[o.x,y-H*.2]});
   const lay=layout(),kt=lay?lay.k:0;K+=(kt-K)*Math.min(1,step/260);if(K<.002)K=0;
-  if(K>0&&!asg&&lay)assign(lay.L,raw);if(K===0&&asg)release();
-  ez=K*K*(3-2*K);const zc=[W*.5,H*.5],Z=1+.12*ez;let calm=0;const bq=document.getElementById('bigq');if(bq){const r=bq.getBoundingClientRect();if(r.bottom>0&&r.top<H)calm=Math.min(1,Math.min(r.bottom,H-r.top)/(H*.4))}
+  if(asg&&lay&&lay.id!==asgId&&K<.05){release();K=0}
+  if(lay)lay0id=lay.id;if(K>0&&!asg&&lay)assign(lay.L,raw);if(K===0&&asg)release();
+  ez=K*K*(3-2*K);const zc=[W*.5,H*.5],Z=1+.12*ez;let calm=0;['bigq','tagl','stmt'].forEach(id=>{const bq=document.getElementById(id);if(!bq)return;const r=bq.getBoundingClientRect();if(r.bottom>0&&r.top<H)calm=Math.max(calm,Math.min(1,Math.min(r.bottom,H-r.top)/(H*.4))*(id==='bigq'?1:1.25))});calm=Math.min(1,calm);
   /* display positions: free neurons zoom outward and dim; assigned ones travel into their cluster and shrink */
-  const pos=raw.map((p,i)=>{const o=N[i];if(o.g>=0&&lay){const l=lay.L[o.g],t=[l.x+o.off[0]*l.r,l.y+o.off[1]*l.r];return[p[0]+(t[0]-p[0])*ez,p[1]+(t[1]-p[1])*ez]}return[zc[0]+(p[0]-zc[0])*Z,zc[1]+(p[1]-zc[1])*Z]});
-  const scl=i=>{const o=N[i];if(o.g<0||!lay)return Z;return 1+((lay.L[o.g].ai?.42:.6)-1)*ez};
+  const pos=raw.map((p,i)=>{const o=N[i];if(o.g>=0&&lay){const l=lay.L[o.g];if(!l)return[zc[0]+(p[0]-zc[0])*Z,zc[1]+(p[1]-zc[1])*Z];const t=[l.x+o.off[0]*l.rx,l.y+o.off[1]*l.ry];return[p[0]+(t[0]-p[0])*ez,p[1]+(t[1]-p[1])*ez]}return[zc[0]+(p[0]-zc[0])*Z,zc[1]+(p[1]-zc[1])*Z]});
+  const scl=i=>{const o=N[i];if(o.g<0||!lay||!lay.L[o.g])return Z;return 1+((lay.L[o.g].ai?.42:.6)-1)*ez};
   /* brain focus: when a brain is on screen, background neurons step back, most of all around the brain */
   const BR=[];[document.querySelector('.art svg'),document.querySelector('#brainv svg')].forEach(e=>{if(!e)return;const r=e.getBoundingClientRect();if(r.bottom<0||r.top>H||r.width<20)return;const vis=Math.min(1,Math.min(r.bottom,H-r.top,r.height)/(r.height*.6));BR.push({x:r.left+r.width/2,y:r.top+r.height*.5,rx:r.width*.62,ry:r.height*.72,v:vis})});
   const bfoc=i=>{let f=1;BR.forEach(b=>{const p=pos[i],d=Math.hypot((p[0]-b.x)/b.rx,(p[1]-b.y)/b.ry);const near=Math.max(0,Math.min(1,(1.6-d)/.9));f*=1-b.v*(.45+.4*near)});return f};
@@ -1829,7 +1855,8 @@ const frame=now=>{requestAnimationFrame(frame);if(document.hidden||document.body
   /* pulses */
   const spawn=(i,col,sp,stall)=>{if(N[i].t<0&&N[i].ct<0)return;P.push({i,t:0,sp,col,stall})};
   if(now>nextP){nextP=now+(80+Math.random()*150)*(1+ez*2);const i=Math.floor(Math.random()*N.length);if(N[i].g<0||ez<.4)spawn(i,COL[Math.floor(Math.random()*COL.length)],1/1300)}
-  if(asg&&ez>.4){if(now>nextA){nextA=now+50+Math.random()*80;const ids=CLU[0].filter(i=>!N[i].br);const i=ids[Math.floor(Math.random()*ids.length)];if(i!=null)spawn(i,COL[Math.floor(Math.random()*4)],1/520)}
+  if(asg&&ez>.4&&asgId!=='see'&&now>nextA){nextA=now+110+Math.random()*160;const ids=CLU.flat();const i=ids[Math.floor(Math.random()*ids.length)];if(i!=null)spawn(i,COL[Math.floor(Math.random()*COL.length)],1/650)}
+  if(asg&&ez>.4&&asgId==='see'){if(now>nextA){nextA=now+50+Math.random()*80;const ids=CLU[0].filter(i=>!N[i].br);const i=ids[Math.floor(Math.random()*ids.length)];if(i!=null)spawn(i,COL[Math.floor(Math.random()*4)],1/520)}
     if(now>nextS){nextS=now+900+Math.random()*900;if(Math.random()<.55){const b=N.findIndex((o,j)=>o.br&&Math.random()<.5);if(b>=0)spawn(b,Math.random()<.5?'#4FD1FF':'#FF4FD8',1/900,.45+Math.random()*.2)}
       else{const g=1+Math.floor(Math.random()*(CLU.length-1)),ids=CLU[g]||[];const i=ids[Math.floor(Math.random()*ids.length)];if(i!=null)spawn(i,'#9A9AA2',1/2600)}}}
   const casc=[];
@@ -1838,7 +1865,7 @@ const frame=now=>{requestAnimationFrame(frame);if(document.hidden||document.body
     const [x,y]=bez(ax,q.t);const qa=Math.min(1,alp(q.i)*1.25);c.globalAlpha=qa*(q.w?Math.max(0,1-q.w/1400)*(Math.floor(now/200)%2?1:.35):.95);c.drawImage(sprite(q.col),x-10,y-10,20,20);return true});
   casc.forEach(([i,col])=>{if(P.length<70)spawn(i,col,1/1100)});
   /* cluster labels */
-  if(lay&&ez>.05){c.textAlign='center';lay.L.forEach(l=>{const fs=Math.max(12,Math.min(19,W/70));c.globalAlpha=ez;c.shadowColor='#000';c.shadowBlur=10;
+  if(lay&&ez>.05&&asgId==='see'){c.textAlign='center';lay.L.forEach(l=>{if(!l.n)return;const fs=Math.max(12,Math.min(19,W/70));c.globalAlpha=ez;c.shadowColor='#000';c.shadowBlur=10;
     c.font=`700 ${l.ai?fs*1.1:fs}px Inter,Arial,sans-serif`;c.fillStyle=l.ai?'#FAFAFA':'#A2A2AA';const ly=l.ai?l.y-l.r*1.05-14:l.y+l.r+fs+12;c.fillText(l.n,l.x,ly);
     if(l.ai){c.font=`${fs*.85}px 'Press Start 2P',monospace`;const g=c.createLinearGradient(l.x-30,0,l.x+30,0);g.addColorStop(0,'#4FD1FF');g.addColorStop(1,'#FF4FD8');c.fillStyle=g;c.fillText('AI',l.x,ly-fs*1.6)}
     else{c.font=`600 ${fs*.72}px Inter,Arial,sans-serif`;c.fillStyle='#74747C';c.fillText('BY HAND',l.x,ly+fs*1.05)}c.shadowBlur=0})}
