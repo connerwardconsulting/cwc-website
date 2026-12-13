@@ -642,7 +642,10 @@ main section .bridge{position:relative;z-index:3;text-shadow:0 1px 12px #000,0 0
 .art .bbase,.brainv .bbase{fill:transparent}
 .art .ls,.brainv .ls{fill-opacity:0!important}
 .art .lobe.hot .ls,.brainv .rg.hot .ls,.brainv .rg:hover .ls{fill-opacity:.16!important;filter:none!important}
-.art .gyA,.art .gyB,.art .gyC,.art .sulA,.art .sul,.art .neu,.brainv .gyA,.brainv .gyB,.brainv .gyC,.brainv .sulA,.brainv .sul,.brainv .neu{display:none}
+.art .gyB,.art .neu,.brainv .gyB,.brainv .neu{display:none}
+.art .gyA,.brainv .gyA{stroke:#000;stroke-opacity:.35;stroke-width:6}.art .sulA,.brainv .sulA{stroke-opacity:.5}
+.art .gyC,.brainv .gyC{stroke:#D6DEF2;stroke-opacity:.3;stroke-width:1.2}
+.art .sul,.brainv .sul{stroke:#DCE3F4;stroke-opacity:.34;stroke-width:1.6}
 .art .bo,.brainv .bo{stroke:#C9CEDC;stroke-opacity:.35;stroke-width:1.2}.art .bo.rim,.brainv .bo.rim{stroke:#E2E6F0;stroke-opacity:.55;stroke-width:1.4}
 .art .rimG,.brainv .rimG{opacity:.25}
 .art path[fill^="url(#"][fill$="shade)"],.brainv path[fill^="url(#"][fill$="shade)"],.art .nr,.brainv .nr,.art .halo,.brainv .halo{display:none}
@@ -968,7 +971,7 @@ window.brainGraph=(svg,host)=>{if(!svg||!host)return;
   /* cluster centres per region, then gaussian clouds around them, then a scattered halo */
   regs.forEach((r,ri)=>{let made=0,tries=0;const cs=[];while(cs.length<(ri<2?2:4)&&tries<400){tries++;const x=rnd(VB[0],VB[0]+VB[2]),y=rnd(VB[1],VB[1]+VB[3]);if(inside(x,y)&&regAt(x,y)===ri)cs.push([x,y])}
     cs.forEach(([cx,cy])=>{add(cx,cy,true);const k=ri<2?18:40,sd=ri<2?9:17;let m=0,t=0;while(m<k&&t<k*8){t++;if(add(cx+gauss()*sd,cy+gauss()*sd,false)){if(N[N.length-1].r===ri)m++;else N.pop()}}})});
-  let t=0;while(t<2000&&N.length<460){t++;add(rnd(VB[0],VB[0]+VB[2]),rnd(VB[1],VB[1]+VB[3]),false)}
+  let t=0;const goal=N.length+420;while(t<6000&&N.length<goal){t++;add(rnd(VB[0],VB[0]+VB[2]),rnd(VB[1],VB[1]+VB[3]),false)}
   /* links: nearest neighbours, mostly within a department; hubs reach further; a few long links bind departments together */
   const E=[];const link=(i,j)=>{if(i!==j&&!E.some(e=>(e[0]===i&&e[1]===j)||(e[0]===j&&e[1]===i)))E.push([i,j])};
   N.forEach((a,i)=>{const near=N.map((b,j)=>[j,Math.hypot(a.hx-b.hx,a.hy-b.hy)*(b.r===a.r?1:2.2)]).filter(q=>q[0]!==i).sort((p,q)=>p[1]-q[1]);near.slice(0,a.hub?7:(Math.random()<.4?1:Math.random()<.7?2:3)).forEach(q=>{if(q[1]<(a.hub?80:30))link(i,q[0])})});
@@ -979,7 +982,7 @@ window.brainGraph=(svg,host)=>{if(!svg||!host)return;
   const draw=now=>{c.setTransform(D*sc,0,0,D*sc,-VB[0]*D*sc,-VB[1]*D*sc);c.clearRect(VB[0]-20,VB[1]-20,VB[2]+40,VB[3]+40);
     const hot=regs.map(r=>r.g.classList.contains('hot')||r.g.matches(':hover')?1:(r.g.classList.contains('off')?-1:0));
     const tt=now/1000;N.forEach(n=>{n.x=n.hx+Math.cos(tt*n.sp+n.ph)*n.am;n.y=n.hy+Math.sin(tt*n.sp*1.3+n.ph)*n.am*.7});
-    c.fillStyle='rgba(3,4,10,.9)';shapes.forEach(s=>c.fill(s));
+    {const g=c.createRadialGradient(300,170,10,300,210,290);g.addColorStop(0,'rgba(34,38,56,.92)');g.addColorStop(.55,'rgba(14,16,28,.92)');g.addColorStop(1,'rgba(3,4,10,.94)');c.fillStyle=g;shapes.forEach(s=>c.fill(s))}
     c.save();c.beginPath();shapes.forEach(s=>c.clip(s));N.forEach(n=>{if(!n.hub)return;const h=hot[n.r];c.globalAlpha=h<0?.05:.16+h*.25;const G=48+(n.am*6);c.drawImage(sprite(regs[n.r].col),n.x-G,n.y-G,G*2,G*2)});c.restore();c.globalAlpha=1;
     c.lineWidth=.35;E.forEach(([i,j])=>{const a=N[i],b=N[j],h=Math.max(hot[a.r],hot[b.r]),off=hot[a.r]<0||hot[b.r]<0;c.globalAlpha=off?.04:(a.r===b.r?.2:.11)+h*.25;c.strokeStyle=a.r===b.r?regs[a.r].col:'#C8CCD8';c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()});
     N.forEach(n=>{const h=hot[n.r],col=regs[n.r].col;const tw=.75+.25*Math.sin(tt*1.7+n.ph);c.globalAlpha=h<0?.15:(n.hub?.95:.75)*tw+h*.2;
