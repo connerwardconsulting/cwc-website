@@ -602,6 +602,8 @@ body.simple #simple{display:block}
 .fp{display:block!important}.inds.saturn{display:block!important;position:relative;height:350px;min-height:350px;margin:24px -16px 0;overflow:hidden;touch-action:pan-y}
 .inds.saturn li{position:absolute;left:50%;top:50%;width:66%;margin:0;transition:none!important;will-change:transform,opacity;background:#0A0A0A!important}.inds.saturn li span{transition:opacity .25s}.inds.saturn li.far span{opacity:0}
 .inds.saturn .oring{position:absolute;left:50%;top:50%;width:92%;height:150px;border:1.5px solid rgba(217,222,232,.45);border-radius:50%;transform:translate(-50%,-50%) rotate(-8deg);box-shadow:0 0 18px rgba(217,222,232,.18),inset 0 0 18px rgba(217,222,232,.12);pointer-events:none}
+.inds.saturn .odot{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;background:#E6E9F0;box-shadow:0 0 10px rgba(79,209,255,.8),0 0 20px rgba(255,79,216,.45);pointer-events:none}
+.inds.saturn{height:420px!important;min-height:420px!important}.inds.saturn li{top:40%!important;width:80%!important}.inds.saturn .oring,.inds.saturn .oplanet,.inds.saturn .odot{top:40%!important}
 .inds.saturn .oplanet{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F4F6FB,#A9B1C2 45%,#3A4050 80%);box-shadow:0 0 40px rgba(217,222,232,.35);pointer-events:none}
 }
 @media(prefers-color-scheme:dark){#problem{background:transparent}}
@@ -800,7 +802,7 @@ main .hero,#brain{overflow-x:clip}@media(max-width:700px){.art::before,.brainv::
     <div>
       <div class="k">Who I help: any business</div>
       <h3>Fitness is where I trained. Systems are how I think.</h3>
-      <p>Any business with several departments or locations that's losing $10k+ a year to duplicate work, dropped handoffs and low visibility. That's usually 10+ staff, 2+ locations, or meaningful operational complexity. First principles and systems architecture work anywhere teams need to communicate and hand off work.</p>
+      <p>Any business with several departments or locations that wants AI to take on the admin, so your team spends its time and energy on clients and members. It also automates routine management and middle-management work (scheduling, reporting, follow-ups), so you need fewer management hours and your payroll goes further. Usually 10+ staff, 2+ locations, or meaningful operational complexity. First principles and systems architecture work anywhere teams need to communicate and hand off work.</p>
     </div>
     <ul class="inds" id="inds"></ul>
   </div>
@@ -896,7 +898,7 @@ main .hero,#brain{overflow-x:clip}@media(max-width:700px){.art::before,.brainv::
     <h2>Who I do it for</h2>
     <ul>
       <li><b>Fitness, wellness and longevity businesses.</b> Multi-location studios, clinics, med spas and equipment makers. This is my field, so beyond building your systems I bring ideas from inside the industry.</li>
-      <li><b>Any business with several departments or locations</b> that's losing $10k+ a year to duplicate work, dropped handoffs and low visibility. That's usually 10+ staff, 2+ locations, or meaningful operational complexity. First principles and systems architecture work anywhere teams need to communicate and hand off work.</li>
+      <li><b>Any business with several departments or locations</b> that wants AI to take on the admin, so your team spends its time and energy on clients and members. It also automates routine management and middle-management work (scheduling, reporting, follow-ups), so you need fewer management hours and your payroll goes further. Usually 10+ staff, 2+ locations, or meaningful operational complexity. First principles and systems architecture work anywhere teams need to communicate and hand off work.</li>
     </ul>
 
     <p class="sp-tag" style="font:600 20px var(--serif);color:var(--head);margin:30px 0 0">The era of one-size-fits-all software is over. Your systems can now be built around you.</p>
@@ -1681,10 +1683,11 @@ h.addEventListener('focusin',()=>h.classList.remove('hide'))})();
 /* phone: business types orbit like Saturn's rings */
 (()=>{if(!matchMedia('(max-width:700px)').matches)return;const ul=document.getElementById('inds');if(!ul)return;
 const start=()=>{const li=[...ul.querySelectorAll('li')];if(!li.length)return setTimeout(start,200);
- ul.classList.add('saturn');const ring=document.createElement('div');ring.className='oring';const pl=document.createElement('div');pl.className='oplanet';ul.prepend(ring,pl);pl.style.zIndex=50;
+ ul.classList.add('saturn');const ring=document.createElement('div');ring.className='oring';const pl=document.createElement('div');pl.className='oplanet';ul.prepend(ring,pl);pl.style.zIndex=50;const dots=[...ul.querySelectorAll('li')].map(()=>{const d=document.createElement('i');d.className='odot';ul.appendChild(d);return d});
  const n=li.length,tilt=-8*Math.PI/180,ct=Math.cos(tilt),stt=Math.sin(tilt);let base=0,vel=0,last=0,vis=false,raf=0,drag=null;
  const lay=()=>{const A=ul.clientWidth*.40,B=88;li.forEach((el,i)=>{const t=base+i*2*Math.PI/n,x0=Math.sin(t)*A,y0=Math.cos(t)*B,x=x0*ct-y0*stt,y=x0*stt+y0*ct,d=(Math.cos(t)+1)/2;
-   el.style.transform=`translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${(.38+.62*d*d).toFixed(3)})`;el.style.opacity=(.08+.92*d*d*d).toFixed(2);el.style.zIndex=Math.round(d*100);el.classList.toggle('far',d<.93)})};
+   const f=Math.max(0,(d-.9)/.1);el.style.transform=`translate(-50%,0) translate(0px,${(B*1.25).toFixed(1)}px) scale(${(.9+.1*f).toFixed(3)})`;el.style.opacity=(f*f).toFixed(2);el.style.zIndex=60;el.style.pointerEvents=f>.5?'auto':'none';
+   const dt=dots[i];dt.style.transform=`translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${(.5+.9*d).toFixed(2)})`;dt.style.opacity=(.25+.75*d).toFixed(2);dt.style.zIndex=d>.5?60:40})};
  const tick=t=>{raf=0;if(!vis)return;const dt=last?Math.min(t-last,50):16;last=t;if(!drag){base+=dt*0.00021+vel;vel*=.94}lay();raf=requestAnimationFrame(tick)};
  ul.addEventListener('pointerdown',e=>{drag={x:e.clientX,b:base,lx:e.clientX};ul.setPointerCapture&&ul.setPointerCapture(e.pointerId)});
  ul.addEventListener('pointermove',e=>{if(!drag)return;base=drag.b+(e.clientX-drag.x)*.012;vel=(e.clientX-drag.lx)*.004;drag.lx=e.clientX});
@@ -1802,7 +1805,7 @@ const drawNeuron=(o,x,y,sc,al,ax,tw)=>{c.save();c.translate(x,y);c.scale(sc,sc);
   c.save();c.translate(x,y);c.rotate(o.sh.rot);c.scale(sc,sc*o.sh.el);const R=o.sh.soma*(1+tw*.08);const g=c.createRadialGradient(-R*.3,-R*.3,0,0,0,R*1.15);g.addColorStop(0,'#FFFFFF');g.addColorStop(.6,'#C9CDD8');g.addColorStop(1,'rgba(150,155,170,.85)');
   c.globalAlpha=al*.95;c.fillStyle=g;c.beginPath();c.arc(0,0,R,0,6.283);c.fill();c.globalAlpha=al*.5;c.fillStyle='#5A5F70';c.beginPath();c.arc(R*.15,R*.1,R*.38,0,6.283);c.fill();c.restore();
   const G=(9+tw*4)*sc;c.globalAlpha=al*.35;c.drawImage(sprite('#C8CCD8'),x-G,y-G,G*2,G*2);
-  if(o.fire>.02&&o.fc){c.globalAlpha=o.fire*.9*Math.max(al,.5);const F=G*1.8;c.drawImage(sprite(o.fc),x-F,y-F,F*2,F*2)}};
+  if(o.fire>.02&&o.fc){c.globalAlpha=Math.min(1,o.fire*1.1*al);const F=G*(1.6+o.fire*.9);c.drawImage(sprite(o.fc),x-F,y-F,F*2,F*2)}};
 const frame=now=>{requestAnimationFrame(frame);if(document.hidden||document.body.classList.contains('simple'))return;
   const dt=Math.min(80,now-(last||now));last=now;acc+=dt;if(acc<33)return;const step=acc;acc=0;
   const sy=scrollY,par=sy*.04,H2=H*1.4;c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H);c.globalAlpha=1;
@@ -1825,13 +1828,15 @@ const frame=now=>{requestAnimationFrame(frame);if(document.hidden||document.body
     drawNeuron(o,x,y,scl(i),alp(i),axs[i],tw)});
   /* pulses */
   const spawn=(i,col,sp,stall)=>{if(N[i].t<0&&N[i].ct<0)return;P.push({i,t:0,sp,col,stall})};
-  if(now>nextP){nextP=now+(240+Math.random()*360)*(1+ez*2);const i=Math.floor(Math.random()*N.length);if(N[i].g<0||ez<.4)spawn(i,COL[Math.floor(Math.random()*COL.length)],1/1300)}
+  if(now>nextP){nextP=now+(80+Math.random()*150)*(1+ez*2);const i=Math.floor(Math.random()*N.length);if(N[i].g<0||ez<.4)spawn(i,COL[Math.floor(Math.random()*COL.length)],1/1300)}
   if(asg&&ez>.4){if(now>nextA){nextA=now+50+Math.random()*80;const ids=CLU[0].filter(i=>!N[i].br);const i=ids[Math.floor(Math.random()*ids.length)];if(i!=null)spawn(i,COL[Math.floor(Math.random()*4)],1/520)}
     if(now>nextS){nextS=now+900+Math.random()*900;if(Math.random()<.55){const b=N.findIndex((o,j)=>o.br&&Math.random()<.5);if(b>=0)spawn(b,Math.random()<.5?'#4FD1FF':'#FF4FD8',1/900,.45+Math.random()*.2)}
       else{const g=1+Math.floor(Math.random()*(CLU.length-1)),ids=CLU[g]||[];const i=ids[Math.floor(Math.random()*ids.length)];if(i!=null)spawn(i,'#9A9AA2',1/2600)}}}
+  const casc=[];
   P=P.filter(q=>{const ax=axs[q.i];if(!ax)return false;if(q.stall&&q.t>=q.stall){q.w=(q.w||0)+step;if(q.w>1400)return false}else q.t+=step*q.sp;
-    if(q.t>=1){const o=N[q.i],tg=(o.ct>=0&&ez>.5)?o.ct:o.t;if(tg>=0){N[tg].fire=1;N[tg].fc=q.col}return false}
-    const [x,y]=bez(ax,q.t);c.globalAlpha=q.w?Math.max(0,1-q.w/1400)*(Math.floor(now/200)%2?1:.35):.95;c.drawImage(sprite(q.col),x-10,y-10,20,20);return true});
+    if(q.t>=1){const o=N[q.i],tg=(o.ct>=0&&ez>.5)?o.ct:o.t;if(tg>=0){N[tg].fire=1;N[tg].fc=q.col;if(!q.stall&&ez<.4&&Math.random()<.55)casc.push([tg,Math.random()<.7?q.col:COL[Math.floor(Math.random()*COL.length)]])}return false}
+    const [x,y]=bez(ax,q.t);const qa=Math.min(1,alp(q.i)*1.25);c.globalAlpha=qa*(q.w?Math.max(0,1-q.w/1400)*(Math.floor(now/200)%2?1:.35):.95);c.drawImage(sprite(q.col),x-10,y-10,20,20);return true});
+  casc.forEach(([i,col])=>{if(P.length<70)spawn(i,col,1/1100)});
   /* cluster labels */
   if(lay&&ez>.05){c.textAlign='center';lay.L.forEach(l=>{const fs=Math.max(12,Math.min(19,W/70));c.globalAlpha=ez;c.shadowColor='#000';c.shadowBlur=10;
     c.font=`700 ${l.ai?fs*1.1:fs}px Inter,Arial,sans-serif`;c.fillStyle=l.ai?'#FAFAFA':'#A2A2AA';const ly=l.ai?l.y-l.r*1.05-14:l.y+l.r+fs+12;c.fillText(l.n,l.x,ly);
