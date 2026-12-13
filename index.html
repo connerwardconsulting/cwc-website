@@ -647,8 +647,12 @@ main section .bridge{position:relative;z-index:3;text-shadow:0 1px 12px #000,0 0
 .art .gyA,.brainv .gyA{stroke:#000;stroke-opacity:.35;stroke-width:6}.art .sulA,.brainv .sulA{stroke-opacity:.5}
 .art .gyC,.brainv .gyC{stroke:#D6DEF2;stroke-opacity:.3;stroke-width:1.2}
 .art .sul,.brainv .sul{stroke:#DCE3F4;stroke-opacity:.34;stroke-width:1.6}
-.art .bo,.brainv .bo{stroke:#C9CEDC;stroke-opacity:.35;stroke-width:1.2}.art .bo.rim,.brainv .bo.rim{stroke:#E2E6F0;stroke-opacity:.55;stroke-width:1.4}
-.art .rimG,.brainv .rimG{opacity:.25}
+.art .bo,.brainv .bo{stroke:#DDE3F0;stroke-opacity:.6;stroke-width:1.4}.art .bo.rim,.brainv .bo.rim{stroke:#F2F5FB;stroke-opacity:.85;stroke-width:1.8;filter:drop-shadow(0 0 6px rgba(200,220,255,.55))}
+.art .rimG,.brainv .rimG{opacity:.5}
+.art,.brainv{position:relative}
+.art::before,.brainv::before{content:"";position:absolute;left:-14%;right:-14%;top:-12%;bottom:-6%;background:radial-gradient(closest-side,rgba(2,3,8,.92),rgba(2,3,8,.6) 55%,rgba(2,3,8,0));pointer-events:none;z-index:0}
+.art .bgraph,.brainv .bgraph{filter:saturate(1.25) brightness(1.15)}
+main .hero,#brain{overflow-x:clip}@media(max-width:700px){.art::before,.brainv::before{left:-4%;right:-4%}}
 .art path[fill^="url(#"][fill$="shade)"],.brainv path[fill^="url(#"][fill$="shade)"],.art .nr,.brainv .nr,.art .halo,.brainv .halo{display:none}
 </style>
 </head>
@@ -1799,7 +1803,10 @@ const frame=now=>{requestAnimationFrame(frame);if(document.hidden||document.body
   /* display positions: free neurons zoom outward and dim; assigned ones travel into their cluster and shrink */
   const pos=raw.map((p,i)=>{const o=N[i];if(o.g>=0&&lay){const l=lay.L[o.g],t=[l.x+o.off[0]*l.r,l.y+o.off[1]*l.r];return[p[0]+(t[0]-p[0])*ez,p[1]+(t[1]-p[1])*ez]}return[zc[0]+(p[0]-zc[0])*Z,zc[1]+(p[1]-zc[1])*Z]});
   const scl=i=>{const o=N[i];if(o.g<0||!lay)return Z;return 1+((lay.L[o.g].ai?.42:.6)-1)*ez};
-  const alp=i=>(N[i].g>=0?(N[i].g===0||!lay?1:1-.35*ez):.8-.6*ez)*(1-.55*calm);
+  /* brain focus: when a brain is on screen, background neurons step back, most of all around the brain */
+  const BR=[];[document.querySelector('.art svg'),document.querySelector('#brainv svg')].forEach(e=>{if(!e)return;const r=e.getBoundingClientRect();if(r.bottom<0||r.top>H||r.width<20)return;const vis=Math.min(1,Math.min(r.bottom,H-r.top,r.height)/(r.height*.6));BR.push({x:r.left+r.width/2,y:r.top+r.height*.5,rx:r.width*.62,ry:r.height*.72,v:vis})});
+  const bfoc=i=>{let f=1;BR.forEach(b=>{const p=pos[i],d=Math.hypot((p[0]-b.x)/b.rx,(p[1]-b.y)/b.ry);const near=Math.max(0,Math.min(1,(1.6-d)/.9));f*=1-b.v*(.45+.4*near)});return f};
+  const alp=i=>(N[i].g>=0?(N[i].g===0||!lay?1:1-.35*ez):.8-.6*ez)*(1-.55*calm)*bfoc(i);
   const axs=N.map((o,i)=>{const p=pos[i],sc=scl(i);let tp=null;const nt=o.t>=0?pos[o.t]:null,ct=o.ct>=0?pos[o.ct]:null;
     if(ct&&nt)tp=[nt[0]+(ct[0]-nt[0])*ez,nt[1]+(ct[1]-nt[1])*ez];else if(ct&&ez>.5)tp=ct;else if(nt&&!(o.g>=0&&ez>.5))tp=nt;
     if(tp&&Math.hypot(tp[0]-p[0],tp[1]-p[1])>420)tp=null;return axon(o,p,tp,sc)});
