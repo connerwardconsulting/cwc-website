@@ -684,6 +684,7 @@ main section .lead{font-size:clamp(18px,1.6vw,23px)}
 #wand .tagl.stmt{display:flex!important;max-width:none!important;font-size:clamp(40px,6.6vw,108px)!important}#wand .tagl.stmt br{flex-basis:100%;content:''}
 
 /* readability: soft dark glass behind body text over the neurons */
+#problem>.wrap:first-child>div{background:linear-gradient(150deg,rgba(8,8,16,.7),rgba(8,8,16,.5));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(217,222,232,.14);border-radius:18px;padding:clamp(16px,2.4vw,30px)}#problem>.wrap:first-child>div h2{margin-bottom:0}@media(max-width:560px){#problem>.wrap:first-child>div{margin:0 -8px}}@media(min-width:1000px){#problem>.wrap:first-child>div h2{font-size:clamp(30px,3.1vw,48px)!important}#problem .kt{white-space:nowrap;font-size:clamp(20px,2vw,30px)!important}#problem .kn{font-size:clamp(48px,4.6vw,72px)!important}}
 main section:not(.hero) .lead,#brain .bpts,#wand .steps p,#brainv .bhint{background:linear-gradient(150deg,rgba(8,8,16,.66),rgba(8,8,16,.5));-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border:1px solid rgba(217,222,232,.12);border-radius:14px;padding:12px 16px;width:fit-content;max-width:100%;box-sizing:border-box}
 #brain .bpts{padding:16px 18px}#problem .seecap,#brainv .bhint{margin-left:auto;margin-right:auto}
 main section h2,main section .k{text-shadow:0 2px 18px rgba(0,0,0,.9),0 0 6px rgba(0,0,0,.6)}
@@ -1815,7 +1816,7 @@ const FORMS=[
  ['see',()=>{const box=document.getElementById('see');if(!box)return null;const r=box.getBoundingClientRect();if(!near(r.top,r.bottom))return null;
   const w=r.width,h=r.height,ph=w<520;
   const L=ph?[{n:'SALES + MARKETING',ai:1,x:.5,y:.27,r:.25*w,k:20},{n:'FINANCE',x:.17,y:.8,r:.1*w,k:3},{n:'OPERATIONS',x:.5,y:.84,r:.1*w,k:4},{n:'HR',x:.83,y:.8,r:.1*w,k:3}]
-           :[{n:'SALES + MARKETING',ai:1,x:.3,y:.42,r:.3*h,k:30},{n:'FINANCE',x:.72,y:.1,r:.09*h,k:3},{n:'OPERATIONS',x:.9,y:.36,r:.09*h,k:4},{n:'HR',x:.72,y:.6,r:.09*h,k:3}];
+           :[{n:'SALES + MARKETING',ai:1,x:.3,y:.42,r:.3*h,k:30},{n:'FINANCE',x:.72,y:.06,r:.08*h,k:3},{n:'OPERATIONS',x:.9,y:.28,r:.08*h,k:4},{n:'HR',x:.74,y:.5,r:.08*h,k:3}];
   L.forEach(l=>{l.x=r.left+l.x*w;l.y=r.top+l.y*h});return{L,k:kOf(r.top,r.bottom)}}],
  /* the three wish steps: each number becomes a small cluster, chained 1 to 2 to 3 */
  ['steps',()=>{const is=[...document.querySelectorAll('#wand .steps i')];if(is.length<2)return null;const rs=is.map(e=>e.getBoundingClientRect());
