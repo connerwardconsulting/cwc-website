@@ -195,6 +195,10 @@ li::marker{color:var(--brass)}
 .mini{position:absolute;bottom:100%;pointer-events:none}
 .mini svg{display:block;overflow:visible}
 .mini.lift{left:24px;width:90px}
+/* who cards: a row that slides sideways while the section holds and the visitor scrolls down */
+.gym.hs{margin-top:28px}
+#whoList.hs{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(46%,520px);gap:clamp(16px,3vw,32px);overflow:hidden;padding-top:110px;margin-top:0;scroll-snap-type:none}
+@media(max-width:700px){#whoList.hs{grid-auto-columns:84%;gap:12px;padding-top:96px}}
 .mini.crew{left:12px;right:12px;display:flex;justify-content:center}
 .mini.spin{right:10px;left:10px;display:flex;justify-content:center}
 .mini.well{left:10px;right:10px;display:flex;justify-content:center;align-items:flex-end;gap:18px}
@@ -1237,7 +1241,7 @@ const place=(r,L,w,h)=>{const t=(((r.d+r.off*L)%L)+L)%L;let x,y,dir;const fy=h-G
   if(MOB){x=t<w?t:2*w-t;dir=t<w?1:-1;y=fy-hop(x,obsB)}else if(t<w){x=t;y=-hop(x,obs);dir=1}else if(t<w+h){x=w;y=Math.min(t-w,fy);dir=1}else if(t<2*w+h){x=w-(t-w-h);y=fy-hop(x,obsB);dir=-1}else{x=0;y=Math.min(h-(t-2*w-h),fy);dir=-1}
   r.el.style.transform=`translate(${x-G}px,${y-G}px)`;r.svg.style.transform=`scaleX(${dir})`};
 const pos=()=>{MOB=innerWidth<=700;const {w,h,L}=per();runners.forEach(r=>place(r,MOB?2*w:L,w,h))};
-const tick=t=>{raf=0;if(!vis)return;const dt=lt?Math.min(t-lt,50):16;lt=t;runners.forEach(r=>r.d+=dt*.11*r.sp);pos();raf=requestAnimationFrame(tick)};
+const tick=t=>{raf=0;if(!vis)return;const dt=lt?Math.min(t-lt,50):16;lt=t;if(gym.classList.contains('hs'))measure();runners.forEach(r=>r.d+=dt*.11*r.sp);pos();raf=requestAnimationFrame(tick)};
 measure();pos();
 if(RM){gym.querySelectorAll('svg').forEach(v=>v.pauseAnimations&&v.pauseAnimations())}
 else if('IntersectionObserver' in window){new IntersectionObserver(es=>{vis=es[0].isIntersecting&&innerWidth>700;lt=0;if(vis){measure();if(!raf)raf=requestAnimationFrame(tick)}}).observe(gym)}
@@ -1752,6 +1756,13 @@ h.addEventListener('focusin',()=>h.classList.remove('hide'))})();
 </script>
 <script>
 
+/* who cards slide to the right as the visitor scrolls down (section holds while they pass) */
+(()=>{if(!(window.gsap&&window.ScrollTrigger))return;const el=document.getElementById('whoList'),gym=document.getElementById('gym');if(!el||!gym)return;
+ const go=()=>{if(el.children.length<2)return setTimeout(go,200);gym.classList.add('hs');el.classList.add('hs');
+  const ph=innerWidth<=700;
+  gsap.to(el,{scrollLeft:()=>el.scrollWidth-el.clientWidth,ease:'none',scrollTrigger:{trigger:gym,pin:true,start:ph?'center 52%':'center 55%',end:()=>'+='+Math.round(innerHeight*(ph?1.6:1.2)),scrub:.6,anticipatePin:1,invalidateOnRefresh:true}});
+  ScrollTrigger.refresh()};
+ setTimeout(go,400)})();
 /* results conveyor: pause while touched */
 {const b=document.getElementById('belt');if(b){let t=0;b.addEventListener('touchstart',()=>{clearTimeout(t);b.classList.add('hold')},{passive:true});b.addEventListener('touchend',()=>{t=setTimeout(()=>b.classList.remove('hold'),1800)})}}
 /* phone: swipe carousels */
