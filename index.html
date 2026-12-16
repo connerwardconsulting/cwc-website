@@ -195,6 +195,7 @@ li::marker{color:var(--brass)}
 .mini{position:absolute;bottom:100%;pointer-events:none}
 .mini svg{display:block;overflow:visible}
 .mini.lift{left:24px;width:90px}
+.mini.crew{left:12px;right:12px;display:flex;justify-content:center}
 .mini.spin{right:10px;left:10px;display:flex;justify-content:center}
 .mini.well{left:10px;right:10px;display:flex;justify-content:center;align-items:flex-end;gap:18px}
 .gfloor{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:flex-end;gap:18px 28px;margin-top:34px;padding-bottom:4px;border-bottom:2px solid rgba(169,177,194,.35)}
@@ -800,7 +801,7 @@ main .hero,#brain{overflow-x:clip}@media(max-width:700px){.art::before,.brainv::
   <h2 class="bigq" id="bigq"><span class="w">If</span> <span class="w">you</span> <span class="w">had</span> <span class="w">a</span> <span class="w">magic</span> <span class="w">wand,</span><br><span class="w">what</span> <span class="w">would</span> <span class="w">you</span> <span class="w auto">automate</span> <span class="w qm">first?</span></h2>
   <p class="bqt" aria-hidden="true"><span class="bqp">&gt;</span> <span id="bqtype"></span><i class="bqc"></i></p>
   <div class="steps" id="steps"></div>
-  <div class="exw" id="exw"><div class="exk">Wishes owners make</div><ul><li><b>After-hours leads</b>Every inquiry that comes in at night gets an answer and a booked tour by morning.</li><li><b>One set of numbers</b>Every location&rsquo;s revenue, labor and bookings in one place before Monday&rsquo;s meeting.</li><li><b>Schedules that match payroll</b>Shifts built to labor targets and sent straight to payroll, with no re-typing.</li></ul></div>
+  <div class="exw" id="exw"><div class="exk">Wishes owners make</div><ul><li><b>After-hours leads</b>Every inquiry that comes in at night gets an answer and a booked appointment by morning.</li><li><b>One set of numbers</b>Every location&rsquo;s revenue, labor and bookings in one place before Monday&rsquo;s meeting.</li><li><b>Schedules that match payroll</b>Shifts built to labor targets and sent straight to payroll, with no re-typing.</li></ul></div>
 
   <p class="tagl" id="tagl"><span class="tw">Your</span> <span class="tw g">Wish</span> <span class="tw">is</span> <span class="tw">My</span> <span class="tw g2">Deliverable.</span></p>
 </div></section>
@@ -830,8 +831,8 @@ main .hero,#brain{overflow-x:clip}@media(max-width:700px){.art::before,.brainv::
 
 <section id="who"><div class="wrap">
   <div class="k chap"><span class="kn">05</span><span class="kt">Who it&rsquo;s for</span></div>
-  <h2>Fitness, wellness and longevity businesses.</h2>
-  <p class="lead">Multi-location studios, clinics, med spas and equipment makers. This is my field, so I bring ideas from inside the industry. Fitness is where I trained, and systems are how I think: any business with several departments or locations fits. AI takes on the admin and routine management work, so your team spends its time on clients and your payroll goes further.</p>
+  <h2>Businesses with many departments or locations that need to run in sync.</h2>
+  <p class="lead">If your operation runs on spreadsheets with dozens of tabs and every department keeps its own version of the truth, this is for you. I connect your departments and locations so work and information move between them without retyping or chasing. AI takes the admin, so your team spends its time on clients. The method is systems thinking, so it works in any industry. The deepest expertise is in fitness, wellness and longevity, where studios, clinics and med spas get industry playbooks on top of the build.</p>
   <div class="gym" id="gym"><div class="cols" id="whoList"></div><div class="gfloor" id="gfloor" aria-hidden="true"></div><div class="runner" id="runner" aria-hidden="true"></div></div>
 </div></section>
 
@@ -930,8 +931,8 @@ main .hero,#brain{overflow-x:clip}@media(max-width:700px){.art::before,.brainv::
 
     <h2>Who I do it for</h2>
     <ul>
-      <li><b>Fitness, wellness and longevity businesses.</b> Multi-location studios, clinics, med spas and equipment makers. This is my field, so beyond building your systems I bring ideas from inside the industry.</li>
-      <li><b>Any business with several departments or locations</b> that wants AI to take on the admin, so your team spends its time and energy on clients and members. It also automates routine management and middle-management work (scheduling, reporting, follow-ups), so you need fewer management hours and your payroll goes further. Usually 10+ staff, 2+ locations, or meaningful operational complexity. First principles and systems architecture work anywhere teams need to communicate and hand off work.</li>
+      <li><b>Any business with several departments or locations that needs to run in sync.</b> If your operation runs on spreadsheets with dozens of tabs and every department keeps its own version of the truth, your teams and locations get connected into one integrated system, so information moves between them without retyping or chasing. AI takes on the admin, so your team spends its time and energy on clients. It also automates routine management and middle-management work (scheduling, reporting, follow-ups), so you need fewer management hours and your payroll goes further. Usually 10+ staff, 2+ locations, or meaningful operational complexity. First principles and systems architecture work anywhere teams need to communicate and hand off work.</li>
+      <li><b>Deepest expertise: fitness, wellness and longevity.</b> The method is systems thinking, so it works in any industry. Multi-location studios, clinics, med spas and equipment makers also get playbooks from inside the industry on top of the build.</li>
     </ul>
 
     <p class="sp-tag" style="font:600 20px var(--serif);color:var(--head);margin:30px 0 0">The era of one-size-fits-all software is over. Your systems can now be built around you.</p>
@@ -944,7 +945,7 @@ main .hero,#brain{overflow-x:clip}@media(max-width:700px){.art::before,.brainv::
 
     <h2>Wishes owners make</h2>
     <ul>
-      <li>Every after-hours inquiry gets an answer and a booked tour by morning.</li>
+      <li>Every after-hours inquiry gets an answer and a booked appointment by morning.</li>
       <li>Every location&rsquo;s revenue, labor and bookings in one place before Monday&rsquo;s meeting.</li>
       <li>Shifts built to labor targets and sent straight to payroll.</li>
     </ul>
@@ -1062,9 +1063,9 @@ const I=[['c','Contractors and trades','Change orders captured in the field, pri
 const ul=document.getElementById('inds');if(ul)ul.innerHTML=I.map(i=>`<li><svg viewBox="0 0 24 24" aria-hidden="true">${IC[i[0]]}</svg><b>${i[1]}</b><span>${i[2]}</span></li>`).join('');
 if(ul&&!matchMedia('(max-width:0px)').matches){const li=[...ul.children];let k=0,hov=false;ul.addEventListener('mouseenter',()=>{hov=true;li.forEach(x=>x.classList.remove('on'))});ul.addEventListener('mouseleave',()=>hov=false);setInterval(()=>{if(hov)return;li.forEach((x,j)=>x.classList.toggle('on',j===k));k=(k+1)%li.length},1600)}}
 const who=[
- ['Deepest fit','Multi-unit fitness franchisees','5 to 30 units. Every studio runs AI its own way.','A Monday report for every unit.'],
- ['Strong fit','Longevity, med spa and PT clinics','Front desk, clinicians and marketing on separate tools.','One intake that feeds everyone.'],
- ['Strong fit','Fitness equipment and wellness tech makers','Sales, support and service tangled in tickets.','Every service call logged once.']];
+ ['Multi-location','Operators with 2 or more sites','Every location keeps its own spreadsheet, so Monday starts with copy and paste.','Every location&rsquo;s numbers in one place before Monday&rsquo;s meeting.'],
+ ['Multi-department','Contractors, distributors and service firms','Sales, operations and finance each run their own tracker, and handoffs fall through the gaps.','A sold job reaches scheduling and billing without retyping.'],
+ ['Deepest expertise','Fitness, wellness and longevity','Studios, clinics, med spas and equipment makers, where front desk, coaches and marketing sit on separate tools.','One intake that feeds everyone.']];
 document.getElementById('whoList').innerHTML=who.map(w=>`<div class="who"><div class="t">${w[0]}</div><h3>${w[1]}</h3><p>${w[2]}</p><div class="w">Example wish: "${w[3]}"</div></div>`).join('');
 /* problem caption: the clusters themselves are drawn by the background (cosmos) */
 {const cap=document.getElementById('seeCap'),CAP=['Sales and marketing adopted AI. Their work moves fast.','Finance, operations and HR still work by hand.','Work passed between them waits, so the whole business slows down.','AI pays off when it is used on purpose, with structure, built around what your business needs.'];let ci=0;
@@ -1138,8 +1139,7 @@ const robo=`<svg width="160" height="76" viewBox="0 0 160 76">
  ${L(134,36,134,66,EQ,2)}${L(124,66,144,66,EQ,3)}
 </svg>`;
 const cards=[...document.querySelectorAll('#whoList .who')];
-if(cards[1]){const w=document.createElement('div');w.className='mini well';w.setAttribute('aria-hidden','true');w.innerHTML=redlight+iv;cards[1].appendChild(w)}
-document.getElementById('gfloor').innerHTML=cf+boot+robo;
+document.getElementById('gfloor').innerHTML=cf+redlight+boot+iv+robo;
 if(matchMedia('(max-width:0px)').matches)document.querySelectorAll('#gym svg').forEach(v=>v.pauseAnimations&&v.pauseAnimations());
 }
 /* mini gym */
@@ -1176,7 +1176,48 @@ lift.innerHTML=`<svg width="90" height="87" viewBox="0 0 64 62">
   <rect x="5" y="16" width="5" height="16" rx="1" fill="#FF4FD8"/><rect x="54" y="16" width="5" height="16" rx="1" fill="#FF4FD8"/>
   <rect x="10" y="19" width="3" height="10" rx="1" fill="#4FD1FF"/><rect x="51" y="19" width="3" height="10" rx="1" fill="#4FD1FF"/>
  </g></svg>`;
-cards[0]&&cards[0].appendChild(lift);
+const crew=(()=>{
+const EQ='#9A9A9E',HAT='#FFC94F',D='#2A2A2E';
+const A=(a,v,d,x='')=>`<animate attributeName="${a}" values="${v}" dur="${d}s" repeatCount="indefinite" ${x}/>`;
+const T=(v,d,x='')=>`<animateTransform attributeName="transform" type="translate" values="${v}" dur="${d}s" repeatCount="indefinite" ${x}/>`;
+const R=(v,d,cx,cy)=>`<animateTransform attributeName="transform" type="rotate" values="${v.split(';').map(a=>a+' '+cx+' '+cy).join(';')}" dur="${d}s" repeatCount="indefinite"/>`;
+const Ln=(x1,y1,x2,y2,c,w,an='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round">${an}</line>`;
+// walking worker in a hard hat; extra = what the arms hold
+const walker=(shirt,k,arms)=>`${Ln(0,-13,-3,0,D,2.4,A('x2','-4;3;-4',k))}${Ln(0,-13,3,0,D,2.4,A('x2','4;-3;4',k))}${Ln(0,-13,0,-25,shirt,4.5)}${arms}<circle cx="0" cy="-30" r="3.6" fill="${SK}"/><path d="M-4.6 -31 a4.6 4.4 0 0 1 9.2 0 z" fill="${HAT}"/>`;
+const wheel=(cx,cy,d)=>`<g><circle cx="${cx}" cy="${cy}" r="5" fill="#0A0A0A" stroke="${EQ}" stroke-width="1.6"/>${Ln(cx-3.5,cy,cx+3.5,cy,EQ,1.2)}${Ln(cx,cy-3.5,cx,cy+3.5,EQ,1.2)}${R('0;360',d,cx,cy)}</g>`;
+const field=`<svg width="176" height="72" viewBox="0 0 176 72">
+ <g>${T('0 0;14 0;14 0;0 0;0 0',4,'keyTimes="0;.3;.55;.85;1"')}
+  <path d="M6 58 V36 a4 4 0 0 1 4-4 H50 L62 44 V58 Z" fill="#111113" stroke="${C}" stroke-width="1.8"/>
+  <path d="M52 35 L60 44 H52 Z" fill="#4FD1FF" opacity=".7"/><rect x="12" y="38" width="30" height="8" rx="1" fill="none" stroke="#4FD1FF" stroke-width="1.2" opacity=".8"/>
+  <rect x="10" y="28" width="34" height="3" rx="1" fill="${EQ}"/>${Ln(14,28,14,31,EQ,1)}${Ln(40,28,40,31,EQ,1)}
+  ${wheel(18,59,.9)}${wheel(50,59,.9)}
+ </g>
+ <g transform="translate(96 70)">${T('0 0;0 -1;0 0',.6)}${walker('#FF9F43',.6,
+   `<rect x="-17" y="-29" width="34" height="5" rx="1" fill="none" stroke="${C}" stroke-width="1.4"/>${[-13,-7,-1,5,11].map(x=>Ln(x,-29,x,-24,C,1)).join('')}${Ln(0,-24,-6,-27,SK,2)}${Ln(0,-24,6,-27,SK,2)}`)}</g>
+ <g transform="translate(136 70)">${walker('#4FD1FF',.7,`${Ln(0,-24,-7,-12,SK,2)}<rect x="-11" y="-12" width="9" height="7" rx="1" fill="#FF4FD8"/>${Ln(0,-24,7,-18,SK,2)}`)}</g>
+ <g transform="translate(164 70)">${Ln(0,-13,-3,0,D,2.4)}${Ln(0,-13,3,0,D,2.4)}${Ln(0,-13,0,-25,'#7CFF6B',4.5)}<circle cx="0" cy="-30" r="3.6" fill="${SK}"/><path d="M-4.6 -31 a4.6 4.4 0 0 1 9.2 0 z" fill="${HAT}"/>
+  ${Ln(0,-24,-7,-19,SK,2)}<rect x="-14" y="-24" width="8" height="10" rx="1" fill="#0A0A0A" stroke="#4FD1FF" stroke-width="1.2"><animate attributeName="stroke" values="#4FD1FF;#7CFF6B;#4FD1FF" dur="2s" repeatCount="indefinite"/></rect>${Ln(0,-24,4,-12,SK,2)}</g>
+</svg>`;
+const box=(x,y,c)=>`<rect x="${x}" y="${y}" width="10" height="8" rx="1" fill="${c}" opacity=".9"/>`;
+const warehouse=`<svg width="176" height="72" viewBox="0 0 176 72">
+ ${Ln(6,70,6,8,EQ,2.5)}${Ln(58,70,58,8,EQ,2.5)}${[24,46,68].map(y=>Ln(6,y,58,y,EQ,2)).join('')}
+ ${box(10,15,'#FF9F43')}${box(22,15,'#4FD1FF')}${box(10,37,'#7CFF6B')}${box(34,37,'#FF4FD8')}${box(46,37,'#FF9F43')}${box(22,59,'#4FD1FF')}${box(34,59,'#7CFF6B')}
+ <rect x="34" y="15" width="10" height="8" rx="1" fill="#FF4FD8">${A('opacity','0;0;1;1;0',5,'keyTimes="0;.45;.5;.95;1"')}</rect>
+ <g>${T('20 0;0 0;0 0;20 0;20 0',5,'keyTimes="0;.3;.6;.9;1"')}
+  <path d="M76 62 V46 H90 L96 54 V62 Z" fill="#111113" stroke="${C}" stroke-width="1.8"/>${Ln(78,46,84,36,EQ,2)}${Ln(84,36,94,36,EQ,2)}
+  <g transform="translate(86 52)">${Ln(0,-1,0,-11,'#FF4FD8',4)}<circle cx="0" cy="-15" r="3.2" fill="${SK}"/><path d="M-4 -16 a4 3.8 0 0 1 8 0 z" fill="${HAT}"/></g>
+  ${Ln(72,64,72,22,C,2)}
+  <g>${T('0 0;0 0;0 -26;0 -26;0 0',5,'keyTimes="0;.3;.45;.6;.75"')}${Ln(62,62,73,62,C,2)}<rect x="62" y="54" width="10" height="8" rx="1" fill="#FF4FD8">${A('opacity','1;1;0;0;1',5,'keyTimes="0;.48;.5;.97;1"')}</rect></g>
+  ${wheel(81,64,.7)}${wheel(93,64,.7)}
+ </g>
+ <g transform="translate(132 70)">${T('0 0;0 -1;0 0',.6)}${walker('#7CFF6B',.6,`<rect x="-6" y="-26" width="12" height="9" rx="1" fill="#FF9F43"/>${Ln(0,-24,-6,-20,SK,2)}${Ln(0,-24,6,-20,SK,2)}`)}</g>
+ <g transform="translate(160 70)">${walker('#FAFAFA',.75,`${Ln(0,-24,-7,-16,SK,2)}${Ln(0,-24,7,-16,SK,2)}`)}</g>
+</svg>`;
+return {field,warehouse}})();
+const fieldEl=document.createElement('div');fieldEl.className='mini crew';fieldEl.setAttribute('aria-hidden','true');fieldEl.innerHTML=crew.field;
+const whEl=document.createElement('div');whEl.className='mini crew';whEl.setAttribute('aria-hidden','true');whEl.innerHTML=crew.warehouse;
+cards[0]&&cards[0].appendChild(fieldEl);
+cards[1]&&cards[1].appendChild(whEl);
 (cards[2]||cards[1])&&(cards[2]||cards[1]).appendChild(spin);
 const run0=document.getElementById('runner');
 const sw=(o,d)=>`<animateTransform attributeName="transform" type="rotate" values="${o};${-o};${o}" dur="${d}s" repeatCount="indefinite" additive="sum"/>`;
